@@ -1,0 +1,31 @@
+{
+  "description": "Golden kill-chain progression: task assign → IN_PROGRESS → COMPLETE → Assess (Tier B orchestrator)",
+  "target_entity_id": "HVT-SA6-01",
+  "steps": [
+    {
+      "action": "set_phase",
+      "phase": "Target",
+      "notes": "tasking"
+    },
+    {
+      "action": "task_status",
+      "task_id": "T-GOLDEN-01",
+      "status": "IN_PROGRESS",
+      "reason": "wingman ack"
+    },
+    {
+      "action": "expect_phase",
+      "phase": "Engage"
+    },
+    {
+      "action": "task_status",
+      "task_id": "T-GOLDEN-01",
+      "status": "COMPLETE",
+      "reason": "BDA: objective destroyed (sim)"
+    },
+    {
+      "action": "expect_phase",
+      "phase": "Assess"
+    }
+  ]
+}

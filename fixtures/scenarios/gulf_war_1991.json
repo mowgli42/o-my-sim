@@ -1,0 +1,723 @@
+{
+  "scenarioId": "OMY-GW-1991-01",
+  "name": "Operation Desert Storm \u2014 Southern Kuwait / Iraq slice",
+  "period": "1991-01-20 to 1991-02-28",
+  "description": "Simulated coalition air campaign: IADS suppression, SCUD hunt, armor interdiction. Used by scenario-director and platform/sensor sims.",
+  "bbox": {
+    "south": 28.0,
+    "north": 31.5,
+    "west": 46.0,
+    "east": 49.5,
+    "centerLat": 29.75,
+    "centerLon": 47.75
+  },
+  "maritimeBbox": {
+    "south": 26.5,
+    "north": 30.5,
+    "west": 47.5,
+    "east": 51.0,
+    "description": "Persian Gulf / NAG \u2014 AIS naval layer"
+  },
+  "coalitionPlatforms": [
+    {
+      "platformId": "COAL-E3-01",
+      "callsign": "MAGIC01",
+      "type": "E-3",
+      "role": "AWACS",
+      "homeBase": "ORBIT-N",
+      "orbit": {
+        "lat": 30.2,
+        "lon": 48.0,
+        "radiusNm": 80,
+        "altitudeFeet": 30000
+      },
+      "capabilities": [
+        "ISR",
+        "TRACK_FEED"
+      ],
+      "initialFuelPercent": 85,
+      "weaponsRemaining": 0
+    },
+    {
+      "platformId": "COAL-F15C-01",
+      "callsign": "EAGLE01",
+      "type": "F-15C",
+      "role": "CAP",
+      "homeBase": "Dhahran",
+      "initialPosition": {
+        "lat": 26.27,
+        "lon": 50.15,
+        "altitudeFeet": 25000
+      },
+      "capabilities": [
+        "CAP",
+        "AIR_SUPERIORITY"
+      ],
+      "initialFuelPercent": 72,
+      "weaponsRemaining": 4
+    },
+    {
+      "platformId": "COAL-F15C-02",
+      "callsign": "EAGLE02",
+      "type": "F-15C",
+      "role": "CAP",
+      "homeBase": "Dhahran",
+      "initialPosition": {
+        "lat": 26.5,
+        "lon": 49.8,
+        "altitudeFeet": 28000
+      },
+      "capabilities": [
+        "CAP",
+        "STRIKE"
+      ],
+      "initialFuelPercent": 68,
+      "weaponsRemaining": 4
+    },
+    {
+      "platformId": "COAL-F16C-01",
+      "callsign": "VIPER01",
+      "type": "F-16C",
+      "role": "SEAD",
+      "homeBase": "Al Minhad",
+      "initialPosition": {
+        "lat": 25.9,
+        "lon": 55.4,
+        "altitudeFeet": 15000
+      },
+      "capabilities": [
+        "SEAD",
+        "STRIKE"
+      ],
+      "initialFuelPercent": 80,
+      "weaponsRemaining": 6
+    },
+    {
+      "platformId": "COAL-FA18-01",
+      "callsign": "HORNET01",
+      "type": "F/A-18C",
+      "role": "STRIKE",
+      "homeBase": "Shaikh Isa",
+      "initialPosition": {
+        "lat": 26.0,
+        "lon": 50.6,
+        "altitudeFeet": 12000
+      },
+      "capabilities": [
+        "STRIKE",
+        "SEAD"
+      ],
+      "initialFuelPercent": 75,
+      "weaponsRemaining": 8
+    },
+    {
+      "platformId": "COAL-A10-01",
+      "callsign": "HAWG01",
+      "type": "A-10",
+      "role": "CAS",
+      "homeBase": "King Fahd",
+      "initialPosition": {
+        "lat": 27.5,
+        "lon": 49.0,
+        "altitudeFeet": 8000
+      },
+      "capabilities": [
+        "CAS",
+        "ARMOR_KILL"
+      ],
+      "initialFuelPercent": 90,
+      "weaponsRemaining": 10
+    },
+    {
+      "platformId": "COAL-EF111-01",
+      "callsign": "RAVEN01",
+      "type": "EF-111",
+      "role": "EW",
+      "homeBase": "Taif",
+      "initialPosition": {
+        "lat": 27.8,
+        "lon": 48.5,
+        "altitudeFeet": 35000
+      },
+      "capabilities": [
+        "EW_SUPPORT"
+      ],
+      "initialFuelPercent": 70,
+      "weaponsRemaining": 0
+    }
+  ],
+  "threatPlatforms": [
+    {
+      "platformId": "IRQ-MIG29-01",
+      "callsign": "BANDIT01",
+      "type": "MiG-29",
+      "affiliation": "OPFOR",
+      "initialPosition": {
+        "lat": 29.5,
+        "lon": 47.2,
+        "altitudeFeet": 20000
+      },
+      "behavior": "patrol"
+    },
+    {
+      "platformId": "IRQ-MIG23-01",
+      "callsign": "BANDIT02",
+      "type": "MiG-23",
+      "affiliation": "OPFOR",
+      "initialPosition": {
+        "lat": 30.0,
+        "lon": 47.8,
+        "altitudeFeet": 15000
+      },
+      "behavior": "patrol"
+    }
+  ],
+  "highValueTargets": [
+    {
+      "entityId": "HVT-SCUD-01",
+      "name": "SCUD TEL #1",
+      "type": "SCUD_LAUNCHER",
+      "priority": 1,
+      "affiliation": "OPFOR",
+      "initialPosition": {
+        "lat": 29.1,
+        "lon": 48.1
+      },
+      "movement": {
+        "pattern": "relocate_periodic",
+        "intervalMinutes": 45,
+        "maxSpeedKph": 40
+      },
+      "killChain": {
+        "driver": true,
+        "preferredRoles": [
+          "STRIKE",
+          "ISR"
+        ],
+        "notes": "Mobile TEL \u2014 Find/Fix hard; Track after launch flash"
+      }
+    },
+    {
+      "entityId": "HVT-SA6-01",
+      "name": "SA-6 Gainful site",
+      "type": "SAM_SITE",
+      "priority": 2,
+      "affiliation": "OPFOR",
+      "initialPosition": {
+        "lat": 29.6,
+        "lon": 47.5
+      },
+      "movement": {
+        "pattern": "fixed"
+      },
+      "killChain": {
+        "driver": true,
+        "preferredRoles": [
+          "SEAD",
+          "STRIKE"
+        ],
+        "notes": "SEAD before strike package"
+      }
+    },
+    {
+      "entityId": "HVT-ARMOR-01",
+      "name": "Republican Guard armor column",
+      "type": "ARMOR_COLUMN",
+      "priority": 3,
+      "affiliation": "OPFOR",
+      "initialPosition": {
+        "lat": 29.4,
+        "lon": 47.9
+      },
+      "movement": {
+        "pattern": "road_march",
+        "headingDeg": 200,
+        "speedKph": 25
+      },
+      "killChain": {
+        "driver": true,
+        "preferredRoles": [
+          "CAS"
+        ],
+        "notes": "A-10 / F-16 CAS classic"
+      }
+    },
+    {
+      "entityId": "HVT-AIR-01",
+      "name": "MiG-29 intercept",
+      "type": "AIR_THREAT",
+      "priority": 2,
+      "affiliation": "OPFOR",
+      "linkedPlatformId": "IRQ-MIG29-01",
+      "killChain": {
+        "driver": true,
+        "preferredRoles": [
+          "CAP"
+        ],
+        "notes": "Air-to-air F2T2EA"
+      }
+    },
+    {
+      "entityId": "HVT-NAV-01",
+      "name": "Iraqi Osa-II FAC group",
+      "type": "FAST_ATTACK_CRAFT",
+      "priority": 2,
+      "affiliation": "OPFOR",
+      "initialPosition": {
+        "lat": 28.88,
+        "lon": 49.42
+      },
+      "movement": {
+        "pattern": "patrol",
+        "radiusNm": 15,
+        "speedKnots": 18
+      },
+      "killChain": {
+        "driver": true,
+        "preferredRoles": [
+          "STRIKE",
+          "MARITIME_STRIKE"
+        ],
+        "notes": "AIS + MTI custody; Hornet/Harpoon-class strike (sim)"
+      }
+    }
+  ],
+  "navalContacts": [
+    {
+      "contactId": "IRQ-OSA-01",
+      "name": "Iraqi Osa-II FAC",
+      "type": "FAST_ATTACK_CRAFT",
+      "affiliation": "OPFOR",
+      "mmsiSim": "463000101",
+      "linkedHvtId": "HVT-NAV-01",
+      "initialPosition": {
+        "lat": 28.88,
+        "lon": 49.42
+      },
+      "movement": {
+        "pattern": "patrol",
+        "speedKnots": 18,
+        "headingDeg": 90
+      }
+    },
+    {
+      "contactId": "IRQ-ZHUK-01",
+      "name": "Zhuk-class patrol craft",
+      "type": "PATROL_CRAFT",
+      "affiliation": "OPFOR",
+      "mmsiSim": "463000102",
+      "initialPosition": {
+        "lat": 28.72,
+        "lon": 49.68
+      },
+      "movement": {
+        "pattern": "patrol",
+        "speedKnots": 12,
+        "headingDeg": 270
+      }
+    },
+    {
+      "contactId": "COAL-MCM-01",
+      "name": "Coalition MCM element",
+      "type": "MINE_COUNTERMEASURES",
+      "affiliation": "COALITION",
+      "mmsiSim": "366000201",
+      "initialPosition": {
+        "lat": 28.55,
+        "lon": 49.85
+      },
+      "movement": {
+        "pattern": "station",
+        "speedKnots": 5
+      }
+    },
+    {
+      "contactId": "COAL-CG-01",
+      "name": "Coalition strike group unit (sim)",
+      "type": "CRUISER",
+      "affiliation": "COALITION",
+      "mmsiSim": "366000202",
+      "initialPosition": {
+        "lat": 27.9,
+        "lon": 50.1
+      },
+      "movement": {
+        "pattern": "transit",
+        "speedKnots": 14,
+        "headingDeg": 340
+      }
+    }
+  ],
+  "satelliteCues": [
+    {
+      "cueId": "SAT-SIGINT-SA6-01",
+      "sourceFeed": "SAT_SIGINT",
+      "reportType": "SIGNAL_CUE",
+      "targetEntityId": "HVT-SA6-01",
+      "geo": {
+        "lat": 29.6,
+        "lon": 47.5,
+        "semiMajorNm": 1.5,
+        "semiMinorNm": 0.8,
+        "orientationDeg": 45
+      },
+      "confidence": 0.72,
+      "emitterOrTargetType": "SA-6_FIRE_CONTROL_RADAR",
+      "simOffsetMinutes": 12,
+      "validityMinutes": 30,
+      "narrative": "SIGINT flare \u2014 SA-6 radar emissions"
+    },
+    {
+      "cueId": "SAT-IMINT-SCUD-01",
+      "sourceFeed": "SAT_IMINT",
+      "reportType": "ENTITY_CUE",
+      "targetEntityId": "HVT-SCUD-01",
+      "geo": {
+        "lat": 29.12,
+        "lon": 48.08,
+        "semiMajorNm": 2.0,
+        "semiMinorNm": 1.2,
+        "orientationDeg": 10
+      },
+      "confidence": 0.58,
+      "emitterOrTargetType": "SCUD_HIDE_REVETMENT",
+      "simOffsetMinutes": 18,
+      "validityMinutes": 45,
+      "narrative": "IMINT \u2014 possible TEL hide site (pre-launch)"
+    },
+    {
+      "cueId": "SAT-IMINT-SCUD-02",
+      "sourceFeed": "SAT_IMINT",
+      "reportType": "ENTITY_CUE",
+      "targetEntityId": "HVT-SCUD-01",
+      "geo": {
+        "lat": 29.15,
+        "lon": 48.2,
+        "semiMajorNm": 1.0,
+        "semiMinorNm": 0.6,
+        "orientationDeg": 0
+      },
+      "confidence": 0.81,
+      "emitterOrTargetType": "SCUD_LAUNCHER",
+      "simOffsetMinutes": 23,
+      "validityMinutes": 20,
+      "narrative": "IMINT hot spot after launch flash"
+    }
+  ],
+  "sensorFeeds": [
+    {
+      "feedId": "ADS-COAL",
+      "type": "ADS_B",
+      "description": "Coalition tankers / support \u2014 existing ads-b-sensor; supplemental only for threat air",
+      "supplemental": true,
+      "threatPictureRole": "FRIENDLY_AIR_SUPPORT"
+    },
+    {
+      "feedId": "LINK16-TACTICAL",
+      "type": "LINK16",
+      "description": "Tactical air picture \u2014 TN, platform type, IFF; primary fighter/striker track source",
+      "service": "link16-tactical-sensor",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_AIR_PRIMARY",
+      "targets": [
+        "IRQ-MIG29-01",
+        "IRQ-MIG23-01",
+        "COAL-F15C-01",
+        "COAL-F15C-02",
+        "COAL-F16C-01"
+      ]
+    },
+    {
+      "feedId": "AIS-NAG",
+      "type": "AIS",
+      "description": "Naval surface picture \u2014 simulated MMSI, OPFOR FAC and coalition sea units",
+      "service": "ais-naval-sensor",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_SURFACE",
+      "targets": [
+        "IRQ-OSA-01",
+        "IRQ-ZHUK-01",
+        "COAL-MCM-01",
+        "COAL-CG-01"
+      ]
+    },
+    {
+      "feedId": "SAT-SIGINT",
+      "type": "SAT_SIGINT",
+      "description": "SIGINT entity/signal reports \u2014 emitter cues",
+      "service": "sat-feed-sensor",
+      "topic": "uci.signal.report",
+      "supplemental": true,
+      "threatPictureRole": "FIND_CUE",
+      "cues": [
+        "SAT-SIGINT-SA6-01"
+      ]
+    },
+    {
+      "feedId": "SAT-IMINT",
+      "type": "SAT_IMINT",
+      "description": "IMINT entity/signal reports \u2014 geo ellipses on HVTs",
+      "service": "sat-feed-sensor",
+      "topic": "uci.signal.report",
+      "supplemental": true,
+      "threatPictureRole": "FIND_FIX_CUE",
+      "cues": [
+        "SAT-IMINT-SCUD-01",
+        "SAT-IMINT-SCUD-02"
+      ]
+    },
+    {
+      "feedId": "MTI-KUWAIT",
+      "type": "GROUND_MTI",
+      "description": "JSTARS-like slow movers \u2014 convoys, TELs, FAC corroboration",
+      "targets": [
+        "HVT-SCUD-01",
+        "HVT-ARMOR-01",
+        "HVT-NAV-01"
+      ]
+    },
+    {
+      "feedId": "AWACS-MAGIC",
+      "type": "AIR_SURVEILLANCE",
+      "description": "E-3 picture \u2014 coalition + bandits; corroborates Link-16",
+      "sourcePlatformId": "COAL-E3-01",
+      "targets": [
+        "IRQ-MIG29-01",
+        "IRQ-MIG23-01",
+        "COAL-F15C-01"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "simOffsetMinutes": 0,
+      "event": "SCENARIO_START",
+      "narrative": "H-hour prep: AWACS on station, CAP north of border"
+    },
+    {
+      "simOffsetMinutes": 0,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "LINK16-TACTICAL",
+      "narrative": "ATO H-hour: Link-16 picture live"
+    },
+    {
+      "simOffsetMinutes": 3,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "LINK16-TACTICAL",
+      "narrative": "Link-16 tactical air picture \u2014 coalition CAP and bandit TNs"
+    },
+    {
+      "simOffsetMinutes": 5,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AWACS-MAGIC",
+      "narrative": "AWACS air picture live \u2014 corroborate Link-16"
+    },
+    {
+      "simOffsetMinutes": 8,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AIS-NAG",
+      "narrative": "AIS surface picture \u2014 OPFOR FAC and coalition units in NAG"
+    },
+    {
+      "simOffsetMinutes": 10,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "MTI-KUWAIT",
+      "narrative": "MTI detects armor column movement"
+    },
+    {
+      "simOffsetMinutes": 12,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-SIGINT",
+      "cueId": "SAT-SIGINT-SA6-01",
+      "narrative": "SAT SIGINT cue on SA-6 radar \u2014 supplements MTI/ELINT Find"
+    },
+    {
+      "simOffsetMinutes": 14,
+      "event": "POPUP_THREAT",
+      "entityId": "POPUP-SCUD-02",
+      "threatType": "SCUD_LAUNCHER",
+      "position": {
+        "lat": 29.25,
+        "lon": 47.65
+      },
+      "priority": 1,
+      "narrative": "Pop-up SCUD TEL \u2014 no prior custody; cue operators to track"
+    },
+    {
+      "simOffsetMinutes": 15,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-SA6-01",
+      "phase": "Find",
+      "narrative": "SA-6 site located by ELINT/MTI cue"
+    },
+    {
+      "simOffsetMinutes": 18,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-IMINT",
+      "cueId": "SAT-IMINT-SCUD-01",
+      "narrative": "SAT IMINT ellipse on suspected SCUD hide"
+    },
+    {
+      "simOffsetMinutes": 20,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-SA6-01",
+      "role": "SEAD",
+      "priority": 1,
+      "narrative": "CAOC requests SEAD"
+    },
+    {
+      "simOffsetMinutes": 22,
+      "event": "SCUD_LAUNCH",
+      "entityId": "HVT-SCUD-01",
+      "narrative": "SCUD launch detected \u2014 spike Find for SCUD hunt"
+    },
+    {
+      "simOffsetMinutes": 23,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-IMINT",
+      "cueId": "SAT-IMINT-SCUD-02",
+      "narrative": "Post-launch IMINT hot spot \u2014 tighten Fix on TEL"
+    },
+    {
+      "simOffsetMinutes": 25,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-SCUD-01",
+      "role": "STRIKE",
+      "priority": 1,
+      "narrative": "Strike tasking against TEL after fix"
+    },
+    {
+      "simOffsetMinutes": 28,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-NAV-01",
+      "phase": "Find",
+      "narrative": "FAC located via AIS + coastal MTI"
+    },
+    {
+      "simOffsetMinutes": 30,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-ARMOR-01",
+      "phase": "Track",
+      "narrative": "Armor column under continuous custody"
+    },
+    {
+      "simOffsetMinutes": 32,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-NAV-01",
+      "role": "MARITIME_STRIKE",
+      "priority": 2,
+      "narrative": "Maritime strike task to nearest F/A-18"
+    },
+    {
+      "simOffsetMinutes": 35,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-ARMOR-01",
+      "role": "CAS",
+      "priority": 2,
+      "narrative": "A-10 CAS assigned by proximity"
+    },
+    {
+      "simOffsetMinutes": 40,
+      "event": "BANDIT_SCRAMBLE",
+      "platformId": "IRQ-MIG29-01",
+      "narrative": "MiG-29 climbs \u2014 CAP task for HVT-AIR-01"
+    },
+    {
+      "simOffsetMinutes": 45,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-SCUD-01",
+      "phase": "Engage",
+      "narrative": "Strike package commits (sim)"
+    },
+    {
+      "simOffsetMinutes": 50,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-SCUD-01",
+      "phase": "Assess",
+      "narrative": "BDA: TEL destroyed (sim)"
+    }
+  ],
+  "taskAllocationDefaults": {
+    "maxAssignDistanceNm": 250,
+    "weights": {
+      "distance": 1.0,
+      "capabilityGap": 50.0,
+      "fuelPenalty": 20.0,
+      "busyPenalty": 15.0
+    }
+  },
+  "demoScale": {
+    "enabled": true,
+    "airTracks": 220,
+    "aisContacts": 120,
+    "mtiContacts": 100,
+    "priorityTargets": 100
+  },
+  "correlationDefaults": {
+    "positionGateNm": 5.0,
+    "headingGateDeg": 30,
+    "altitudeGateFt": 2000,
+    "surfaceGateNm": 2.0,
+    "signalCueAssociationNm": 3.0,
+    "spawnThreshold": 12.0,
+    "mergeThreshold": 8.0,
+    "link16AwacsMergeBoost": 2.0,
+    "aisMtiSurfaceMergeBoost": 1.5
+  },
+  "landBbox": {
+    "south": 28.85,
+    "north": 31.5,
+    "west": 46.0,
+    "east": 49.15,
+    "description": "Kuwait / southern Iraq land \u2014 ground MTI and fixed HVTs"
+  },
+  "waterBbox": {
+    "south": 26.5,
+    "north": 29.05,
+    "west": 48.55,
+    "east": 51.0,
+    "description": "Persian Gulf open water \u2014 AIS and naval targets only"
+  },
+  "airTaskingOrder": [
+    {
+      "taskKind": "ISR_COLLECTION",
+      "entityId": "HVT-SCUD-01",
+      "role": "ISR",
+      "priority": 1,
+      "assignedPlatformId": "COAL-E3-01",
+      "notes": "Imagery/SIGINT collection \u2014 SCUD TEL hide (ATO day 1)"
+    },
+    {
+      "taskKind": "ISR_COLLECTION",
+      "entityId": "HVT-SA6-01",
+      "role": "ISR",
+      "priority": 2,
+      "assignedPlatformId": "COAL-E3-01",
+      "notes": "Emitter/geo collection on SA-6 site before SEAD package"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-SA6-01",
+      "role": "SEAD",
+      "priority": 1,
+      "assignedPlatformId": "COAL-F16C-01",
+      "notes": "Pre-planned SEAD against known SA-6 (ATO)"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-ARMOR-01",
+      "role": "CAS",
+      "priority": 2,
+      "assignedPlatformId": "COAL-A10-01",
+      "notes": "CAS against Republican Guard column \u2014 known target"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-NAV-01",
+      "role": "MARITIME_STRIKE",
+      "priority": 2,
+      "assignedPlatformId": "COAL-FA18-01",
+      "notes": "Maritime strike on Osa-II FAC \u2014 AIS cue expected"
+    }
+  ]
+}

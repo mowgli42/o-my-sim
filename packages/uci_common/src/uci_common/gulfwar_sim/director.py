@@ -1,0 +1,101 @@
+"""Scenario director — timeline processing and feed activation."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from uci_common.gulfwar_sim.messages import ScenarioEventMsg
+
+
+@dataclass
+class DirectorTickResult:
+    sim_minutes: float
+    narrative: str
+    new_events: list[ScenarioEventMsg] = field(default_factory=list)
+    activated_feeds: list[str] = field(default_factory=list)
+
+
+class ScenarioDirector:
+    """Replay Gulf War timeline; emit scenario events for sensor sims."""
+
+    def __init__(self, scenario: dict[str, Any]) -> None:
+        self._scenario = scenario
+        self._sim_minutes = 0.0
+        self._fired: set[int] = set()
+        self._narrative = scenario.get("description", "")
+        self._active_feeds: set[str] = set()
+
+    @property
+    def sim_minutes(self) -> float:
+        return self._sim_minutes
+
+    @property
+    def narrative(self) -> str:
+        return self._narrative
+
+    @property
+    def active_feeds(self) -> set[str]:
+        return set(self._active_feeds)
+
+    @property
+    def scenario_id(self) -> str:
+        return str(self._scenario.get("scenarioId", ""))
+
+    def reset(self) -> None:
+        self._sim_minutes = 0.0
+        self._fired.clear()
+        self._active_feeds.clear()
+        self._narrative = self._scenario.get("description", "")
+
+    def tick(self, delta_minutes: float = 1.0) -> DirectorTickResult:
+        self._sim_minutes += delta_minutes
+        result = DirectorTickResult(sim_minutes=self._sim_minutes, narrative=self._narrative)
+
+        for ev in self._scenario.get("timeline", []):
+            t = int(ev.get("simOffsetMinutes", 0))
+            if t in self._fired or self._sim_minutes < t:
+                continue
+            self._fired.add(t)
+            self._narrative = ev.get("narrative", self._narrative)
+            etype = ev.get("event", "")
+            msg = ScenarioEventMsg(
+                event_type=etype,
+                sim_minutes=float(t),
+                feed_id=ev.get("feedId", ""),
+                cue_id=ev.get("cueId", ""),
+                entity_id=ev.get("entityId", ""),
+                phase=ev.get("phase", ""),
+                role=ev.get("role", ""),
+                priority=int(ev.get("priority", 0)),
+                platform_id=ev.get("platformId", ""),
+                narrative=ev.get("narrative", ""),
+            )
+            result.new_events.append(msg)
+            if etype == "INJECT_RAW_TRACKS" and msg.feed_id:
+                self._active_feeds.add(msg.feed_id)
+                result.activated_feeds.append(msg.feed_id)
+            elif etype == "INJECT_SIGNAL_REPORT" and msg.feed_id:
+                self._active_feeds.add(msg.feed_id)
+                result.activated_feeds.append(msg.feed_id)
+
+        result.narrative = self._narrative
+        return result
+
+    def cue_by_id(self, cue_id: str) -> dict[str, Any] | None:
+        for cue in self._scenario.get("satelliteCues", []):
+            if cue["cueId"] == cue_id:
+                return cue
+        return None
+
+    def feed_targets(self, feed_id: str) -> list[str]:
+        for f in self._scenario.get("sensorFeeds", []):
+            if f.get("feedId") == feed_id:
+                return list(f.get("targets", []))
+        return []
+
+    def naval_contacts(self, affiliation: str | None = None) -> list[dict[str, Any]]:
+        contacts = self._scenario.get("navalContacts", [])
+        if affiliation:
+            return [c for c in contacts if c.get("affiliation") == affiliation]
+        return contacts

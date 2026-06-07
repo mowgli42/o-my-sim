@@ -1,0 +1,474 @@
+[
+  {
+    "platformId": "COAL-F15C-03",
+    "callsign": "EAGLE03",
+    "type": "F-15C",
+    "role": "CAP",
+    "homeBase": "Dhahran",
+    "route": {
+      "pattern": "cap_station",
+      "name": "EAST_CAP",
+      "centerLat": 28.8,
+      "centerLon": 48.8,
+      "radiusNm": 45,
+      "altitudeFeet": 26000,
+      "speedKts": 480
+    },
+    "capabilities": ["CAP", "AIR_SUPERIORITY", "STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE",
+      "eo_ir": "STANDBY"
+    },
+    "initialFuelPercent": 74,
+    "weaponsRemaining": 4
+  },
+  {
+    "platformId": "COAL-F16C-02",
+    "callsign": "VIPER02",
+    "type": "F-16C",
+    "role": "SEAD",
+    "homeBase": "Al Minhad",
+    "route": {
+      "pattern": "transit",
+      "name": "SEAD_PATROL",
+      "speedKts": 450,
+      "legMinutes": 18,
+      "altitudeFeet": 18000,
+      "waypoints": [
+        {"lat": 28.2, "lon": 47.0},
+        {"lat": 29.0, "lon": 48.2},
+        {"lat": 28.5, "lon": 49.5}
+      ]
+    },
+    "capabilities": ["SEAD", "STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE",
+      "harm": "READY"
+    },
+    "initialFuelPercent": 82,
+    "weaponsRemaining": 6
+  },
+  {
+    "platformId": "COAL-F16C-03",
+    "callsign": "VIPER03",
+    "type": "F-16C",
+    "role": "STRIKE",
+    "homeBase": "Al Minhad",
+    "route": {
+      "pattern": "transit",
+      "name": "KUWAIT_STRIKE_LOOP",
+      "speedKts": 420,
+      "legMinutes": 22,
+      "altitudeFeet": 16000,
+      "waypoints": [
+        {"lat": 27.8, "lon": 48.5},
+        {"lat": 29.2, "lon": 47.8},
+        {"lat": 28.9, "lon": 46.5}
+      ]
+    },
+    "capabilities": ["STRIKE", "SEAD"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE"
+    },
+    "initialFuelPercent": 78,
+    "weaponsRemaining": 6
+  },
+  {
+    "platformId": "COAL-FA18-02",
+    "callsign": "HORNET02",
+    "type": "F/A-18C",
+    "role": "STRIKE",
+    "homeBase": "Shaikh Isa",
+    "route": {
+      "pattern": "cap_station",
+      "name": "GULF_STRIKE_CAP",
+      "centerLat": 27.2,
+      "centerLon": 50.2,
+      "radiusNm": 55,
+      "altitudeFeet": 14000,
+      "speedKts": 440
+    },
+    "capabilities": ["STRIKE", "SEAD", "MARITIME_STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE"
+    },
+    "initialFuelPercent": 76,
+    "weaponsRemaining": 8
+  },
+  {
+    "platformId": "COAL-FA18-03",
+    "callsign": "HORNET03",
+    "type": "F/A-18C",
+    "role": "MARITIME_STRIKE",
+    "homeBase": "Shaikh Isa",
+    "route": {
+      "pattern": "racetrack",
+      "name": "NAG_PATROL",
+      "centerLat": 27.5,
+      "centerLon": 51.0,
+      "radiusNm": 70,
+      "altitudeFeet": 12000,
+      "speedKts": 400
+    },
+    "capabilities": ["MARITIME_STRIKE", "STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE"
+    },
+    "initialFuelPercent": 71,
+    "weaponsRemaining": 8
+  },
+  {
+    "platformId": "COAL-B52-01",
+    "callsign": "BUFF01",
+    "type": "B-52H",
+    "role": "STRATEGIC_BOMB",
+    "homeBase": "Jeddah",
+    "route": {
+      "pattern": "racetrack",
+      "name": "HEAVY_STRIKE_ORBIT",
+      "centerLat": 29.8,
+      "centerLon": 46.5,
+      "radiusNm": 90,
+      "altitudeFeet": 32000,
+      "speedKts": 380
+    },
+    "capabilities": ["STRIKE", "DEEP_STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE",
+      "gravity_bombs": "READY"
+    },
+    "initialFuelPercent": 88,
+    "weaponsRemaining": 20
+  },
+  {
+    "platformId": "COAL-B52-02",
+    "callsign": "BUFF02",
+    "type": "B-52H",
+    "role": "STRATEGIC_BOMB",
+    "homeBase": "Jeddah",
+    "route": {
+      "pattern": "orbit",
+      "name": "SCUD_HUNT_ORBIT",
+      "centerLat": 30.0,
+      "centerLon": 47.2,
+      "radiusNm": 75,
+      "altitudeFeet": 30000,
+      "speedKts": 370
+    },
+    "capabilities": ["STRIKE", "DEEP_STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE",
+      "gravity_bombs": "READY"
+    },
+    "initialFuelPercent": 85,
+    "weaponsRemaining": 20
+  },
+  {
+    "platformId": "COAL-B1B-01",
+    "callsign": "BONE01",
+    "type": "B-1B",
+    "role": "STRIKE",
+    "homeBase": "Thumrait",
+    "route": {
+      "pattern": "transit",
+      "name": "LOW_LEVEL_STRIKE",
+      "speedKts": 520,
+      "legMinutes": 30,
+      "altitudeFeet": 8000,
+      "waypoints": [
+        {"lat": 26.5, "lon": 52.0},
+        {"lat": 28.5, "lon": 48.0},
+        {"lat": 29.5, "lon": 47.0}
+      ]
+    },
+    "capabilities": ["STRIKE", "DEEP_STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE"
+    },
+    "initialFuelPercent": 79,
+    "weaponsRemaining": 16
+  },
+  {
+    "platformId": "COAL-F117-01",
+    "callsign": "NIGHT01",
+    "type": "F-117",
+    "role": "STEALTH_STRIKE",
+    "homeBase": "Khamis Mushait",
+    "route": {
+      "pattern": "transit",
+      "name": "STEALTH_INGRESS",
+      "speedKts": 480,
+      "legMinutes": 35,
+      "altitudeFeet": 25000,
+      "waypoints": [
+        {"lat": 27.0, "lon": 49.5},
+        {"lat": 29.5, "lon": 47.0},
+        {"lat": 30.2, "lon": 46.0}
+      ]
+    },
+    "capabilities": ["STRIKE", "DEEP_STRIKE"],
+    "subsystems": {
+      "navigation": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "laser_designator": "STANDBY",
+      "radar": "OFF"
+    },
+    "initialFuelPercent": 65,
+    "weaponsRemaining": 2
+  },
+  {
+    "platformId": "COAL-U2-01",
+    "callsign": "DRAGON01",
+    "type": "U-2",
+    "role": "ISR",
+    "homeBase": "Taif",
+    "route": {
+      "pattern": "racetrack",
+      "name": "HIGH_ISR_RACETRACK",
+      "centerLat": 30.5,
+      "centerLon": 47.0,
+      "radiusNm": 120,
+      "altitudeFeet": 65000,
+      "speedKts": 350
+    },
+    "capabilities": ["ISR", "RECON", "TRACK_FEED"],
+    "subsystems": {
+      "eo_ir": "ONLINE",
+      "sigint": "ONLINE",
+      "datalink": "ONLINE",
+      "navigation": "ONLINE",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 55,
+    "weaponsRemaining": 0
+  },
+  {
+    "platformId": "COAL-U2-02",
+    "callsign": "DRAGON02",
+    "type": "U-2",
+    "role": "ISR",
+    "homeBase": "Taif",
+    "route": {
+      "pattern": "racetrack",
+      "name": "SCUD_ISR_BOX",
+      "centerLat": 29.5,
+      "centerLon": 48.5,
+      "radiusNm": 100,
+      "altitudeFeet": 62000,
+      "speedKts": 340
+    },
+    "capabilities": ["ISR", "RECON"],
+    "subsystems": {
+      "eo_ir": "ONLINE",
+      "sigint": "STANDBY",
+      "datalink": "ONLINE",
+      "navigation": "ONLINE",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 58,
+    "weaponsRemaining": 0
+  },
+  {
+    "platformId": "COAL-RC135-01",
+    "callsign": "RIVET01",
+    "type": "RC-135",
+    "role": "ISR",
+    "homeBase": "ORBIT-SIGINT",
+    "route": {
+      "pattern": "orbit",
+      "name": "SIGINT_ORBIT",
+      "centerLat": 30.8,
+      "centerLon": 48.5,
+      "radiusNm": 95,
+      "altitudeFeet": 32000,
+      "speedKts": 400
+    },
+    "capabilities": ["ISR", "TRACK_FEED"],
+    "subsystems": {
+      "sigint": "ONLINE",
+      "datalink": "ONLINE",
+      "navigation": "ONLINE",
+      "eo_ir": "OFF",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 70,
+    "weaponsRemaining": 0
+  },
+  {
+    "platformId": "COAL-E8-01",
+    "callsign": "JSTARS01",
+    "type": "E-8",
+    "role": "ISR",
+    "homeBase": "ORBIT-MTI",
+    "route": {
+      "pattern": "racetrack",
+      "name": "MTI_RACETRACK",
+      "centerLat": 29.0,
+      "centerLon": 47.5,
+      "radiusNm": 85,
+      "altitudeFeet": 28000,
+      "speedKts": 420
+    },
+    "capabilities": ["ISR", "TRACK_FEED"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "mti": "ONLINE",
+      "datalink": "ONLINE",
+      "navigation": "ONLINE",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 72,
+    "weaponsRemaining": 0
+  },
+  {
+    "platformId": "COAL-KC135-01",
+    "callsign": "TEXACO01",
+    "type": "KC-135",
+    "role": "TANKER",
+    "homeBase": "Riyadh",
+    "route": {
+      "pattern": "orbit",
+      "name": "TANKER_ORBIT_N",
+      "centerLat": 29.5,
+      "centerLon": 49.0,
+      "radiusNm": 50,
+      "altitudeFeet": 24000,
+      "speedKts": 400
+    },
+    "capabilities": ["TRACK_FEED"],
+    "subsystems": {
+      "navigation": "ONLINE",
+      "datalink": "ONLINE",
+      "boom": "READY",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 90,
+    "weaponsRemaining": 0
+  },
+  {
+    "platformId": "COAL-KC135-02",
+    "callsign": "TEXACO02",
+    "type": "KC-135",
+    "role": "TANKER",
+    "homeBase": "Riyadh",
+    "route": {
+      "pattern": "orbit",
+      "name": "TANKER_ORBIT_S",
+      "centerLat": 28.0,
+      "centerLon": 50.5,
+      "radiusNm": 45,
+      "altitudeFeet": 23000,
+      "speedKts": 390
+    },
+    "capabilities": ["TRACK_FEED"],
+    "subsystems": {
+      "navigation": "ONLINE",
+      "datalink": "ONLINE",
+      "boom": "READY",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 88,
+    "weaponsRemaining": 0
+  },
+  {
+    "platformId": "COAL-A10-02",
+    "callsign": "HAWG02",
+    "type": "A-10",
+    "role": "CAS",
+    "homeBase": "King Fahd",
+    "route": {
+      "pattern": "cap_station",
+      "name": "CAS_LOITER",
+      "centerLat": 28.5,
+      "centerLon": 47.2,
+      "radiusNm": 35,
+      "altitudeFeet": 9000,
+      "speedKts": 280
+    },
+    "capabilities": ["CAS", "ARMOR_KILL"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE",
+      "eo_ir": "ONLINE"
+    },
+    "initialFuelPercent": 92,
+    "weaponsRemaining": 10
+  },
+  {
+    "platformId": "COAL-F14-01",
+    "callsign": "TOMCAT01",
+    "type": "F-14",
+    "role": "CAP",
+    "homeBase": "Bahrain",
+    "route": {
+      "pattern": "cap_station",
+      "name": "FLEET_CAP",
+      "centerLat": 26.8,
+      "centerLon": 51.5,
+      "radiusNm": 60,
+      "altitudeFeet": 22000,
+      "speedKts": 460
+    },
+    "capabilities": ["CAP", "AIR_SUPERIORITY", "MARITIME_STRIKE"],
+    "subsystems": {
+      "radar": "ONLINE",
+      "datalink": "ONLINE",
+      "weapons": "READY",
+      "navigation": "ONLINE"
+    },
+    "initialFuelPercent": 69,
+    "weaponsRemaining": 6
+  },
+  {
+    "platformId": "COAL-EF111-02",
+    "callsign": "RAVEN02",
+    "type": "EF-111",
+    "role": "EW",
+    "homeBase": "Taif",
+    "route": {
+      "pattern": "orbit",
+      "name": "EW_ORBIT",
+      "centerLat": 28.5,
+      "centerLon": 47.8,
+      "radiusNm": 65,
+      "altitudeFeet": 34000,
+      "speedKts": 430
+    },
+    "capabilities": ["EW_SUPPORT"],
+    "subsystems": {
+      "ew": "ONLINE",
+      "datalink": "ONLINE",
+      "navigation": "ONLINE",
+      "weapons": "N/A"
+    },
+    "initialFuelPercent": 68,
+    "weaponsRemaining": 0
+  }
+]

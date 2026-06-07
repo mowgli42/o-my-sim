@@ -1,0 +1,158 @@
+# Gulf War stack — Redis + sims + correlator + engine + advisor
+# Usage: docker compose -f docker-compose.gulfwar.yml up --build
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  scenario-director:
+    build:
+      context: .
+      dockerfile: services/scenario-director/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SCENARIO_TICK_SECONDS: "1.0"
+    ports:
+      - "8010:8010"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  link16-tactical-sensor:
+    build:
+      context: .
+      dockerfile: services/link16-tactical-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  ais-naval-sensor:
+    build:
+      context: .
+      dockerfile: services/ais-naval-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  awacs-tracker:
+    build:
+      context: .
+      dockerfile: services/awacs-tracker/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  mti-sensor:
+    build:
+      context: .
+      dockerfile: services/mti-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  sat-feed-sensor:
+    build:
+      context: .
+      dockerfile: services/sat-feed-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  platform-status-sim:
+    build:
+      context: .
+      dockerfile: services/platform-status-sim/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  entity-correlator:
+    build:
+      context: .
+      dockerfile: services/entity-correlator/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8017:8017"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  task-allocator:
+    build:
+      context: .
+      dockerfile: services/task-allocator/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8018:8018"
+    depends_on:
+      - entity-correlator
+      - platform-status-sim
+
+  kill-chain-service:
+    build:
+      context: .
+      dockerfile: services/kill-chain-service/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8019:8019"
+    depends_on:
+      - scenario-director
+
+  gulfwar-entity-sorter:
+    build:
+      context: .
+      dockerfile: services/gulfwar-entity-sorter/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8020:8020"
+    depends_on:
+      - entity-correlator
+
+  gulfwar-engine:
+    build:
+      context: .
+      dockerfile: services/gulfwar-engine/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      ADVISOR_EMBEDDED: "0"
+      GULFWAR_EXTERNAL_PROCESSING: "1"
+    ports:
+      - "8004:8004"
+    depends_on:
+      redis:
+        condition: service_healthy
+      entity-correlator:
+        condition: service_started
+
+  mission-advisor:
+    build:
+      context: .
+      dockerfile: services/mission-advisor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      ADVISOR_AUTO_ISR: "1"
+      ADVISOR_SUGGEST_STRIKE: "1"
+    ports:
+      - "8005:8005"
+    depends_on:
+      redis:
+        condition: service_healthy
+      gulfwar-engine:
+        condition: service_started
