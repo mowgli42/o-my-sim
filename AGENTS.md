@@ -47,3 +47,16 @@ python3 -m venv .venv
 - `bus.subscribe` blocks; run subscribers in daemon threads or managed service processes.
 - Update `docs/o-my-uci-service-lifecycle-and-interop-spec.md` when topic contracts change.
 - Preserve existing local user changes; stage only files you intentionally modify.
+
+## Issue Tracking
+
+This project uses **bd (beads)** for issue tracking. Run `bd prime` for workflow context, or install hooks with `bd hooks install` for automatic context injection.
+
+Quick reference:
+
+- `bd ready` - find unblocked work
+- `bd create "Title" --type task --priority 2` - create an issue
+- `bd close <id>` - close completed work
+- `bd dolt push` - push Beads data when using a shared Beads remote
+
+For full workflow details, run `bd prime`.
