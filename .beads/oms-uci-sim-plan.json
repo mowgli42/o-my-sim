@@ -1,0 +1,609 @@
+{
+  "nodes": [
+    {
+      "key": "epic",
+      "title": "OMS-UCI-SIM: DCS Retribution + Open Arsenal simulator",
+      "type": "epic",
+      "priority": 1,
+      "description": "Extend o-my-sim with packages/oms_uci_sim: Retribution/pydcs scenarios, OMS platforms, AWACS/SAT feeds, UCI output, orchestrator, and Gulf War integration. See docs/OMS-UCI-SIM-ROADMAP.md.",
+      "labels": [
+        "oms-uci-sim"
+      ]
+    },
+    {
+      "key": "p0",
+      "title": "Phase 0: Setup & exploration",
+      "type": "epic",
+      "priority": 1,
+      "parent": "epic",
+      "description": "Package skeleton, vendor refs, UCI/OMS inventory, Pydantic models, CLI + YAML config.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-0"
+      ]
+    },
+    {
+      "key": "p0-vendor",
+      "title": "0.1 Vendor clone script (Retribution, pydcs, open-arsenal uci/oms)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p0",
+      "description": "Add scripts/vendor-clone.sh pinning dcs_retribution, pydcs, open-arsenal/uci, open-arsenal/oms under vendor/ or document submodule workflow.",
+      "acceptance": "Clone script runs; README notes reference repo paths and versions."
+    },
+    {
+      "key": "p0-pkg",
+      "title": "0.2 Create packages/oms_uci_sim skeleton",
+      "type": "task",
+      "priority": 1,
+      "parent": "p0",
+      "description": "pyproject.toml, src/oms_uci_sim/, depends on uci_common. Mirror uci_common layout.",
+      "acceptance": "pip install -e packages/oms_uci_sim succeeds."
+    },
+    {
+      "key": "p0-deps",
+      "title": "0.3 Add dependencies (pydcs, pydantic v2, lxml, pyyaml, typer)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p0",
+      "depends_on": [
+        "p0-pkg"
+      ],
+      "description": "Declare optional extras in pyproject; document in OMS-UCI-SIM-ROADMAP quickstart.",
+      "acceptance": "All deps install in venv without conflict with uci_common."
+    },
+    {
+      "key": "p0-inventory",
+      "title": "0.4 UCI/OMS message inventory doc",
+      "type": "task",
+      "priority": 2,
+      "parent": "p0",
+      "depends_on": [
+        "p0-vendor"
+      ],
+      "description": "Explore open-arsenal uci/oms repos; document TrackReport, PlatformStatus, SensorObservation, Command types, namespaces, examples. Extend open-arsenal-msg.md or docs/OMS-UCI-MESSAGE-INVENTORY.md.",
+      "acceptance": "Inventory lists target message types with schema paths and o-my-sim mapping."
+    },
+    {
+      "key": "p0-models",
+      "title": "0.5 Pydantic models for Platform, Track, SensorObservation",
+      "type": "task",
+      "priority": 1,
+      "parent": "p0",
+      "depends_on": [
+        "p0-pkg",
+        "p0-inventory"
+      ],
+      "description": "oms_uci_sim/models/ with typed core entities aligned to gw_messages dataclasses.",
+      "acceptance": "Models round-trip from dict/JSON; import without side effects."
+    },
+    {
+      "key": "p0-cli",
+      "title": "0.6 CLI skeleton + YAML config loader",
+      "type": "task",
+      "priority": 2,
+      "parent": "p0",
+      "depends_on": [
+        "p0-pkg",
+        "p0-models"
+      ],
+      "description": "Typer CLI (oms-uci-sim) with config command and run stub; YAML for scenario params, update rates, output format.",
+      "acceptance": "oms-uci-sim --help and oms-uci-sim config validate fixtures/oms_uci_sim/example.yaml succeed."
+    },
+    {
+      "key": "p1",
+      "title": "Phase 1: DCS Retribution integration",
+      "type": "epic",
+      "priority": 1,
+      "parent": "epic",
+      "depends_on": [
+        "p0"
+      ],
+      "description": "RetributionLoader, platform extraction, ground-truth provider, external assets, Gulf War fixture.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-1"
+      ]
+    },
+    {
+      "key": "p1-loader",
+      "title": "1.1 RetributionLoader / MissionAdapter",
+      "type": "task",
+      "priority": 1,
+      "parent": "p1",
+      "depends_on": [
+        "p0-vendor",
+        "p0-pkg"
+      ],
+      "description": "Load .miz or campaign JSON via pydcs/Retribution APIs; output internal scenario shape.",
+      "acceptance": "Loads sample campaign; extracts platform list with IDs and routes."
+    },
+    {
+      "key": "p1-extract",
+      "title": "1.2 Platform extraction (type, callsign, route, spawn times)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p1",
+      "depends_on": [
+        "p1-loader"
+      ],
+      "description": "Map Retribution aircraft packages to platform_routes-compatible route specs.",
+      "acceptance": "Each platform has timed waypoints or pattern (orbit/transit/station)."
+    },
+    {
+      "key": "p1-gt",
+      "title": "1.3 GroundTruthProvider position_at(sim_time)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p1",
+      "depends_on": [
+        "p1-extract"
+      ],
+      "description": "Interpolate Retribution routes; extend platform_routes logic for waypoint segments.",
+      "acceptance": "Unit tests: known waypoint times return expected lat/lon/alt/heading."
+    },
+    {
+      "key": "p1-external",
+      "title": "1.4 External assets config (AWACS racetrack, satellite passes)",
+      "type": "task",
+      "priority": 2,
+      "parent": "p1",
+      "depends_on": [
+        "p1-gt",
+        "p0-cli"
+      ],
+      "description": "YAML-defined assets not in Retribution native model; merge into ground truth.",
+      "acceptance": "External AWACS orbit and sat pass appear in GroundTruthProvider output."
+    },
+    {
+      "key": "p1-fixture",
+      "title": "1.5 Gulf War sample campaign fixture",
+      "type": "task",
+      "priority": 2,
+      "parent": "p1",
+      "depends_on": [
+        "p1-external"
+      ],
+      "description": "Strike package + AWACS orbit + tanker tracks; fixtures/scenarios/gulf_war_retribution.json or equivalent.",
+      "acceptance": "Fixture loads via RetributionLoader; documents platform count and timeline."
+    },
+    {
+      "key": "p2",
+      "title": "Phase 2: OMS platform simulation layer",
+      "type": "epic",
+      "priority": 1,
+      "parent": "epic",
+      "depends_on": [
+        "p1"
+      ],
+      "description": "OMSPlatform ABC, concrete types, state updates, registry.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-2"
+      ]
+    },
+    {
+      "key": "p2-abc",
+      "title": "2.1 OMSPlatform ABC + Fighter / AWACS / SatelliteProxy",
+      "type": "task",
+      "priority": 1,
+      "parent": "p2",
+      "depends_on": [
+        "p0-models",
+        "p1-gt"
+      ],
+      "description": "oms_uci_sim/platform/ module with base class and three concrete implementations.",
+      "acceptance": "Each type exposes capabilities, sensors, health, position update hook."
+    },
+    {
+      "key": "p2-oms",
+      "title": "2.2 OMS capability/service model from Open Arsenal",
+      "type": "task",
+      "priority": 2,
+      "parent": "p2",
+      "depends_on": [
+        "p0-inventory",
+        "p2-abc"
+      ],
+      "description": "Cross-reference OMS repo for service/interface definitions; map to platform attributes.",
+      "acceptance": "Platform models document OMS alignment in docstrings or types."
+    },
+    {
+      "key": "p2-state",
+      "title": "2.3 Platform state update logic",
+      "type": "task",
+      "priority": 1,
+      "parent": "p2",
+      "depends_on": [
+        "p2-abc",
+        "p1-gt"
+      ],
+      "description": "Aircraft follow routes; AWACS orbit; satellites follow pass schedule.",
+      "acceptance": "tick(dt) updates all platforms; positions match GroundTruthProvider."
+    },
+    {
+      "key": "p2-registry",
+      "title": "2.4 PlatformRegistry",
+      "type": "task",
+      "priority": 2,
+      "parent": "p2",
+      "depends_on": [
+        "p2-state"
+      ],
+      "description": "Query platforms by id, type, affiliation.",
+      "acceptance": "Registry returns correct subset for filter queries in tests."
+    },
+    {
+      "key": "p3",
+      "title": "Phase 3: AWACS & satellite feed simulation",
+      "type": "epic",
+      "priority": 1,
+      "parent": "epic",
+      "depends_on": [
+        "p2"
+      ],
+      "description": "Feed simulators with configurable noise, coverage, ground-truth separation.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-3"
+      ]
+    },
+    {
+      "key": "p3-awacs",
+      "title": "3.1 AWACSFeedSimulator",
+      "type": "task",
+      "priority": 1,
+      "parent": "p3",
+      "depends_on": [
+        "p2-registry",
+        "p0-models"
+      ],
+      "description": "Interval scan using geo.py coverage; extend gulfwar_sim/feeds.awacs_track with PD, error, classification.",
+      "acceptance": "Emits tracks at configured interval; only for platforms in coverage."
+    },
+    {
+      "key": "p3-sat",
+      "title": "3.2 SatelliteFeedSimulator",
+      "type": "task",
+      "priority": 1,
+      "parent": "p3",
+      "depends_on": [
+        "p2-registry"
+      ],
+      "description": "Pass windows produce geo-referenced observations / signal reports.",
+      "acceptance": "Observations only during pass windows; tied to mission timeline."
+    },
+    {
+      "key": "p3-config",
+      "title": "3.3 Feed configuration (coverage, noise, PD, fidelity)",
+      "type": "task",
+      "priority": 2,
+      "parent": "p3",
+      "depends_on": [
+        "p3-awacs",
+        "p3-sat",
+        "p0-cli"
+      ],
+      "description": "Pydantic FeedConfig in YAML; per-feed overrides.",
+      "acceptance": "Changing PD in config changes detection rate in tests."
+    },
+    {
+      "key": "p3-separation",
+      "title": "3.4 Ground-truth vs sensed data separation",
+      "type": "task",
+      "priority": 1,
+      "parent": "p3",
+      "depends_on": [
+        "p3-awacs",
+        "p3-sat"
+      ],
+      "description": "Explicit SensedTrack vs GroundTruthPosition types; feeds never expose truth directly.",
+      "acceptance": "Type system prevents accidental truth leak to UCI output path."
+    },
+    {
+      "key": "p4",
+      "title": "Phase 4: UCI message generation & output",
+      "type": "epic",
+      "priority": 1,
+      "parent": "epic",
+      "depends_on": [
+        "p0",
+        "p3"
+      ],
+      "description": "Serializers, mappers, file + Redis output, replay mode.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-4"
+      ]
+    },
+    {
+      "key": "p4-serial",
+      "title": "4.1 UCI serializers (TrackReport, PlatformStatus, SensorObservation)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p4",
+      "depends_on": [
+        "p0-inventory",
+        "p0-models"
+      ],
+      "description": "Extend messages.py/gw_messages.py patterns; lxml or ElementTree with Open Arsenal namespaces.",
+      "acceptance": "Sample XML matches open-arsenal examples structurally."
+    },
+    {
+      "key": "p4-map",
+      "title": "4.2 Mappers (sim track \u2192 UCI, platform \u2192 PlatformStatus, sat \u2192 Observation)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p4",
+      "depends_on": [
+        "p4-serial",
+        "p3-separation"
+      ],
+      "description": "oms_uci_sim/uci/ mapper functions.",
+      "acceptance": "Round-trip tests for each message type."
+    },
+    {
+      "key": "p4-file",
+      "title": "4.3 File output (timestamped UCI streams)",
+      "type": "task",
+      "priority": 2,
+      "parent": "p4",
+      "depends_on": [
+        "p4-map"
+      ],
+      "description": "Write per-type or combined log files with sim timestamps.",
+      "acceptance": "Run produces parseable XML files under configured output dir."
+    },
+    {
+      "key": "p4-redis",
+      "title": "4.4 Redis pub/sub output via bus.py",
+      "type": "task",
+      "priority": 1,
+      "parent": "p4",
+      "depends_on": [
+        "p4-map"
+      ],
+      "description": "Publish on topics.py constants (uci.raw.track, uci.platform.status, uci.signal.report).",
+      "acceptance": "Existing sensor services can subscribe without topic changes."
+    },
+    {
+      "key": "p4-replay",
+      "title": "4.5 Replay mode from recorded UCI logs",
+      "type": "task",
+      "priority": 3,
+      "parent": "p4",
+      "depends_on": [
+        "p4-file",
+        "p4-redis"
+      ],
+      "description": "Replay recorded streams at configurable rate; pattern from golden replay tests.",
+      "acceptance": "oms-uci-sim replay reproduces bus traffic from file."
+    },
+    {
+      "key": "p5",
+      "title": "Phase 5: Simulation orchestrator",
+      "type": "epic",
+      "priority": 1,
+      "parent": "epic",
+      "depends_on": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "description": "Simulator core, time modes, config, progress controls.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-5"
+      ]
+    },
+    {
+      "key": "p5-core",
+      "title": "5.1 Simulator class (load, time loop, feeds, output)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p5",
+      "depends_on": [
+        "p1-fixture",
+        "p2-registry",
+        "p3-config",
+        "p4-redis"
+      ],
+      "description": "Wrap gulfwar_engine/ScenarioDirector; coordinate platforms, feeds, UCI publish.",
+      "acceptance": "Single run produces UCI messages for full scenario duration."
+    },
+    {
+      "key": "p5-time",
+      "title": "5.2 Time modes (real-time, accelerated, discrete step)",
+      "type": "task",
+      "priority": 2,
+      "parent": "p5",
+      "depends_on": [
+        "p5-core"
+      ],
+      "description": "Wall-clock, compression factor, and step-by-step modes.",
+      "acceptance": "Accelerated mode completes faster than real-time; step mode advances on command."
+    },
+    {
+      "key": "p5-config",
+      "title": "5.3 Sim config (compression, start/end, seeds, output)",
+      "type": "task",
+      "priority": 2,
+      "parent": "p5",
+      "depends_on": [
+        "p0-cli",
+        "p5-core"
+      ],
+      "description": "SimConfig Pydantic model; random seed for sensor noise.",
+      "acceptance": "Same seed produces identical feed noise in two runs."
+    },
+    {
+      "key": "p5-progress",
+      "title": "5.4 Progress reporter + pause/step controls",
+      "type": "task",
+      "priority": 3,
+      "parent": "p5",
+      "depends_on": [
+        "p5-time"
+      ],
+      "description": "CLI progress bar; optional pause/step API for debugging.",
+      "acceptance": "Pause halts output; step advances one tick."
+    },
+    {
+      "key": "p6",
+      "title": "Phase 6: Toolset integration & visualization",
+      "type": "epic",
+      "priority": 2,
+      "parent": "epic",
+      "depends_on": [
+        "p5"
+      ],
+      "description": "Library API, geo export, microservice wiring, Gulf War E2E demo.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-6"
+      ]
+    },
+    {
+      "key": "p6-lib",
+      "title": "6.1 Importable library API",
+      "type": "task",
+      "priority": 2,
+      "parent": "p6",
+      "depends_on": [
+        "p5-core"
+      ],
+      "description": "Public exports: Simulator, RetributionLoader, PlatformRegistry, configs.",
+      "acceptance": "import oms_uci_sim; Simulator.from_config(...) works from external script."
+    },
+    {
+      "key": "p6-geo",
+      "title": "6.2 KML/GeoJSON export (routes + tracks)",
+      "type": "task",
+      "priority": 3,
+      "parent": "p6",
+      "depends_on": [
+        "p5-core"
+      ],
+      "description": "Export ground truth routes and sensed tracks for mapping tools.",
+      "acceptance": "Generated GeoJSON loads in standard viewers."
+    },
+    {
+      "key": "p6-compose",
+      "title": "6.3 docker-compose / microservice wiring",
+      "type": "task",
+      "priority": 2,
+      "parent": "p6",
+      "depends_on": [
+        "p4-redis",
+        "p5-core"
+      ],
+      "description": "Add oms-uci-sim service or script hook to docker-compose.gulfwar.yml.",
+      "acceptance": "compose up runs sim feeding existing correlator/display stack."
+    },
+    {
+      "key": "p6-demo",
+      "title": "6.4 Gulf War E2E example (AWACS + strike + SAT ISR)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p6",
+      "depends_on": [
+        "p6-compose",
+        "p1-fixture"
+      ],
+      "description": "scripts/demo-oms-uci-sim.sh runs full scenario through battlespace-display.",
+      "acceptance": "Demo script documented in README; produces rich UCI feed set."
+    },
+    {
+      "key": "p6-api",
+      "title": "6.5 Optional FastAPI status endpoint",
+      "type": "task",
+      "priority": 4,
+      "parent": "p6",
+      "depends_on": [
+        "p5-core"
+      ],
+      "description": "Lightweight /status showing active platforms and recent messages; battlespace-display remains primary UI.",
+      "acceptance": "GET /status returns JSON platform summary when sim running."
+    },
+    {
+      "key": "p7",
+      "title": "Phase 7: Validation, testing, documentation",
+      "type": "epic",
+      "priority": 2,
+      "parent": "epic",
+      "depends_on": [
+        "p6"
+      ],
+      "description": "Schema validation, tests, E2E, docs, future-proofing notes.",
+      "labels": [
+        "oms-uci-sim",
+        "phase-7"
+      ]
+    },
+    {
+      "key": "p7-xsd",
+      "title": "7.1 Schema validation against Open Arsenal artifacts",
+      "type": "task",
+      "priority": 2,
+      "parent": "p7",
+      "depends_on": [
+        "p4-serial",
+        "p6-demo"
+      ],
+      "description": "Validate generated XML against UCI XSD/samples in CI.",
+      "acceptance": "test_oms_uci_sim_schema_validation passes in run-tests.sh."
+    },
+    {
+      "key": "p7-unit",
+      "title": "7.2 Unit tests (interpolation, feeds, serialization)",
+      "type": "task",
+      "priority": 1,
+      "parent": "p7",
+      "depends_on": [
+        "p1-gt",
+        "p3-config",
+        "p4-map"
+      ],
+      "description": "tests/test_oms_uci_sim_*.py covering core modules.",
+      "acceptance": "All unit tests pass; no regression in existing test suite."
+    },
+    {
+      "key": "p7-e2e",
+      "title": "7.3 E2E test: Retribution load \u2192 sim \u2192 valid UCI output",
+      "type": "task",
+      "priority": 1,
+      "parent": "p7",
+      "depends_on": [
+        "p6-demo",
+        "p7-unit"
+      ],
+      "description": "Golden fixture end-to-end; compare message counts and key fields.",
+      "acceptance": "E2E test passes in CI without Retribution network dependency (use fixture)."
+    },
+    {
+      "key": "p7-docs",
+      "title": "7.4 README quickstart + extension guide",
+      "type": "task",
+      "priority": 2,
+      "parent": "p7",
+      "depends_on": [
+        "p6-demo"
+      ],
+      "description": "Update README, AGENTS.md repo map, OMS-UCI-SIM-ROADMAP acceptance section.",
+      "acceptance": "New contributor can run demo from docs alone."
+    },
+    {
+      "key": "p7-future",
+      "title": "7.5 Future-proofing notes (DIS bridge, sensor types)",
+      "type": "task",
+      "priority": 4,
+      "parent": "p7",
+      "depends_on": [
+        "p5-core"
+      ],
+      "description": "Document extension points in code comments for DIS Entity State PDUs and additional sensors.",
+      "acceptance": "Extension points documented in oms_uci_sim/README or module docstrings."
+    }
+  ]
+}

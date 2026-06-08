@@ -36,7 +36,8 @@ services/
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e packages/uci_common fastapi httpx uvicorn redis
+.venv/bin/pip install -e packages/uci_common -e 'packages/oms_uci_sim[dev]' fastapi httpx uvicorn redis
+./scripts/vendor-clone.sh   # optional: DCS Retribution + Open Arsenal refs
 ```
 
 ## Smoke test
@@ -54,6 +55,18 @@ docker compose -f docker-compose.gulfwar.yml up redis commlink-status platform-s
 ```
 
 See `docs/COMMLINK-OMS-INTEGRATION-ROADMAP.md`.
+
+## OMS-UCI-SIM (DCS Retribution + Open Arsenal)
+
+New simulator package `packages/oms_uci_sim/` extends (not replaces) `uci_common`.
+Reuse `platform_routes`, `gulfwar_sim/feeds`, `gw_messages`, `bus`, and existing microservices.
+
+```bash
+bd ready                    # next unblocked OMS-UCI-SIM task
+bd show o-my-sim-7a6        # program epic
+```
+
+See `docs/OMS-UCI-SIM-ROADMAP.md` and beads epic `o-my-sim-7a6`.
 
 ## Agent notes
 

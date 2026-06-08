@@ -1,54 +1,151 @@
 # o-my-sim
 
-Simulation tools split out from `o-my`.
+Simulation tools split out from [`o-my`](https://github.com/mowgli42/o-my). This repository is a **prototype battlespace stack** for Gulf War–era scenarios: scenario orchestration, synthetic sensor feeds, track fusion, OMS-style platform tasking, F2T2EA kill chains, commlink-driven subsystem state, and a Svelte operator display — all over a **UCI-shaped message bus** (Redis pub/sub stand-in for OMS ASB).
 
-This repository contains the Gulf War battlespace stack: scenario orchestration,
-sensor simulators, correlation/tasking/kill-chain processing, the mission advisor,
-and the Svelte battlespace display.
+---
 
-## What is here
+## Capabilities at a glance
 
-| Area | Paths |
-|------|-------|
-| Scenario fixtures | `fixtures/scenarios/`, `fixtures/golden/` |
-| Shared UCI-lite package | `packages/uci_common/` |
-| Sensor simulators | `services/*-sensor/`, `services/*-tracker/`, `services/platform-status-sim/` |
-| Processing services | `services/entity-correlator/`, `services/task-allocator/`, `services/kill-chain-service/`, `services/gulfwar-entity-sorter/` |
-| Operator UI and advisor | `services/battlespace-display/`, `services/mission-advisor/` |
-| Run scripts | `scripts/run-gulfwar-*.sh`, `scripts/demo-*.sh` |
+| Capability | What it does | Key paths |
+|------------|--------------|-----------|
+| **Scenario director** | Timeline events, feed activation, narrative | `gulfwar_sim/director.py`, `fixtures/scenarios/` |
+| **Synthetic sensors** | Link-16, AWACS, AIS, MTI, SAT SIGINT/IMINT | `gulfwar_sim/feeds.py`, `services/*-sensor/` |
+| **Ground truth vs sensed** | Exact platform routes internally; noisy tracks on the bus | `platform_routes.py`, feed simulators |
+| **Entity correlation** | Fuse raw tracks + signals → stable entities | `correlation.py`, `entity-correlator/` |
+| **OMS tasking** | Strike / CAP / SEAD assignment with readiness gates | `task_allocator.py`, `task-allocator/` |
+| **Commlink integration** | Directory XML → platform comm subsystems (SATCOM, HF, XMPP) | `commlink-status/`, `platform_comm_state.py` |
+| **F2T2EA kill chain** | Find–Fix–Track–Target–Engage–Assess state machine | `kill_chain_orchestrator.py`, FKCM UI |
+| **Mission advisor** | Rule/LLM suggestions on the attention queue | `mission_advisor_rules.py`, `mission-advisor/` |
+| **Battlespace display** | Map, tracks, sources, decisions, assess, kill-chain tabs | `services/battlespace-display/` |
+| **OMS-UCI-SIM** *(in progress)* | DCS Retribution routes + Open Arsenal UCI output | `packages/oms_uci_sim/`, beads epic `o-my-sim-7a6` |
+
+### Design principles
+
+- **UCI-first messaging** — XML payloads on named `uci.*` topics; see [lifecycle spec](docs/o-my-uci-service-lifecycle-and-interop-spec.md).
+- **Modular microservices** — Monolith demo (`run-gulfwar-local.py`) or full Docker stack; same contracts.
+- **Prototype, not production** — Tier B UCI-Lite headers; Redis not certified ASB; realistic *behavior* over certification.
+- **Extend, don't fork** — New sim work (`oms_uci_sim`) wraps existing `uci_common` feeds, routes, and bus code.
+
+---
+
+## Screenshots
+
+### Gulf War operator display
+
+Desert Storm scenario (~90 simulated minutes). Capture with `./scripts/demo-presentation.sh`.
+
+| Battlespace map | Track registry | Sensor sources |
+|-----------------|----------------|----------------|
+| ![Battlespace map](docs/images/gulfwar-map.png) | ![Tracks](docs/images/gulfwar-tracks.png) | ![Sources](docs/images/gulfwar-sources.png) |
+
+| CAOC decisions / tasking | Kill chain (F2T2EA) | BDA / Assess |
+|--------------------------|---------------------|--------------|
+| ![Decisions](docs/images/gulfwar-decisions.png) | ![Kill chain](docs/images/gulfwar-killchain.png) | ![Assess](docs/images/gulfwar-assess.png) |
+
+| Mission advisor |
+|-----------------|
+| ![Advisor](docs/images/gulfwar-advisor.png) |
+
+Staged presentation sequence: [`docs/images/presentation/`](docs/images/presentation/) (ATO → advisor → feeds live → SCUD hunt → SEAD queue → BDA).
+
+### OMS-UCI-SIM program (Phase 0 landed)
+
+Planned integration: **DCS Retribution** campaigns → ground-truth motion → AWACS/SAT feeds → **Open Arsenal UCI** messages → existing microservices.
+
+![OMS-UCI-SIM architecture](docs/images/oms-uci-sim/architecture-flow.png)
+
+![CLI and beads workflow](docs/images/oms-uci-sim/cli-and-beads.png)
+
+Regenerate: `python scripts/capture-oms-uci-sim-screenshots.py`
+
+---
 
 ## Quick start
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e packages/uci_common fastapi httpx uvicorn redis
+.venv/bin/pip install -e packages/uci_common -e 'packages/oms_uci_sim[dev]' fastapi httpx uvicorn redis
 ./scripts/run-tests.sh
 ```
 
-Run the single-process demo:
+### Single-process demo (fastest)
 
 ```bash
-./scripts/demo-presentation.sh
+./scripts/demo-presentation.sh   # builds UI, starts API, captures screenshots
+# Live: http://127.0.0.1:8080  (API :8004)
 ```
 
-Run the microservice stack:
+Or manually:
+
+```bash
+python3 scripts/run-gulfwar-local.py
+cd services/battlespace-display/web && npm install && npm run dev
+```
+
+### Microservice stack
 
 ```bash
 ./scripts/run-gulfwar-full-stack.sh
-```
-
-With Docker/Compose available:
-
-```bash
+# or
 docker compose -f docker-compose.gulfwar.yml up --build
 ```
 
+Includes **commlink-status** + **platform-status-sim** for comm subsystem enrichment:
+
+```bash
+docker compose -f docker-compose.gulfwar.yml up redis commlink-status platform-status-sim
+```
+
+### OMS-UCI-SIM (Phase 0)
+
+```bash
+.venv/bin/oms-uci-sim config fixtures/oms_uci_sim/example.yaml
+./scripts/vendor-clone.sh          # DCS Retribution + Open Arsenal refs
+bd ready                           # next beads task (Phase 1+)
+```
+
+---
+
+## Repository map
+
+| Area | Paths |
+|------|-------|
+| Scenario fixtures | `fixtures/scenarios/`, `fixtures/golden/`, `fixtures/oms_uci_sim/` |
+| Shared UCI package | `packages/uci_common/` |
+| Retribution / UCI sim *(WIP)* | `packages/oms_uci_sim/` |
+| Sensor simulators | `services/*-sensor/`, `services/*-tracker/`, `platform-status-sim/` |
+| Commlink publisher | `services/commlink-status/` |
+| Processing | `entity-correlator/`, `task-allocator/`, `kill-chain-service/` |
+| Operator UI | `services/battlespace-display/`, `services/mission-advisor/` |
+| Run scripts | `scripts/demo-*.sh`, `scripts/run-gulfwar-*.sh`, `scripts/capture-*.py` |
+
+---
+
 ## Documentation
 
-- `docs/GULF_WAR_MICROSERVICES.md` - service map, ports, and run commands
-- `docs/GULF_WAR_SCENARIO.md` - operator scenario walkthrough
-- `docs/FOLLOW_ON_GULF_WAR.md` - architecture and processing design
-- `docs/o-my-uci-service-lifecycle-and-interop-spec.md` - topics and lifecycle contracts
-- `docs/TESTING_MATRIX.md` - test coverage by service/topic
+| Doc | Purpose |
+|-----|---------|
+| [GULF_WAR_SCENARIO.md](docs/GULF_WAR_SCENARIO.md) | Operator narrative — *Hour Before the Storm* |
+| [GULF_WAR_MICROSERVICES.md](docs/GULF_WAR_MICROSERVICES.md) | Service map, ports, run commands |
+| [FOLLOW_ON_GULF_WAR.md](docs/FOLLOW_ON_GULF_WAR.md) | Architecture and processing design |
+| [COMMLINK-OMS-INTEGRATION-ROADMAP.md](docs/COMMLINK-OMS-INTEGRATION-ROADMAP.md) | Commlink Phases 1–5 (Phases 4–5 complete) |
+| [OMS-UCI-SIM-ROADMAP.md](docs/OMS-UCI-SIM-ROADMAP.md) | Retribution + Open Arsenal program (Phases 0–7) |
+| [OMS-UCI-MESSAGE-INVENTORY.md](docs/OMS-UCI-MESSAGE-INVENTORY.md) | UCI message ↔ o-my-sim mapping |
+| [o-my-uci-service-lifecycle-and-interop-spec.md](docs/o-my-uci-service-lifecycle-and-interop-spec.md) | Topics and lifecycle contracts |
+| [TESTING_MATRIX.md](docs/TESTING_MATRIX.md) | Test coverage by service/topic |
+| [ROADMAP.md](docs/ROADMAP.md) | Phase 1–3 program milestones |
+| [AGENTS.md](AGENTS.md) | Guide for AI coding agents |
 
-The ADS-B prototype remains in `o-my`.
+---
+
+## Issue tracking (beads)
+
+```bash
+bd ready              # unblocked work
+bd show o-my-sim-7a6  # OMS-UCI-SIM program epic
+bd blocked            # dependency status
+```
+
+---
+
+The ADS-B prototype remains in [`o-my`](https://github.com/mowgli42/o-my).
