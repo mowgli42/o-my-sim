@@ -14,6 +14,9 @@ packages/uci_common/src/uci_common/
   gulfwar_engine.py            Monolith demo engine
   correlation.py               Track/signal fusion
   task_allocator.py            Platform tasking logic
+  commlink_messages.py         Commlink inventory/status/reservation XML (from o-my)
+  commlink_mapping.py          Directory contact → platform, resource → subsystem
+  platform_comm_state.py       Ingest uci.commlink.* into per-platform state
   kill_chain_orchestrator.py   F2T2EA state machine
   mission_advisor_rules.py     Advisor suggestions
 
@@ -25,6 +28,8 @@ services/
   kill-chain-service/          Kill-chain service
   battlespace-display/         API + Svelte operator UI
   mission-advisor/             Rule/LLM advisor service
+  platform-status-sim/         OMS platform status + commlink subscriber
+  commlink-status/             Directory-driven commlink publisher (o-my contract)
 ```
 
 ## Local setup
@@ -39,6 +44,16 @@ python3 -m venv .venv
 ```bash
 ./scripts/run-tests.sh
 ```
+
+## Commlink integration (Phases 4–5)
+
+`platform-status-sim` subscribes to `uci.commlink.inventory`, `.status`, and `.reservation` and merges comm subsystem state into `PlatformStatusReport.subsystems` via `fixtures/commlink_platform_mapping.json`. `task_allocator` and `task_readiness` gate strike/CAP roles on comm availability.
+
+```bash
+docker compose -f docker-compose.gulfwar.yml up redis commlink-status platform-status-sim
+```
+
+See `docs/COMMLINK-OMS-INTEGRATION-ROADMAP.md`.
 
 ## Agent notes
 

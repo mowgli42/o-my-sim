@@ -10,13 +10,15 @@ from fastapi import FastAPI
 from uci_common.gw_messages import PlatformStatusReport, build_platform_status_xml, parse_task_status_xml, parse_task_xml
 from uci_common.gulfwar_sim.feeds import platform_status
 from uci_common.gulfwar_sim.sensor_runtime import SensorSimRuntime
-from uci_common.topics import TOPIC_PLATFORM_STATUS, TOPIC_TASK, TOPIC_TASK_STATUS
+from uci_common.platform_comm_state import get_platform_comm_state
+from uci_common.topics import COMMLINK_TOPICS, TOPIC_PLATFORM_STATUS, TOPIC_TASK, TOPIC_TASK_STATUS
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("platform-status-sim")
 
 app = FastAPI(title="Platform Status Sim", version="0.1.0")
 runtime = SensorSimRuntime()
+_comm_state = get_platform_comm_state()
 _published = 0
 _platform_tasks: dict[str, str] = {}
 _platform_active_count: dict[str, int] = {}
@@ -51,6 +53,10 @@ def _handle_task_bus(topic: str, xml_body: str) -> None:
         logger.exception("platform-status task handler error")
 
 
+def _handle_commlink_bus(topic: str, xml_body: str) -> None:
+    _comm_state.ingest(topic, xml_body)
+
+
 def _on_clock(sim: float) -> None:
     global _published
     for plat in runtime.scenario.get("coalitionPlatforms", []):
@@ -61,6 +67,7 @@ def _on_clock(sim: float) -> None:
             sim,
             _platform_active_count.get(pid, 0),
             active_task_id=_platform_tasks.get(pid, ""),
+            comm_subsystems=_comm_state.platform_subsystems(pid),
         )
         ps = PlatformStatusReport(**meta)
         runtime.bus.publish(TOPIC_PLATFORM_STATUS, build_platform_status_xml(ps))
@@ -77,10 +84,16 @@ def startup() -> None:
         target=lambda: runtime.bus.subscribe([TOPIC_TASK, TOPIC_TASK_STATUS], _handle_task_bus),
         daemon=True,
     ).start()
+    threading.Thread(
+        target=lambda: runtime.bus.subscribe(COMMLINK_TOPICS, _handle_commlink_bus),
+        daemon=True,
+    ).start()
+    logger.info("Subscribed to commlink topics: %s", ", ".join(COMMLINK_TOPICS))
 
 
 @app.get("/health")
 def health() -> dict:
+    comm_platforms = _comm_state.all_platform_subsystems()
     return {
         "status": "ok",
         "service": "platform-status-sim",
@@ -88,4 +101,5 @@ def health() -> dict:
         "sim_minutes": runtime.sim_minutes,
         "platforms": len(runtime.scenario.get("coalitionPlatforms", [])),
         "tasked_platforms": len(_platform_tasks),
+        "commlink_platforms": len(comm_platforms),
     }

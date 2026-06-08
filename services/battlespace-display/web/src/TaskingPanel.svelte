@@ -99,7 +99,15 @@
           {#if p.subsystems && Object.keys(p.subsystems).length}
             <div class="subs">
               {#each Object.entries(p.subsystems) as [name, status]}
-                <span class="sub" class:off={status === "OFF" || status === "N/A"} title={name}>{name}: {status}</span>
+                <span
+                  class="sub"
+                  class:off={status === "OFF" || status === "N/A"}
+                  class:comm={name.includes(":")}
+                  class:unavailable={status === "UNAVAILABLE" || status === "CONFLICTED"}
+                  class:metered={status === "METERED_ACTIVE"}
+                  class:reserved={status === "RESERVED" || status === "REQUESTED"}
+                  title={name}
+                >{name}: {status}</span>
               {/each}
             </div>
           {/if}
@@ -240,6 +248,21 @@
   .sub.off {
     background: rgba(100, 116, 139, 0.2);
     color: #94a3b8;
+  }
+  .sub.comm {
+    border: 1px solid rgba(34, 211, 238, 0.25);
+  }
+  .sub.unavailable {
+    background: rgba(255, 75, 75, 0.2);
+    color: #fca5a5;
+  }
+  .sub.metered {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+  }
+  .sub.reserved {
+    background: rgba(34, 211, 238, 0.2);
+    color: #67e8f9;
   }
   .tasks-col {
     min-height: 0;
