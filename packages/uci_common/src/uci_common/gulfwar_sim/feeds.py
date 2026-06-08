@@ -100,6 +100,38 @@ def signal_from_cue(cue: dict[str, Any]) -> SignalReport:
     )
 
 
+def merge_comm_subsystems(
+    base_subsystems: dict[str, str],
+    comm_subsystems: dict[str, str] | None,
+) -> dict[str, str]:
+    merged = dict(base_subsystems)
+    if comm_subsystems:
+        merged.update(comm_subsystems)
+    return merged
+
+
+def comm_degraded_readiness(
+    subsystems: dict[str, str],
+    readiness: str,
+    *,
+    active_task_id: str = "",
+) -> str:
+    if active_task_id:
+        return readiness
+    comm_values = [
+        v
+        for k, v in subsystems.items()
+        if ":" in k and k.split(":", 1)[0] in ("satcom", "radio", "mcc", "voip", "xmpp", "comm")
+    ]
+    if not comm_values:
+        return readiness
+    if any(v in ("UNAVAILABLE", "CONFLICTED") for v in comm_values):
+        return "YELLOW" if readiness == "GREEN" else readiness
+    if any(v in ("DEGRADED", "REQUESTED") for v in comm_values):
+        return "YELLOW" if readiness == "GREEN" else readiness
+    return readiness
+
+
 def platform_status(
     platform: dict[str, Any],
     positions: dict[str, dict[str, float]],
@@ -107,6 +139,7 @@ def platform_status(
     active_tasks: int = 0,
     *,
     active_task_id: str = "",
+    comm_subsystems: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     pid = platform["platformId"]
     pos = positions.get(pid, {"lat": 27.0, "lon": 49.0})
@@ -125,6 +158,8 @@ def platform_status(
         readiness = "YELLOW"
     if active_task_id:
         readiness = "BLUE"
+    subs = merge_comm_subsystems(subs, comm_subsystems)
+    readiness = comm_degraded_readiness(subs, readiness, active_task_id=active_task_id)
     return {
         "platform_id": pid,
         "callsign": platform.get("callsign", pid),

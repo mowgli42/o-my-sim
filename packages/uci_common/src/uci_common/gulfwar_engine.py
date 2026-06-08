@@ -1040,7 +1040,9 @@ class GulfWarEngine:
 
     def _publish_platform_status(self) -> None:
         from uci_common.gulfwar_sim.feeds import platform_status as build_plat_meta
+        from uci_common.platform_comm_state import get_platform_comm_state
 
+        comm_state = get_platform_comm_state()
         for p in self._scenario.get("coalitionPlatforms", []):
             pid = p["platformId"]
             active_task_id = ""
@@ -1056,6 +1058,7 @@ class GulfWarEngine:
                 self._sim_minutes,
                 active,
                 active_task_id=active_task_id,
+                comm_subsystems=comm_state.platform_subsystems(pid),
             )
             ps = PlatformStatusReport(**meta)
             self._platforms[pid] = ps

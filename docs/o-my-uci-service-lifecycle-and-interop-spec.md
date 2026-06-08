@@ -91,6 +91,9 @@ Rows publish → columns subscribe. `●` = required for Profile C.
 | `uci.raw.track` | | pub | sub | | | | sub¹ | |
 | `uci.signal.report` | | pub | sub | sub | sub | sub | sub¹ | sub |
 | `uci.platform.status` | | pub | | sub | | | sub | sub |
+| `uci.commlink.inventory` | commlink-status | | sub | | | | | |
+| `uci.commlink.status` | commlink-status | | sub | | | | | |
+| `uci.commlink.reservation` | commlink-status | | sub | | | | | |
 | `uci.correlated.entity` | | | pub | sub | sub | sub | sub | sub |
 | `uci.correlation.event` | | | pub | | | | sub¹ | |
 | `uci.task` | | | | pub | sub | | sub | sub |
@@ -120,7 +123,10 @@ All Gulf War bodies use namespace `urn:omy:gulfwar:1.0` with UCI header wrapper.
 | `ScenarioEvent` | `uci.scenario.event` | scenario-director | Timeline inject (feeds, HVT phase, task request) |
 | `RawTrackUpdate` | `uci.raw.track` | sensor sims | Pre-correlation track |
 | `SignalReport` | `uci.signal.report` | sat-feed-sensor | SAT cue |
-| `PlatformStatusReport` | `uci.platform.status` | platform-status-sim | OMS platform state |
+| `PlatformStatusReport` | `uci.platform.status` | platform-status-sim | OMS platform state (includes comm subsystems) |
+| `CommLinkInventoryReport` | `uci.commlink.inventory` | commlink-status | Directory inventory snapshot |
+| `CommLinkStatusReport` | `uci.commlink.status` | commlink-status | Per-link status + billing |
+| `CommLinkReservationReport` | `uci.commlink.reservation` | commlink-status | Reservation windows |
 | `CorrelatedEntity` | `uci.correlated.entity` | correlator, engine¹ | Fused entity |
 | `CorrelationEvent` | `uci.correlation.event` | correlator | MERGE/SPAWN audit |
 | `Task` | `uci.task` | task-allocator, advisor (ISR) | Assignment |

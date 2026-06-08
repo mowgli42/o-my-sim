@@ -4,12 +4,44 @@ from __future__ import annotations
 
 from typing import Any
 
+from uci_common.commlink_mapping import (
+    CommlinkPlatformMapping,
+    comm_subsystem_blocks_strike,
+    is_comm_subsystem_key,
+    platform_has_usable_comms,
+)
+from uci_common.gw_messages import PlatformStatusReport
+
 STRIKE_ROLES = frozenset({"STRIKE", "SEAD", "CAS", "MARITIME_STRIKE"})
 ISR_ROLES = frozenset({"ISR", "ISR_COLLECTION", "RECON"})
 
 # Semi-major axis above this (nm) blocks strike-class tasking until imagery refines Fix.
 DEFAULT_MAX_STRIKE_CUE_SEMI_MAJOR_NM = 5.0
 DEFAULT_MIN_STRIKE_CONFIDENCE = 0.5
+
+
+def assess_platform_comm_for_role(
+    platform: PlatformStatusReport | None,
+    role: str,
+    *,
+    mapping: CommlinkPlatformMapping | None = None,
+) -> list[str]:
+    if platform is None:
+        return []
+    mapping = mapping or CommlinkPlatformMapping.load()
+    if role not in mapping.strike_roles_require_comms and role not in STRIKE_ROLES:
+        return []
+    subs = platform.subsystems or {}
+    comm_entries = {k: v for k, v in subs.items() if is_comm_subsystem_key(k)}
+    if not comm_entries:
+        return []
+    if not platform_has_usable_comms(subs, mapping):
+        return ["comm_unavailable"]
+    if any(comm_subsystem_blocks_strike(v) for v in comm_entries.values()):
+        return ["reservation_pending"]
+    if any(v == "DEGRADED" for v in comm_entries.values()) and role in STRIKE_ROLES:
+        return ["satcom_degraded"]
+    return []
 
 
 def assess_task_readiness(
@@ -22,6 +54,8 @@ def assess_task_readiness(
     entity_meta: dict[str, Any] | None = None,
     kill_chain: dict[str, Any] | None = None,
     lifecycle_state: str | None = None,
+    platform: PlatformStatusReport | None = None,
+    comm_mapping: CommlinkPlatformMapping | None = None,
     max_cue_semi_major_nm: float = DEFAULT_MAX_STRIKE_CUE_SEMI_MAJOR_NM,
     min_strike_confidence: float = DEFAULT_MIN_STRIKE_CONFIDENCE,
 ) -> tuple[list[str], bool]:
@@ -69,6 +103,8 @@ def assess_task_readiness(
         phase = kill_chain.get("phase", "Find")
         if phase in ("Find",) and "no_custody" not in blocking and not entity:
             blocking.append("kill_chain_not_fixed")
+
+        blocking.extend(assess_platform_comm_for_role(platform, role, mapping=comm_mapping))
 
     return blocking, len(blocking) == 0
 

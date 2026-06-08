@@ -1,0 +1,22 @@
+{
+  "contactToPlatform": {
+    "c008-aircraft-eagle-one": "COAL-F15C-01",
+    "c009-aircraft-hawk-two": "COAL-F15C-02",
+    "c010-uav-raven-three": "COAL-E3-01",
+    "c005-mobile-unit-bravo": "COAL-FA18-01",
+    "c006-mobile-unit-charlie": "COAL-F16C-01"
+  },
+  "resourceKinds": {
+    "res-muos-t3k": "satcom",
+    "res-iridium-lband": "satcom",
+    "res-o3b-ka7": "satcom",
+    "res-wgs-x2": "satcom",
+    "res-hf-net": "radio",
+    "res-vhf-net": "radio",
+    "res-mobile-command-center": "mcc",
+    "res-ip-voice": "voip",
+    "res-xmpp-core": "xmpp"
+  },
+  "strikeRolesRequireComms": ["STRIKE", "SEAD", "CAS", "MARITIME_STRIKE", "DEEP_STRIKE", "CAP"],
+  "criticalSubsystemPrefixes": ["satcom:", "radio:", "datalink"]
+}

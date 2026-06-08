@@ -70,6 +70,18 @@ services:
     depends_on:
       - scenario-director
 
+  commlink-status:
+    build:
+      context: .
+      dockerfile: services/commlink-status/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      COMMLINK_DIRECTORY_XML: /app/fixtures/commlink-directory-v1.1.xml
+      STATUS_INTERVAL_SEC: "5"
+    depends_on:
+      redis:
+        condition: service_healthy
+
   platform-status-sim:
     build:
       context: .
@@ -78,6 +90,7 @@ services:
       REDIS_URL: redis://redis:6379/0
     depends_on:
       - scenario-director
+      - commlink-status
 
   entity-correlator:
     build:

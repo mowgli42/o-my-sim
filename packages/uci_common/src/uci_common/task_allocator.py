@@ -15,7 +15,8 @@ from uci_common.gw_messages import (
     build_task_status_xml,
     build_task_xml,
 )
-from uci_common.task_readiness import assess_task_readiness
+from uci_common.commlink_mapping import CommlinkPlatformMapping, platform_has_usable_comms
+from uci_common.task_readiness import STRIKE_ROLES, assess_platform_comm_for_role, assess_task_readiness
 from uci_common.topics import TOPIC_TASK, TOPIC_TASK_STATUS
 
 ROLE_CAPABILITIES: dict[str, set[str]] = {
@@ -62,6 +63,7 @@ class TaskAllocator:
         self._on_assigned = on_assigned
         self._task_defaults = scenario.get("taskAllocationDefaults", {})
         self._hvt_by_id = {h["entityId"]: h for h in scenario.get("highValueTargets", [])}
+        self._comm_mapping = CommlinkPlatformMapping.load()
         self.state = TaskAllocatorState()
         self._lock = threading.Lock()
 
@@ -174,10 +176,17 @@ class TaskAllocator:
         weights = self._task_defaults.get("weights", {})
         max_dist = float(self._task_defaults.get("maxAssignDistanceNm", 250))
 
+        comm_capable_candidates = 0
         for pid, ps in self.state.platforms.items():
             plat = next((x for x in self._scenario.get("coalitionPlatforms", []) if x["platformId"] == pid), None)
             if not plat:
                 continue
+            if role in self._comm_mapping.strike_roles_require_comms or role in STRIKE_ROLES:
+                if ps.subsystems and not platform_has_usable_comms(ps.subsystems, self._comm_mapping):
+                    continue
+                if assess_platform_comm_for_role(ps, role, mapping=self._comm_mapping):
+                    continue
+                comm_capable_candidates += 1
             plat_caps = set(plat.get("capabilities", []))
             gap = 0 if caps_needed & plat_caps else 50.0
             d = haversine_nm(ps.latitude, ps.longitude, float(pos["lat"]), float(pos["lon"]))
@@ -197,9 +206,16 @@ class TaskAllocator:
             with self._lock:
                 t = self.state.tasks.get(task_id)
                 if t:
-                    t["lifecycle_state"] = "ABORTED"
-                    t["status"] = "ABORTED"
-                    t["notes"] = "No suitable platform in range"
+                    if comm_capable_candidates == 0 and role in self._comm_mapping.strike_roles_require_comms:
+                        t["lifecycle_state"] = "QUEUED"
+                        t["status"] = "QUEUED"
+                        t["blocking_reasons"] = ["comm_unavailable"]
+                        t["is_actionable"] = False
+                        t["notes"] = "Queued: comm_unavailable"
+                    else:
+                        t["lifecycle_state"] = "ABORTED"
+                        t["status"] = "ABORTED"
+                        t["notes"] = "No suitable platform in range"
             return
 
         with self._lock:
