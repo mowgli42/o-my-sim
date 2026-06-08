@@ -1,0 +1,33 @@
+scenario_id: gulf_war_retribution_demo
+campaign_path: fixtures/scenarios/gulf_war_retribution.json
+start_time_min: 0
+end_time_min: 90
+time_mode: accelerated
+time_compression: 120
+random_seed: 1991
+
+awacs:
+  update_interval_sec: 8
+  detection_probability: 0.88
+  position_error_nm: 0.4
+  coverage_radius_nm: 280
+
+satellite:
+  update_interval_sec: 45
+  detection_probability: 0.75
+  coverage_radius_nm: 40
+
+output:
+  format: both
+  directory: output/oms_uci_sim
+  redis_url: redis://localhost:6379/0
+
+external_assets:
+  - platform_id: AWACS-E3-01
+    kind: awacs
+    pattern: racetrack
+    center_lat: 29.2
+    center_lon: 47.8
+    radius_nm: 55
+    altitude_feet: 28000
+    speed_kts: 380
