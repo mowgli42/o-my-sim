@@ -3,11 +3,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-export PYTHONPATH="${ROOT}/packages/uci_common/src:${ROOT}/services/battlespace-display/api:${ROOT}/services/task-allocator:${ROOT}/services/kill-chain-service:${PYTHONPATH:-}"
+export PYTHONPATH="${ROOT}/packages/uci_common/src:${ROOT}/packages/oms_uci_sim/src:${ROOT}/services/battlespace-display/api:${ROOT}/services/task-allocator:${ROOT}/services/kill-chain-service:${PYTHONPATH:-}"
 # Avoid blocking redis.subscribe in service TestClient tests unless integration job sets REDIS_URL
 export REDIS_URL="${REDIS_URL:-memory://}"
 
-pip install -q fastapi httpx 2>/dev/null || pip install fastapi httpx
+python3 -c "import fastapi" 2>/dev/null || pip install --break-system-packages -q fastapi httpx
+python3 -c "import pydantic" 2>/dev/null || pip install --break-system-packages -q pydantic pyyaml typer lxml
 
 echo "== Scenario fixture =="
 python3 scripts/validate-scenario.py

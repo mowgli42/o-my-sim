@@ -40,6 +40,7 @@ Legend: ✅ covered · ◐ partial · ⬜ not yet · — n/a
 | `sat-feed-sensor` | 8015 | ✅ feeds | ⬜ | ⬜ | ⬜ | ⬜ | ◐ |
 | `platform-status-sim` | 8016 | ◐ | ⬜ | — | ⬜ | ⬜ | ◐ |
 | `entity-correlator` | 8017 | ✅ | ✅ `test_entity_correlator` | — | ⬜ | ⬜ | ◐ |
+| `oms_uci_sim` feed fusion | — | ✅ `test_oms_uci_sim_mappers` | ✅ `test_feed_fusion_pipeline` | — | ✅ `feed_fusion_multisource` | ◐ ingest | — |
 | `task-allocator` | 8018 | ◐ | ✅ `test_task_allocator` | — | ✅ chain | ⬜ | ◐ |
 | `kill-chain-service` | 8019 | ◐ | ✅ `test_kill_chain_orchestrator` | — | ✅ chain | ⬜ | ◐ |
 | `gulfwar-entity-sorter` | 8020 | ◐ | ✅ `test_threat_picture` | — | ⬜ | ⬜ | ◐ |
@@ -58,9 +59,9 @@ Legend: ✅ covered · ◐ partial · ⬜ not yet · — n/a
 | `uci.entity.notification` | `test_messages` | Docker compose manual |
 | `uci.scenario.clock` | `test_gulfwar_sim_messages` | `test_scenario_director` |
 | `uci.scenario.event` | `test_gulfwar_sim_messages` | `test_scenario_director` |
-| `uci.raw.track` | `test_gulfwar_feeds` | sim publish (manual) |
-| `uci.signal.report` | `test_gulfwar_sim_messages` | golden replay |
-| `uci.correlated.entity` | `test_entity_correlator` | engine ingest |
+| `uci.raw.track` | `test_gulfwar_feeds`, `test_feed_fusion_pipeline` | sim publish (manual) |
+| `uci.signal.report` | `test_gulfwar_sim_messages`, `test_feed_fusion_pipeline` | golden replay |
+| `uci.correlated.entity` | `test_entity_correlator`, `test_feed_fusion_pipeline` | engine ingest |
 | `uci.task` / `uci.task.status` | `test_task_allocator` | `test_external_task_ingest` |
 | `uci.killchain.state` | `test_kill_chain_orchestrator` | golden replay |
 | `uci.threat.picture` | `test_threat_picture` | — |
@@ -74,6 +75,7 @@ Legend: ✅ covered · ◐ partial · ⬜ not yet · — n/a
 | Fixture | Test | Asserts |
 |---------|------|---------|
 | [fixtures/golden/mini_f2t2ea_sequence.json](../fixtures/golden/mini_f2t2ea_sequence.json) | `test_golden_bus_replay.py` | Kill-chain phases after task status chain |
+| [fixtures/golden/feed_fusion_multisource_sequence.json](../fixtures/golden/feed_fusion_multisource_sequence.json) | `test_feed_fusion_pipeline.py` | Multi-feed merge, SAT cue assoc, OMS platform link, UCI XML round-trip |
 
 **Adding a golden sequence**
 

@@ -1,0 +1,11 @@
+{
+  "description": "Golden feed-fusion sequence: LINK16+AWACS merge, SAT cue assoc, OMS platform link",
+  "fixture": "fixtures/oms_uci_sim/feed_fusion_demo.json",
+  "expect": {
+    "min_entities": 4,
+    "min_correlation_events": 5,
+    "feeds_seen": ["AIS", "AWACS", "LINK16", "MTI", "SAT_SIGINT"],
+    "has_platform_link": true,
+    "interface_topics": ["uci.raw.track", "uci.signal.report", "uci.correlated.entity", "uci.correlation.event"]
+  }
+}

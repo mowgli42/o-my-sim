@@ -1,0 +1,124 @@
+{
+  "description": "Multi-source external feed ingest → correlate → OMS platform fusion (review demo)",
+  "scenario_id": "gulf_war_feed_fusion_demo",
+  "sim_time_min": 15.0,
+  "fleet_fixture": "fixtures/scenarios/coalition_fleet_addon.json",
+  "platform_link_gate_nm": 5.0,
+  "correlation_defaults": {
+    "positionGateNm": 5.0,
+    "surfaceGateNm": 2.0,
+    "signalCueAssociationNm": 3.0,
+    "spawnThreshold": 12.0,
+    "mergeThreshold": 8.0
+  },
+  "platform_status": [
+    {
+      "platformId": "COAL-F15C-03",
+      "callsign": "EAGLE03",
+      "type": "F-15C",
+      "role": "CAP",
+      "route": {
+        "pattern": "cap_station",
+        "name": "EAST_CAP",
+        "centerLat": 28.8,
+        "centerLon": 48.8,
+        "radiusNm": 45,
+        "altitudeFeet": 26000,
+        "speedKts": 480
+      },
+      "initialFuelPercent": 74,
+      "weaponsRemaining": 4,
+      "subsystems": {
+        "radar": "ONLINE",
+        "datalink": "ONLINE",
+        "weapons": "READY",
+        "navigation": "ONLINE"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "L16-TN-01",
+      "source_feed": "LINK16",
+      "domain": "AIR",
+      "latitude": 29.5,
+      "longitude": 47.5,
+      "altitude_feet": 22000,
+      "platform_type": "MiG-29",
+      "affiliation": "OPFOR",
+      "track_quality": 0.92,
+      "sim_time_min": 15.0
+    },
+    {
+      "track_id": "BW-IRQ-MIG29-01",
+      "source_feed": "AWACS",
+      "domain": "AIR",
+      "latitude": 29.51,
+      "longitude": 47.49,
+      "platform_type": "MiG-29",
+      "affiliation": "OPFOR",
+      "track_quality": 0.85,
+      "sim_time_min": 15.0
+    },
+    {
+      "track_id": "MTI-HVT-SCUD-01",
+      "source_feed": "MTI",
+      "domain": "GROUND",
+      "latitude": 29.1,
+      "longitude": 48.1,
+      "platform_type": "SCUD_LAUNCHER",
+      "affiliation": "OPFOR",
+      "track_quality": 0.88,
+      "sim_time_min": 15.0
+    },
+    {
+      "track_id": "AIS-IRQ-TANKER-01",
+      "source_feed": "AIS",
+      "domain": "SURFACE",
+      "latitude": 29.35,
+      "longitude": 48.95,
+      "platform_type": "TANKER",
+      "affiliation": "OPFOR",
+      "callsign": "IRQ-TANKER-01",
+      "track_quality": 0.9,
+      "sim_time_min": 15.0
+    },
+    {
+      "track_id": "L16-COAL-F15-03",
+      "source_feed": "LINK16",
+      "domain": "AIR",
+      "latitude": 28.81,
+      "longitude": 48.79,
+      "altitude_feet": 26000,
+      "platform_type": "F-15C",
+      "affiliation": "COALITION",
+      "callsign": "EAGLE03",
+      "track_quality": 0.95,
+      "sim_time_min": 15.0
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "SAT-SIGINT-SCUD-01",
+      "source_feed": "SAT_SIGINT",
+      "observation_type": "SIGNAL_CUE",
+      "latitude": 29.1,
+      "longitude": 48.1,
+      "confidence": 0.78,
+      "target_entity_id": "HVT-SCUD-01",
+      "emitter_or_target_type": "SCUD",
+      "semi_major_nm": 1.5,
+      "semi_minor_nm": 0.8,
+      "sim_time_min": 15.0
+    }
+  ],
+  "expect": {
+    "min_entities": 4,
+    "merged_opfor_air": true,
+    "feeds": ["LINK16", "AWACS", "MTI", "AIS", "SAT_SIGINT"],
+    "platform_link_entity_platform": {
+      "note": "Coalition F-15 track links to COAL-F15C-03 via callsign EAGLE03 / position"
+    },
+    "correlation_event_types": ["SPAWN", "MERGE", "CUE_ASSOC"]
+  }
+}

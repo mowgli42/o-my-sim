@@ -17,7 +17,7 @@ Simulation tools split out from [`o-my`](https://github.com/mowgli42/o-my). This
 | **F2T2EA kill chain** | Find–Fix–Track–Target–Engage–Assess state machine | `kill_chain_orchestrator.py`, FKCM UI |
 | **Mission advisor** | Rule/LLM suggestions on the attention queue | `mission_advisor_rules.py`, `mission-advisor/` |
 | **Battlespace display** | Map, tracks, sources, decisions, assess, kill-chain tabs | `services/battlespace-display/` |
-| **OMS-UCI-SIM** *(in progress)* | DCS Retribution routes + Open Arsenal UCI output | `packages/oms_uci_sim/`, beads epic `o-my-sim-7a6` |
+| **OMS-UCI-SIM** *(in progress)* | DCS Retribution routes + Open Arsenal UCI output + **feed fusion pipeline** | `packages/oms_uci_sim/`, [FEED-FUSION-DEMO.md](docs/FEED-FUSION-DEMO.md), beads epic `o-my-sim-7a6` |
 
 ### Design principles
 
