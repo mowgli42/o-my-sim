@@ -42,7 +42,7 @@ Legend: ✅ covered · ◐ partial · ⬜ not yet · — n/a
 | `entity-correlator` | 8017 | ✅ | ✅ `test_entity_correlator` | — | ⬜ | ⬜ | ◐ |
 | `feed-fusion-publisher` | 8021 | ✅ feeds | ✅ `test_retribution_ground_truth` | — | ✅ `feed_fusion_multisource` | ◐ Redis | ◐ |
 | `oms_uci_sim` feed fusion | — | ✅ `test_oms_uci_sim_mappers` | ✅ `test_feed_fusion_pipeline` | — | ✅ `feed_fusion_multisource` | ◐ ingest | — |
-| `task-allocator` | 8018 | ◐ | ✅ `test_task_allocator` | — | ✅ chain | ⬜ | ◐ |
+| `task-allocator` | 8018 | ◐ | ✅ `test_task_allocator`, `test_tst_task_allocation` | — | ✅ chain | ⬜ | ◐ |
 | `kill-chain-service` | 8019 | ◐ | ✅ `test_kill_chain_orchestrator` | — | ✅ chain | ⬜ | ◐ |
 | `gulfwar-entity-sorter` | 8020 | ◐ | ✅ `test_threat_picture` | — | ⬜ | ⬜ | ◐ |
 | `gulfwar-engine` / battlespace API | 8004 | ◐ | ✅ `test_gulfwar_engine` | ✅ `test_kill_chain_task_workflow` | ⬜ | ✅ `test_external_task_ingest` | ◐ |
