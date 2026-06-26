@@ -51,6 +51,7 @@ from uci_common.mission_ui import (
 )
 from uci_common.task_readiness import assess_task_readiness
 from uci_common.view_models import build_fusion_rows, build_task_rows, normalize_lifecycle
+from uci_common.platform_fusion import build_platform_context, link_entities_to_platforms
 from uci_common.topics import (
     TOPIC_CORRELATED,
     TOPIC_CORRELATION_EVENT,
@@ -109,6 +110,7 @@ class EngineSnapshot:
     feed_status: list[dict[str, Any]] = field(default_factory=list)
     attention_queue: list[dict[str, Any]] = field(default_factory=list)
     bda_items: list[dict[str, Any]] = field(default_factory=list)
+    platform_context: list[dict[str, Any]] = field(default_factory=list)
 
 
 class GulfWarEngine:
@@ -138,6 +140,7 @@ class GulfWarEngine:
         self._entity_meta: dict[str, dict[str, Any]] = {}
         self._track_history: dict[str, list[list[float]]] = {}
         self._raw_track_log: list[dict[str, Any]] = []
+        self._raw_tracks_by_id: dict[str, RawTrackUpdate] = {}
         self._air_tick_cursor = 0
         self._feed_tick_counts: dict[str, int] = {}
         self._threat_picture_cache: dict[str, Any] = {}
@@ -170,6 +173,7 @@ class GulfWarEngine:
             self._correlation_log.clear()
             self._track_history.clear()
             self._raw_track_log.clear()
+            self._raw_tracks_by_id.clear()
             self._air_tick_cursor = 0
             self._feed_tick_counts.clear()
             self._entity_meta.clear()
@@ -339,6 +343,15 @@ class GulfWarEngine:
                 entity_meta=self._entity_meta,
             )
             bda = build_bda_items(fkcm_targets=fkcm, task_rows=task_grid)
+            plat_links = link_entities_to_platforms(
+                self._entities,
+                self._platforms,
+                position_gate_nm=float(self._corr.get("platformLinkGateNm", 5.0)),
+                track_by_id=self._raw_tracks_by_id,
+            )
+            plat_context = build_platform_context(plat_links, self._platforms)
+            for ent in entities:
+                ent["platform_id"] = plat_links.get(ent["entity_id"], "")
             return EngineSnapshot(
                 sim_minutes=round(self._sim_minutes, 1),
                 narrative=self._narrative,
@@ -359,6 +372,7 @@ class GulfWarEngine:
                 feed_status=feeds,
                 attention_queue=attention,
                 bda_items=bda,
+                platform_context=plat_context,
             )
 
     def _platform_dict(self, p: PlatformStatusReport) -> dict[str, Any]:
@@ -837,6 +851,7 @@ class GulfWarEngine:
     def ingest_raw_track_bus_display(self, tr: RawTrackUpdate) -> None:
         """Microservices mode: record raw tracks for Fusion Tracks/Sources (no in-engine correlate)."""
         with self._lock:
+            self._raw_tracks_by_id[tr.track_id] = tr
             entry = {
                 "track_id": tr.track_id,
                 "source_feed": tr.source_feed,
@@ -882,6 +897,7 @@ class GulfWarEngine:
             self.ingest_raw_track_bus_display(tr)
         else:
             with self._lock:
+                self._raw_tracks_by_id[tr.track_id] = tr
                 entry = {
                     "track_id": tr.track_id,
                     "source_feed": tr.source_feed,

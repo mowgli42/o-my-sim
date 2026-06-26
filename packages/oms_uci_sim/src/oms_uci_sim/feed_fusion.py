@@ -34,7 +34,7 @@ from uci_common.view_models import build_fusion_rows
 
 from oms_uci_sim.mappers import observation_to_signal, sensed_track_to_raw
 from oms_uci_sim.models import SensedTrack, SensorObservation
-from oms_uci_sim.platform_linker import enrich_platform_context, link_entities_to_platforms
+from oms_uci_sim.platform_linker import enrich_platform_context, link_entities_to_oms_platforms as link_entities_to_platforms
 from oms_uci_sim.platform_registry import PlatformRegistry
 
 

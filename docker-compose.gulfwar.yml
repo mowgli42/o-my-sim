@@ -138,6 +138,20 @@ services:
     depends_on:
       - entity-correlator
 
+  feed-fusion-publisher:
+    build:
+      context: .
+      dockerfile: services/feed-fusion-publisher/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      RETRIBUTION_CAMPAIGN_PATH: /app/fixtures/scenarios/gulf_war_retribution.json
+      FEED_FUSION_MODE: retribution
+    ports:
+      - "8021:8021"
+    depends_on:
+      - scenario-director
+      - redis
+
   gulfwar-engine:
     build:
       context: .

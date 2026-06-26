@@ -15,6 +15,7 @@
     { key: "source_feed", label: "Feed", width: "80px" },
     { key: "track_id", label: "Track / Signal", width: "140px" },
     { key: "entity_id", label: "Entity", width: "120px" },
+    { key: "platform_id", label: "OMS plat", width: "100px", render: (r) => r.entity?.platform_id || "—" },
     {
       key: "score",
       label: "Score",

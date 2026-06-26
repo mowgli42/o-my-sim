@@ -2,72 +2,53 @@
 
 from __future__ import annotations
 
-from uci_common.geo import haversine_nm
-from uci_common.gw_messages import CorrelatedEntity, PlatformStatusReport
+from uci_common.gw_messages import PlatformStatusReport
+from uci_common.platform_fusion import build_platform_context, link_entities_to_platforms
 
 from oms_uci_sim.platform_registry import PlatformRegistry
 
 
-def link_entities_to_platforms(
-    entities: dict[str, CorrelatedEntity],
+def link_entities_to_oms_platforms(
+    entities,
     registry: PlatformRegistry,
     *,
     position_gate_nm: float = 4.0,
-    track_by_id: dict[str, object] | None = None,
+    track_by_id=None,
 ) -> dict[str, str]:
-    """Return entity_id → platform_id for coalition tracks near OMS platform positions."""
-    track_by_id = track_by_id or {}
-    links: dict[str, str] = {}
-    for eid, ent in entities.items():
-        if ent.affiliation != "COALITION":
-            continue
-        entity_callsign = ""
-        for tid in ent.contributor_track_ids:
-            tr = track_by_id.get(tid)
-            if tr is not None and getattr(tr, "callsign", ""):
-                entity_callsign = str(getattr(tr, "callsign"))
-                break
-        best_pid: str | None = None
-        best_dist = position_gate_nm
-        for pid in registry.all_platform_ids():
-            pos = registry.get_position(pid)
-            if pos is None:
-                continue
-            model = registry.get_model(pid)
-            if model and entity_callsign and entity_callsign.upper() == model.callsign.upper():
-                links[eid] = pid
-                best_pid = None
-                break
-            d = haversine_nm(ent.latitude, ent.longitude, pos.latitude, pos.longitude)
-            if d < best_dist:
-                best_dist = d
-                best_pid = pid
-        if best_pid and eid not in links:
-            links[eid] = best_pid
-    return links
-
-
-def enrich_platform_context(
-    links: dict[str, str],
-    registry: PlatformRegistry,
-) -> list[dict[str, object]]:
-    """Build review rows tying fused entities to OMS platform telemetry."""
-    rows: list[dict[str, object]] = []
-    for eid, pid in sorted(links.items()):
+    """Thin wrapper: registry → platform_fusion linker."""
+    platforms: dict[str, PlatformStatusReport] = {}
+    for pid in registry.all_platform_ids():
         status = registry.get_status(pid)
+        if status:
+            platforms[pid] = status
+            continue
+        pos = registry.get_position(pid)
         model = registry.get_model(pid)
-        rows.append(
-            {
-                "entity_id": eid,
-                "platform_id": pid,
-                "callsign": (status.callsign if status else (model.callsign if model else pid)),
-                "platform_type": (status.platform_type if status else (model.platform_type if model else "")),
-                "readiness": status.readiness if status else "—",
-                "active_task_id": status.active_task_id if status else "",
-                "subsystems": dict(status.subsystems) if status else {},
-            }
-        )
-    return rows
+        if pos and model:
+            platforms[pid] = PlatformStatusReport(
+                platform_id=pid,
+                callsign=model.callsign,
+                platform_type=model.platform_type,
+                latitude=pos.latitude,
+                longitude=pos.longitude,
+                fuel_percent=70.0,
+                weapons_remaining=0,
+            )
+    return link_entities_to_platforms(
+        entities,
+        platforms,
+        position_gate_nm=position_gate_nm,
+        track_by_id=track_by_id,
+    )
+
+
+def enrich_platform_context(links: dict[str, str], registry: PlatformRegistry) -> list[dict[str, object]]:
+    platforms: dict[str, PlatformStatusReport] = {}
+    for pid in registry.all_platform_ids():
+        status = registry.get_status(pid)
+        if status:
+            platforms[pid] = status
+    return build_platform_context(links, platforms)
 
 
 def platform_status_from_fixture(entry: dict[str, object], sim_time_min: float = 0.0) -> PlatformStatusReport:

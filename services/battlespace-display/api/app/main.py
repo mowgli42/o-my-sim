@@ -168,6 +168,7 @@ def _picture_payload() -> dict[str, Any]:
         "feed_status": snap.feed_status,
         "attention_queue": attention,
         "bda_items": snap.bda_items,
+        "platform_context": snap.platform_context,
         "advisor_suggestions": _open_advisor_suggestions(snap.sim_minutes),
         "advisor_isr_assignments": list(_advisor_isr),
         "advisor_mode": "remote" if ADVISOR_URL else ("embedded" if ADVISOR_EMBEDDED else "off"),

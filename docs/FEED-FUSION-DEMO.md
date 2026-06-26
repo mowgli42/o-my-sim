@@ -71,6 +71,30 @@ OMS platform status for `EAGLE03` is loaded from the coalition fleet fixture and
 
 Golden fixture: [`fixtures/golden/feed_fusion_multisource_sequence.json`](../fixtures/golden/feed_fusion_multisource_sequence.json)
 
+## Redis microservices path
+
+Publish feeds to the live Redis bus (entity-correlator fuses; battlespace display ingests):
+
+```bash
+# One-shot fixture batch (offline pipeline → Redis)
+REDIS_URL=redis://localhost:6379/0 python3 scripts/run-feed-fusion-redis.py --mode fixture
+
+# Retribution ground-truth sensed feeds at T+15
+REDIS_URL=redis://localhost:6379/0 python3 scripts/run-feed-fusion-redis.py --mode retribution --sim-minutes 15
+```
+
+**Docker compose** includes `feed-fusion-publisher` on port **8021**:
+
+```bash
+docker compose -f docker-compose.gulfwar.yml up feed-fusion-publisher entity-correlator gulfwar-engine redis scenario-director
+```
+
+The publisher subscribes to `uci.scenario.clock`, advances Retribution ground truth, and publishes `uci.raw.track`, `uci.signal.report`, and `uci.platform.status`.
+
+## Battlespace display — OMS platform fusion panel
+
+The **Sources** tab now includes an **OMS platform fusion** grid (`PlatformContextPanel.svelte`) showing entity ↔ platform links with readiness, fuel, and subsystems. Exposed via `platform_context` on `/api/picture` and `/api/stream`.
+
 ## Review checklist
 
 1. Run `python3 scripts/run-feed-fusion-demo.py` — confirm 5 feeds, ≥4 entities, MERGE + CUE_ASSOC events.

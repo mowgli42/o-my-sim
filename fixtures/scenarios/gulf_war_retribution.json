@@ -1,0 +1,92 @@
+{
+  "campaignId": "gulf_war_retribution_demo",
+  "scenarioId": "gulf_war_retribution_demo",
+  "description": "Retribution-shaped campaign slice for OMS-UCI-SIM Phase 1 ground-truth loader",
+  "bbox": {
+    "south": 28.0,
+    "north": 31.5,
+    "west": 46.0,
+    "east": 49.5
+  },
+  "correlationDefaults": {
+    "positionGateNm": 5.0,
+    "surfaceGateNm": 2.0,
+    "signalCueAssociationNm": 3.0,
+    "spawnThreshold": 12.0,
+    "mergeThreshold": 8.0
+  },
+  "flights": [
+    {
+      "id": "IRQ-MIG29-01",
+      "callsign": "IRQ-01",
+      "aircraft": "MiG-29",
+      "affiliation": "OPFOR",
+      "domain": "AIR",
+      "spawnMin": 0,
+      "legMinutes": 20,
+      "waypoints": [
+        {"lat": 29.5, "lon": 47.5, "alt": 22000, "speed": 420},
+        {"lat": 29.7, "lon": 47.8, "alt": 22000, "speed": 420},
+        {"lat": 29.4, "lon": 48.0, "alt": 20000, "speed": 400}
+      ]
+    },
+    {
+      "id": "COAL-F15C-03",
+      "callsign": "EAGLE03",
+      "aircraft": "F-15C",
+      "affiliation": "COALITION",
+      "domain": "AIR",
+      "role": "CAP",
+      "spawnMin": 0,
+      "route": {
+        "pattern": "cap_station",
+        "centerLat": 28.8,
+        "centerLon": 48.8,
+        "radiusNm": 45,
+        "altitudeFeet": 26000,
+        "speedKts": 480
+      }
+    }
+  ],
+  "groundUnits": [
+    {
+      "id": "HVT-SCUD-01",
+      "type": "SCUD_LAUNCHER",
+      "affiliation": "OPFOR",
+      "domain": "GROUND",
+      "position": {"lat": 29.1, "lon": 48.1}
+    }
+  ],
+  "navalContacts": [
+    {
+      "id": "IRQ-TANKER-01",
+      "name": "IRQ-TANKER-01",
+      "type": "TANKER",
+      "affiliation": "OPFOR",
+      "domain": "SURFACE",
+      "mmsiSim": "IRQ-TANKER-01",
+      "initialPosition": {"lat": 29.35, "lon": 48.95},
+      "movement": {"speedKnots": 12}
+    }
+  ],
+  "satelliteCues": [
+    {
+      "id": "SAT-SIGINT-SCUD-01",
+      "type": "SIGINT",
+      "targetEntityId": "HVT-SCUD-01",
+      "latitude": 29.1,
+      "longitude": 48.1,
+      "confidence": 0.78,
+      "semiMajorNm": 1.5,
+      "semiMinorNm": 0.8,
+      "activeAfterMin": 10
+    }
+  ],
+  "feeds": [
+    {"feedId": "LINK16-TACTICAL", "sourceFeed": "LINK16", "targets": ["IRQ-MIG29-01", "COAL-F15C-03"]},
+    {"feedId": "AWACS-AIR", "sourceFeed": "AWACS", "targets": ["IRQ-MIG29-01"]},
+    {"feedId": "GROUND-MTI", "sourceFeed": "MTI", "targets": ["HVT-SCUD-01"]},
+    {"feedId": "AIS-NAVAL", "sourceFeed": "AIS", "targets": ["IRQ-TANKER-01"]},
+    {"feedId": "SAT-SIGINT", "sourceFeed": "SAT_SIGINT", "targets": ["HVT-SCUD-01"]}
+  ]
+}

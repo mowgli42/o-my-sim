@@ -1,5 +1,6 @@
 <script>
   import FusionPanel from "./FusionPanel.svelte";
+  import PlatformContextPanel from "./PlatformContextPanel.svelte";
 
   let { picture = {}, selectedEntityId = $bindable(null), onSelectEntity = () => {} } = $props();
 
@@ -22,6 +23,9 @@
   </section>
   <section class="fusion-section">
     <FusionPanel {picture} bind:selectedEntityId {onSelectEntity} />
+  </section>
+  <section class="platform-section">
+    <PlatformContextPanel {picture} bind:selectedEntityId {onSelectEntity} />
   </section>
 </div>
 
@@ -88,5 +92,13 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
+  }
+  .platform-section {
+    flex: 0 0 220px;
+    min-height: 180px;
+    max-height: 280px;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--glass-border);
   }
 </style>
