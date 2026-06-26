@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from uci_common.tst_policy import tst_state
+
 F2T2EA = ["Find", "Fix", "Track", "Target", "Engage", "Assess"]
 
 FEED_LABELS = {
@@ -137,7 +139,27 @@ def build_attention_queue(
     items: list[dict[str, Any]] = []
     entity_meta = entity_meta or {}
     for eid, meta in entity_meta.items():
-        if meta.get("popup"):
+        tst = tst_state(meta, sim_minutes)
+        if tst["is_time_sensitive"]:
+            remaining = tst.get("minutes_remaining")
+            detail = f"TST window — {remaining:.1f} min remaining" if remaining is not None else "TST active"
+            if tst.get("expired"):
+                detail = "TST window EXPIRED — immediate action required"
+            items.append(
+                {
+                    "id": f"tst-{eid}",
+                    "priority": 0,
+                    "kind": "TST",
+                    "title": f"Time-sensitive: {eid}",
+                    "detail": detail,
+                    "sim_minutes": float(meta.get("tst_promoted_at_sim", sim_minutes)),
+                    "entity_id": eid,
+                    "urgency": -1 if not tst.get("expired") else -2,
+                    "minutes_remaining": remaining,
+                    "target_type": meta.get("target_type", ""),
+                }
+            )
+        if meta.get("popup") and not tst["is_time_sensitive"]:
             items.append(
                 {
                     "id": f"popup-{eid}",
@@ -152,7 +174,24 @@ def build_attention_queue(
             )
     for t in task_rows:
         lc = t.get("lifecycle_state", "")
-        if lc in ("NEW", "QUEUED", "ANALYZING", "ASSIGNMENT"):
+        if t.get("is_time_sensitive") and lc in ("NEW", "QUEUED", "ANALYZING", "ASSIGNMENT"):
+            rem = t.get("tst_minutes_remaining")
+            items.append(
+                {
+                    "id": f"tst-task-{t.get('task_id')}",
+                    "priority": 0,
+                    "kind": "TST",
+                    "title": f"TST task: {t.get('role')} → {t.get('target_name')}",
+                    "detail": f"{t.get('target_type', '')} · {rem:.1f} min left · needs {t.get('required_weapon', '—')}"
+                    if rem is not None
+                    else f"{t.get('target_type', '')} · needs {t.get('required_weapon', '—')}",
+                    "sim_minutes": t.get("assigned_at_sim", sim_minutes),
+                    "entity_id": t.get("target_entity_id", ""),
+                    "urgency": -1,
+                    "minutes_remaining": rem,
+                }
+            )
+        elif lc in ("NEW", "QUEUED", "ANALYZING", "ASSIGNMENT"):
             items.append(
                 {
                     "id": f"task-{t.get('task_id')}",

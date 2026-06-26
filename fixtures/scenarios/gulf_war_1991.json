@@ -195,6 +195,13 @@
           "ISR"
         ],
         "notes": "Mobile TEL \u2014 Find/Fix hard; Track after launch flash"
+      },
+      "timeSensitive": {
+        "windowMinutes": 12,
+        "triggers": [
+          "SCUD_LAUNCH",
+          "TASK_REQUEST"
+        ]
       }
     },
     {
@@ -643,7 +650,8 @@
       "distance": 1.0,
       "capabilityGap": 50.0,
       "fuelPenalty": 20.0,
-      "busyPenalty": 15.0
+      "busyPenalty": 15.0,
+      "weaponsPenalty": 25.0
     }
   },
   "demoScale": {

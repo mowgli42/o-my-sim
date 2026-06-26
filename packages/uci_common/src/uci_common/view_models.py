@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from uci_common.task_readiness import assess_task_readiness, queue_status
+from uci_common.tst_policy import enrich_task_tst_fields
 
 TASK_LIFECYCLE_ORDER = ["NEW", "QUEUED", "ANALYZING", "ASSIGNMENT", "ACCEPTED", "EXECUTED", "ABORTED"]
 
@@ -107,6 +108,8 @@ def build_task_rows(
     entities: list[dict[str, Any]] | None = None,
     cues: list[dict[str, Any]] | None = None,
     entity_meta: dict[str, dict[str, Any]] | None = None,
+    hvt_by_id: dict[str, dict[str, Any]] | None = None,
+    sim_minutes: float = 0.0,
 ) -> list[dict[str, Any]]:
     """Enrich tasks with lifecycle phase and kill-chain context for tasking grid."""
     kc_by_target = {k.get("target_entity_id"): k for k in kill_chains}
@@ -136,7 +139,8 @@ def build_task_rows(
                 kill_chain=kc,
                 lifecycle_state=lc,
             )
-        row = {
+        row = enrich_task_tst_fields(
+            {
                 "task_id": t.get("task_id", ""),
                 "target_entity_id": eid,
                 "target_name": t.get("target_name", eid),
@@ -156,7 +160,11 @@ def build_task_rows(
                 "blocking_reasons": blocking,
                 "is_actionable": actionable if actionable is not None else len(blocking) == 0,
                 "queue_status": queue_status({**t, "blocking_reasons": blocking, "lifecycle_state": lc}),
-            }
+            },
+            entity_meta=(entity_meta or {}).get(eid, {}),
+            sim_minutes=sim_minutes,
+            hvt=(hvt_by_id or {}).get(eid),
+        )
         rows.append(row)
 
     def sort_key(r: dict[str, Any]) -> tuple[int, float]:

@@ -67,7 +67,7 @@ Legend: ✅ covered · ◐ partial · ⬜ not yet · — n/a
 | `uci.killchain.state` | `test_kill_chain_orchestrator` | golden replay |
 | `uci.threat.picture` | `test_threat_picture` | — |
 | `uci.agent.suggestion` | advisor unit tests | manual advisor panel |
-| `uci.service.*` (planned) | ⬜ | ⬜ |
+| `uci.platform.status` | `test_platform_fusion` | `test_engine_platform_context` |
 
 ---
 

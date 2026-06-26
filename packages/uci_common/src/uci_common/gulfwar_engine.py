@@ -50,6 +50,14 @@ from uci_common.mission_ui import (
     build_mission_thread,
 )
 from uci_common.task_readiness import assess_task_readiness
+from uci_common.task_allocation_core import select_best_platform
+from uci_common.commlink_mapping import CommlinkPlatformMapping
+from uci_common.tst_policy import (
+    enrich_task_tst_fields,
+    promote_tst,
+    resolve_role_for_target,
+    seed_entity_meta_from_hvts,
+)
 from uci_common.view_models import build_fusion_rows, build_task_rows, normalize_lifecycle
 from uci_common.platform_fusion import build_platform_context, link_entities_to_platforms
 from uci_common.topics import (
@@ -137,7 +145,10 @@ class GulfWarEngine:
         apply_bulk_to_scenario(self._scenario, self._bulk)
         self._hvt_by_id = {h["entityId"]: h for h in self._scenario.get("highValueTargets", [])}
         self._tick_positions: dict[str, dict[str, float]] = {}
-        self._entity_meta: dict[str, dict[str, Any]] = {}
+        self._entity_meta: dict[str, dict[str, Any]] = seed_entity_meta_from_hvts(
+            self._scenario.get("highValueTargets", [])
+        )
+        self._comm_mapping = CommlinkPlatformMapping.load()
         self._track_history: dict[str, list[list[float]]] = {}
         self._raw_track_log: list[dict[str, Any]] = []
         self._raw_tracks_by_id: dict[str, RawTrackUpdate] = {}
@@ -156,7 +167,9 @@ class GulfWarEngine:
                     phase="Find",
                     notes="Awaiting sensor custody",
                 )
-                self._entity_meta[eid] = {"last_updated_sim": 0.0}
+                self._entity_meta.setdefault(eid, {})["last_updated_sim"] = 0.0
+        for eid in self._entity_meta:
+            self._entity_meta[eid].setdefault("last_updated_sim", 0.0)
         self._seed_air_tasking_order()
 
     def reset(self) -> None:
@@ -177,6 +190,7 @@ class GulfWarEngine:
             self._air_tick_cursor = 0
             self._feed_tick_counts.clear()
             self._entity_meta.clear()
+            self._entity_meta = seed_entity_meta_from_hvts(self._scenario.get("highValueTargets", []))
             self._narrative = self._scenario.get("description", "")
             self._tick_positions.clear()
             self._init_positions()
@@ -191,7 +205,7 @@ class GulfWarEngine:
                         phase="Find",
                         notes="Awaiting sensor custody",
                     )
-                    self._entity_meta[eid] = {"last_updated_sim": 0.0}
+                    self._entity_meta.setdefault(eid, {})["last_updated_sim"] = 0.0
             self._seed_air_tasking_order()
 
     def _seed_air_tasking_order(self) -> None:
@@ -317,6 +331,8 @@ class GulfWarEngine:
                 entities=entities,
                 cues=list(self._cues),
                 entity_meta=self._entity_meta,
+                hvt_by_id=self._hvt_by_id,
+                sim_minutes=self._sim_minutes,
             )
             mission = build_mission_thread(
                 sim_minutes=self._sim_minutes,
@@ -455,7 +471,7 @@ class GulfWarEngine:
                         phase="Find",
                         notes="Bulk priority target — awaiting custody",
                     )
-                    self._entity_meta[eid] = {"last_updated_sim": 0.0}
+                    self._entity_meta.setdefault(eid, {})["last_updated_sim"] = 0.0
 
     def tick(self, sim_delta_minutes: float = 1.0) -> None:
         if self._external_processing:
@@ -524,8 +540,27 @@ class GulfWarEngine:
             elif etype == "POPUP_THREAT":
                 self._spawn_popup_threat(ev)
             elif etype == "SCUD_LAUNCH":
-                self._set_kill_phase("HVT-SCUD-01", "Find")
+                eid = ev.get("entityId", "HVT-SCUD-01")
+                self._set_kill_phase(eid, "Find")
+                promote_tst(
+                    self._entity_meta,
+                    eid,
+                    sim_minutes=self._sim_minutes,
+                    trigger="SCUD_LAUNCH",
+                    hvt=self._hvt_by_id.get(eid),
+                )
                 self._narrative = ev.get("narrative", self._narrative)
+            elif etype == "TST_ALERT":
+                eid = ev.get("entityId", "")
+                if eid:
+                    promote_tst(
+                        self._entity_meta,
+                        eid,
+                        sim_minutes=self._sim_minutes,
+                        trigger="TST_ALERT",
+                        window_minutes=float(ev.get("windowMinutes", 12)),
+                        hvt=self._hvt_by_id.get(eid),
+                    )
 
 
     def _spawn_popup_threat(self, ev: dict[str, Any]) -> None:
@@ -549,7 +584,20 @@ class GulfWarEngine:
             contributor_track_ids=[f"POPUP-{eid}"],
         )
         self._entities[eid] = ent
-        self._entity_meta[eid] = {"last_updated_sim": self._sim_minutes, "popup": True}
+        self._entity_meta[eid] = {
+            **self._entity_meta.get(eid, {}),
+            "last_updated_sim": self._sim_minutes,
+            "popup": True,
+            "target_type": ttype,
+            "preferred_roles": ["STRIKE", "ISR"],
+        }
+        promote_tst(
+            self._entity_meta,
+            eid,
+            sim_minutes=self._sim_minutes,
+            trigger="POPUP_THREAT",
+            window_minutes=10.0,
+        )
         self._kill_chains[eid] = KillChainState(
             target_entity_id=eid,
             target_name=ev.get("narrative", eid)[:48],
@@ -1089,10 +1137,13 @@ class GulfWarEngine:
         return new_ids[0] if new_ids else ""
 
     def _allocate_task(self, target_entity_id: str, role: str, priority: int) -> None:
-        task_id = f"TSK-{uuid4().hex[:8].upper()}"
         hvt = self._hvt_by_id.get(target_entity_id)
+        meta = self._entity_meta.get(target_entity_id, {})
+        role = resolve_role_for_target(requested_role=role, hvt=hvt, entity_meta=meta)
+        task_id = f"TSK-{uuid4().hex[:8].upper()}"
         target_name = hvt.get("name", target_entity_id) if hvt else target_entity_id
-        self._tasks[task_id] = {
+        self._tasks[task_id] = enrich_task_tst_fields(
+            {
             "task_id": task_id,
             "target_entity_id": target_entity_id,
             "target_name": target_name,
@@ -1105,7 +1156,11 @@ class GulfWarEngine:
             "assigned_at_sim": self._sim_minutes,
             "cost_nm": 0,
             "notes": "Analyzing asset availability",
-        }
+        },
+            entity_meta=meta,
+            sim_minutes=self._sim_minutes,
+            hvt=hvt,
+        )
         threading.Timer(0.4, lambda: self._finish_allocate_task(task_id, target_entity_id, role, priority)).start()
 
     def _finish_allocate_task(self, task_id: str, target_entity_id: str, role: str, priority: int) -> None:
@@ -1169,30 +1224,18 @@ class GulfWarEngine:
 
         hvt = self._hvt_by_id.get(target_entity_id)
         pos = self._tick_positions.get(target_entity_id, {"lat": 29.5, "lon": 47.5})
-        caps_needed = ROLE_CAPABILITIES.get(role, {role})
-        best_pid = None
-        best_cost = 1e9
-        weights = self._task_defaults.get("weights", {})
-        max_dist = float(self._task_defaults.get("maxAssignDistanceNm", 250))
-
-        for pid, ps in self._platforms.items():
-            plat = next((x for x in self._scenario.get("coalitionPlatforms", []) if x["platformId"] == pid), None)
-            if not plat:
-                continue
-            plat_caps = set(plat.get("capabilities", []))
-            gap = 0 if caps_needed & plat_caps else 50.0
-            d = haversine_nm(ps.latitude, ps.longitude, float(pos["lat"]), float(pos["lon"]))
-            if d > max_dist:
-                continue
-            cost = (
-                weights.get("distance", 1.0) * d
-                + weights.get("capabilityGap", 50.0) * gap
-                + weights.get("fuelPenalty", 20.0) * (1 - ps.fuel_percent / 100.0)
-                + weights.get("busyPenalty", 15.0) * ps.active_task_count
-            )
-            if cost < best_cost:
-                best_cost = cost
-                best_pid = pid
+        target_type = str(self._entity_meta.get(target_entity_id, {}).get("target_type") or (hvt.get("type") if hvt else ""))
+        best_pid, best_cost, _, _reject = select_best_platform(
+            scenario=self._scenario,
+            platforms=self._platforms,
+            target_position=pos,
+            role=role,
+            target_type=target_type,
+            entity_meta=self._entity_meta.get(target_entity_id),
+            sim_minutes=self._sim_minutes,
+            task_defaults=self._task_defaults,
+            comm_mapping=self._comm_mapping,
+        )
 
         if not best_pid:
             with self._lock:

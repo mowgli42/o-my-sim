@@ -17,6 +17,7 @@
   };
 
   let rows = $derived(picture.task_rows || []);
+  let tstAlerts = $derived(rows.filter((r) => r.is_time_sensitive && r.lifecycle_state !== "EXECUTED"));
   let lifecycleCounts = $derived.by(() => {
     const c = {};
     for (const lc of LIFECYCLE) c[lc] = 0;
@@ -28,9 +29,20 @@
   });
 
   const columns = [
+    {
+      key: "is_time_sensitive",
+      label: "TST",
+      width: "48px",
+      html: (r) =>
+        r.is_time_sensitive
+          ? `<span class="tst-badge" title="${r.tst_minutes_remaining != null ? r.tst_minutes_remaining + " min" : "TST"}">TST</span>`
+          : "—",
+    },
     { key: "task_id", label: "Task ID", width: "110px" },
-    { key: "target_name", label: "Target", width: "140px" },
+    { key: "target_name", label: "Target", width: "120px" },
+    { key: "target_type", label: "Type", width: "90px" },
     { key: "role", label: "Role", width: "70px" },
+    { key: "required_weapon", label: "Wpn req", width: "70px", render: (r) => r.required_weapon || "—" },
     { key: "platform_callsign", label: "Platform", width: "90px" },
     {
       key: "lifecycle_state",
@@ -50,10 +62,13 @@
       render: (r) => (r.cost_nm != null ? `${r.cost_nm} nm` : "—"),
     },
     {
-      key: "assigned_at_sim",
-      label: "T+",
-      width: "55px",
-      render: (r) => (r.assigned_at_sim != null ? `T+${r.assigned_at_sim}` : "—"),
+      key: "tst_minutes_remaining",
+      label: "TST T-",
+      width: "60px",
+      render: (r) =>
+        r.is_time_sensitive && r.tst_minutes_remaining != null
+          ? `${Number(r.tst_minutes_remaining).toFixed(1)}m`
+          : "—",
     },
   ];
 </script>
@@ -66,6 +81,14 @@
   />
   <div class="tasking-header">
     <h2>CAOC tasking queue</h2>
+    {#if tstAlerts.length > 0}
+      <div class="tst-alert-strip" role="alert">
+        {tstAlerts.length} time-sensitive target{tstAlerts.length === 1 ? "" : "s"} —
+        {#each tstAlerts as t (t.task_id)}
+          <span class="tst-chip">{t.target_name} ({t.role}) · {t.tst_minutes_remaining ?? "?"}m</span>
+        {/each}
+      </div>
+    {/if}
     <div class="lifecycle-bar">
       {#each LIFECYCLE as lc}
         <span title="{lc}">
@@ -168,6 +191,32 @@
     font-size: 14px;
     color: var(--accent);
     text-transform: uppercase;
+  }
+  .tst-alert-strip {
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--warn);
+    background: rgba(251, 146, 60, 0.12);
+    font-size: 11px;
+    color: #fdba74;
+  }
+  .tst-chip {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    font-family: ui-monospace, monospace;
+  }
+  :global(.tst-badge) {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 10px;
+    border: 1px solid #ef4444;
+    padding: 1px 4px;
+    border-radius: 4px;
   }
   .lifecycle-bar {
     display: flex;
