@@ -135,7 +135,7 @@ def build_attention_queue(
     entity_meta: dict[str, dict[str, Any]] | None = None,
     limit: int = 15,
 ) -> list[dict[str, Any]]:
-    """Operator focus queue — correct information at the correct moment (MITRE ACWA)."""
+    """Operator focus queue — time-sensitive threats, pop-ups, targets, and open tasks."""
     items: list[dict[str, Any]] = []
     entity_meta = entity_meta or {}
     for eid, meta in entity_meta.items():

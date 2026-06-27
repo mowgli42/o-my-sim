@@ -45,6 +45,16 @@
   let markers = new Map();
   let cueLayers = [];
   let source = null;
+  let apiConnected = $state(false);
+
+  function narrativeStatus() {
+    if (!apiConnected) {
+      return "No API connection — start python3 scripts/run-gulfwar-local.py (port 8004), then refresh. UI must be on http://localhost:5173";
+    }
+    if (picture.narrative) return picture.narrative;
+    if (picture.mission_thread?.narrative) return picture.mission_thread.narrative;
+    return "Scenario loaded — sim advancing…";
+  }
 
   function entityColor(e) {
     if (e.affiliation === "OPFOR") return e.domain === "SURFACE" ? "#ff8c42" : "#ff4b4b";
@@ -68,8 +78,8 @@
       return;
     }
     if (item.entity_id) selectEntity(item.entity_id);
-    if (item.kind === "TASK") tab = "decisions";
-    else if (item.kind === "TARGET") tab = "killchain";
+    if (item.kind === "TASK" || item.kind === "TST") tab = "decisions";
+    else if (item.kind === "TARGET" || item.kind === "POPUP") tab = "killchain";
   }
 
   function updateMap() {
@@ -147,7 +157,11 @@
 
   function connectStream() {
     source = new EventSource("/api/stream");
+    source.onopen = () => {
+      apiConnected = true;
+    };
     source.onmessage = (ev) => {
+      apiConnected = true;
       try {
         applyPayload(JSON.parse(ev.data));
       } catch (e) {
@@ -155,14 +169,26 @@
       }
     };
     source.onerror = () => {
+      apiConnected = false;
       source?.close();
       setTimeout(connectStream, 2000);
     };
   }
 
+  function isTextInputTarget(el) {
+    if (!el || !(el instanceof HTMLElement)) return false;
+    const tag = el.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    return el.isContentEditable;
+  }
+
   function onKey(ev) {
+    if (isTextInputTarget(ev.target)) return;
     const t = TABS.find((x) => x.key === ev.key);
-    if (t) tab = t.id;
+    if (t) {
+      ev.preventDefault();
+      tab = t.id;
+    }
   }
 
   onMount(() => {
@@ -180,7 +206,18 @@
       maxZoom: 12,
     }).addTo(map);
     connectStream();
-    fetch("/api/picture").then((r) => r.json()).then(applyPayload).catch(() => {});
+    fetch("/api/picture")
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      })
+      .then((data) => {
+        apiConnected = true;
+        applyPayload(data);
+      })
+      .catch(() => {
+        apiConnected = false;
+      });
   });
 
   onDestroy(() => {
@@ -242,7 +279,7 @@
     <div class="content">
       <div class="panel" class:active={tab === "map"}>
         <div id="map"></div>
-        <div class="narrative" role="status">{picture.narrative || picture.mission_thread?.narrative || "Awaiting scenario…"}</div>
+        <div class="narrative" class:narrative-warn={!apiConnected} role="status">{narrativeStatus()}</div>
       </div>
       <div class="panel grid-panel" class:active={tab === "tracks"}>
         <TracksPanel {picture} bind:selectedEntityId onSelectEntity={selectEntity} />

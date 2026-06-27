@@ -202,6 +202,11 @@ header h1 {
   backdrop-filter: blur(8px);
 }
 
+.narrative-warn {
+  border-color: var(--warn);
+  color: #fdba74;
+}
+
 .panel.fkcm-panel {
   display: none;
   padding: 0;

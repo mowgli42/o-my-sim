@@ -1,10 +1,25 @@
 <script>
   let { items = [], selectedEntityId = null, onSelect = () => {} } = $props();
+
+  let summary = $derived.by(() => {
+    const counts = {};
+    for (const item of items) {
+      counts[item.kind] = (counts[item.kind] || 0) + 1;
+    }
+    const parts = [];
+    if (counts.TST) parts.push(`${counts.TST} time-sensitive`);
+    if (counts.POPUP) parts.push(`${counts.POPUP} pop-up`);
+    if (counts.TARGET) parts.push(`${counts.TARGET} target`);
+    if (counts.TASK) parts.push(`${counts.TASK} task`);
+    if (counts.CUSTODY) parts.push(`${counts.CUSTODY} custody`);
+    if (counts.AGENT) parts.push(`${counts.AGENT} advisor`);
+    return parts.length ? parts.join(" · ") : "No urgent items — monitoring battlespace";
+  });
 </script>
 
 <aside class="attention-rail" aria-label="Operator attention queue">
   <h2>Attention</h2>
-  <p class="hint">MITRE ACWA — items needing action now</p>
+  <p class="hint" aria-live="polite">{summary}</p>
   <ul>
     {#each items as item (item.id)}
       <li>
@@ -18,11 +33,16 @@
         >
           <span class="kind" class:agent-kind={item.kind === "AGENT"} class:tst-kind={item.kind === "TST"}>{item.kind}</span>
           <strong>{item.title}</strong>
-          <span class="detail">{item.detail}</span>
+          <span class="detail">
+            {item.detail}
+            {#if item.minutes_remaining != null && item.kind === "TST"}
+              <em class="tst-remaining"> · {item.minutes_remaining.toFixed(1)} min</em>
+            {/if}
+          </span>
         </button>
       </li>
     {:else}
-      <li class="empty">No urgent items — monitoring battlespace</li>
+      <li class="empty">Queue clear — battlespace nominal</li>
     {/each}
   </ul>
 </aside>
@@ -48,6 +68,7 @@
     margin: 0 0 10px;
     font-size: 10px;
     color: var(--text-muted);
+    line-height: 1.35;
   }
   ul {
     list-style: none;
@@ -101,6 +122,11 @@
   .detail {
     font-size: 10px;
     color: var(--text-muted);
+  }
+  .tst-remaining {
+    font-style: normal;
+    color: #fca5a5;
+    font-weight: 600;
   }
   .empty {
     font-size: 11px;

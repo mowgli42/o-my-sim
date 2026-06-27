@@ -444,7 +444,11 @@ class GulfWarEngine:
             "bulk_ais_catalog": len(self._bulk.get("ais", [])),
             "bulk_mti_catalog": len(self._bulk.get("mti", [])),
             "priority_targets": len(self._hvt_by_id),
-            "active_tasks": sum(1 for t in self._tasks.values() if normalize_lifecycle(t) != "EXECUTED"),
+            "active_tasks": sum(
+                1
+                for t in self._tasks.values()
+                if normalize_lifecycle(t) in ("NEW", "QUEUED", "ANALYZING", "ASSIGNMENT", "ACCEPTED")
+            ),
         }
 
     def _init_bulk_positions(self) -> None:
