@@ -60,10 +60,11 @@ def main() -> None:
         engine._active_feeds.add("MTI-KUWAIT")
 
     threading.Thread(target=_sim_loop, daemon=True).start()
-    print("Gulf War prototype: API http://0.0.0.0:8004")
+    print("Gulf War prototype")
+    print("  API:  http://localhost:8004  (JSON/SSE — not the operator UI)")
+    print("  UI:   http://localhost:5173  (run npm run dev in battlespace-display/web)")
     print(f"  Sim pace: {_SIM_DELTA} min/tick every {_TICK_SLEEP}s")
-    print("  UI: cd services/battlespace-display/web && npm run dev")
-    print("  Or: npm run build && npm run preview  → http://localhost:8080")
+    print("  Alt UI: cd services/battlespace-display/web && npm run build && npm run preview  → :8080")
     uvicorn.run(app, host="0.0.0.0", port=8004, log_level="info")
 
 

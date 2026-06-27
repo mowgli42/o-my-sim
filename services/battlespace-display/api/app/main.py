@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import HTMLResponse, StreamingResponse
 
 from uci_common.advisor_bridge import merge_advisor_attention, run_embedded_evaluation
 from uci_common.llm_adapter import get_llm_adapter
@@ -177,6 +177,31 @@ def _picture_payload() -> dict[str, Any]:
 
 def _picture_json() -> str:
     return json.dumps(_picture_payload())
+
+
+@app.get("/", response_class=HTMLResponse)
+def root() -> str:
+    """Battlespace API has no SPA at / — point operators to the Vite UI."""
+    return """<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>o-my-sim Battlespace API</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem">
+  <h1>Battlespace Display API</h1>
+  <p>This port serves JSON/SSE only. The operator UI is a separate Vite app.</p>
+  <h2>Start the UI</h2>
+  <pre>cd services/battlespace-display/web
+npm install
+npm run dev</pre>
+  <p>Then open <a href="http://localhost:5173">http://localhost:5173</a> (not this port).</p>
+  <h2>API</h2>
+  <ul>
+    <li><a href="/health">/health</a></li>
+    <li><a href="/api/picture">/api/picture</a></li>
+    <li><a href="/api/stream">/api/stream</a> (SSE)</li>
+    <li><a href="/docs">/docs</a></li>
+  </ul>
+</body>
+</html>"""
 
 
 @app.get("/health")
