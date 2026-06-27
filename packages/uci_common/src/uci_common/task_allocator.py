@@ -7,7 +7,6 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 from uuid import uuid4
 
-from uci_common.geo import haversine_nm
 from uci_common.gw_messages import (
     PlatformStatusReport,
     TaskAllocation,
@@ -15,8 +14,16 @@ from uci_common.gw_messages import (
     build_task_status_xml,
     build_task_xml,
 )
-from uci_common.commlink_mapping import CommlinkPlatformMapping, platform_has_usable_comms
+from uci_common.commlink_mapping import CommlinkPlatformMapping
+from uci_common.task_allocation_core import select_best_platform
 from uci_common.task_readiness import STRIKE_ROLES, assess_platform_comm_for_role, assess_task_readiness
+from uci_common.tst_policy import (
+    enrich_task_tst_fields,
+    promote_tst,
+    resolve_role_for_target,
+    seed_entity_meta_from_hvts,
+    tst_state,
+)
 from uci_common.topics import TOPIC_TASK, TOPIC_TASK_STATUS
 
 ROLE_CAPABILITIES: dict[str, set[str]] = {
@@ -65,6 +72,7 @@ class TaskAllocator:
         self._hvt_by_id = {h["entityId"]: h for h in scenario.get("highValueTargets", [])}
         self._comm_mapping = CommlinkPlatformMapping.load()
         self.state = TaskAllocatorState()
+        self.state.entity_meta = seed_entity_meta_from_hvts(scenario.get("highValueTargets", []))
         self._lock = threading.Lock()
 
     def set_sim_minutes(self, minutes: float) -> None:
@@ -90,12 +98,29 @@ class TaskAllocator:
         if len(self.state.cues) > 25:
             self.state.cues.pop(0)
 
+    def promote_time_sensitive(self, entity_id: str, *, trigger: str = "", window_minutes: float | None = None) -> None:
+        hvt = self._hvt_by_id.get(entity_id)
+        promote_tst(
+            self.state.entity_meta,
+            entity_id,
+            sim_minutes=self.state.sim_minutes,
+            window_minutes=window_minutes,
+            trigger=trigger,
+            hvt=hvt,
+        )
+
     def request_task(self, target_entity_id: str, role: str, priority: int = 2) -> str:
-        task_id = f"TSK-{uuid4().hex[:8].upper()}"
         hvt = self._hvt_by_id.get(target_entity_id)
+        meta = self.state.entity_meta.get(target_entity_id, {})
+        role = resolve_role_for_target(requested_role=role, hvt=hvt, entity_meta=meta)
+        tst = tst_state(meta, self.state.sim_minutes)
+        if tst["is_time_sensitive"] or (hvt and hvt.get("timeSensitive")):
+            priority = min(priority, 1)
+        task_id = f"TSK-{uuid4().hex[:8].upper()}"
         target_name = hvt.get("name", target_entity_id) if hvt else target_entity_id
         with self._lock:
-            self.state.tasks[task_id] = {
+            self.state.tasks[task_id] = enrich_task_tst_fields(
+                {
                 "task_id": task_id,
                 "target_entity_id": target_entity_id,
                 "target_name": target_name,
@@ -110,7 +135,11 @@ class TaskAllocator:
                 "assigned_at_sim": self.state.sim_minutes,
                 "cost_nm": 0,
                 "notes": "Analyzing asset availability",
-            }
+            },
+                entity_meta=meta,
+                sim_minutes=self.state.sim_minutes,
+                hvt=hvt,
+            )
         threading.Timer(0.4, lambda: self._finish_allocate(task_id, target_entity_id, role, priority)).start()
         return task_id
 
@@ -169,38 +198,27 @@ class TaskAllocator:
                     t["notes"] = "Queued: " + ", ".join(reasons)
             return
 
-        pos = self.state.positions.get(target_entity_id, {"lat": 29.5, "lon": 47.5})
-        caps_needed = ROLE_CAPABILITIES.get(role, {role})
-        best_pid = None
-        best_cost = 1e9
-        weights = self._task_defaults.get("weights", {})
-        max_dist = float(self._task_defaults.get("maxAssignDistanceNm", 250))
-
-        comm_capable_candidates = 0
-        for pid, ps in self.state.platforms.items():
-            plat = next((x for x in self._scenario.get("coalitionPlatforms", []) if x["platformId"] == pid), None)
-            if not plat:
-                continue
-            if role in self._comm_mapping.strike_roles_require_comms or role in STRIKE_ROLES:
-                if ps.subsystems and not platform_has_usable_comms(ps.subsystems, self._comm_mapping):
-                    continue
-                if assess_platform_comm_for_role(ps, role, mapping=self._comm_mapping):
-                    continue
-                comm_capable_candidates += 1
-            plat_caps = set(plat.get("capabilities", []))
-            gap = 0 if caps_needed & plat_caps else 50.0
-            d = haversine_nm(ps.latitude, ps.longitude, float(pos["lat"]), float(pos["lon"]))
-            if d > max_dist:
-                continue
-            cost = (
-                weights.get("distance", 1.0) * d
-                + weights.get("capabilityGap", 50.0) * gap
-                + weights.get("fuelPenalty", 20.0) * (1 - ps.fuel_percent / 100.0)
-                + weights.get("busyPenalty", 15.0) * ps.active_task_count
-            )
-            if cost < best_cost:
-                best_cost = cost
-                best_pid = pid
+        pos = self.state.positions.get(target_entity_id)
+        if not pos:
+            meta = self.state.entity_meta.get(target_entity_id, {})
+            ip = meta.get("initialPosition") or {}
+            pos = {"lat": ip.get("lat", 29.5), "lon": ip.get("lon", 47.5)}
+        hvt = self._hvt_by_id.get(target_entity_id)
+        target_type = str(
+            self.state.entity_meta.get(target_entity_id, {}).get("target_type")
+            or (hvt.get("type") if hvt else "")
+        )
+        best_pid, best_cost, comm_capable_candidates, _reject = select_best_platform(
+            scenario=self._scenario,
+            platforms=self.state.platforms,
+            target_position=pos,
+            role=role,
+            target_type=target_type,
+            entity_meta=self.state.entity_meta.get(target_entity_id),
+            sim_minutes=self.state.sim_minutes,
+            task_defaults=self._task_defaults,
+            comm_mapping=self._comm_mapping,
+        )
 
         if not best_pid:
             with self._lock:
@@ -227,6 +245,14 @@ class TaskAllocator:
             t["notes"] = f"Allocated {role} → {best_pid}"
             t["is_actionable"] = True
             t["blocking_reasons"] = []
+            hvt = self._hvt_by_id.get(target_entity_id)
+            enriched = enrich_task_tst_fields(
+                t,
+                entity_meta=self.state.entity_meta.get(target_entity_id),
+                sim_minutes=self.state.sim_minutes,
+                hvt=hvt,
+            )
+            self.state.tasks[task_id] = enriched
 
         alloc = TaskAllocation(
             task_id=task_id,

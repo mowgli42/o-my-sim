@@ -12,10 +12,11 @@
           type="button"
           class:selected={selectedEntityId === item.entity_id}
           class:urgent={item.urgency <= 1}
+          class:tst={item.kind === "TST"}
           class:agent={item.kind === "AGENT"}
           onclick={() => onSelect(item)}
         >
-          <span class="kind" class:agent-kind={item.kind === "AGENT"}>{item.kind}</span>
+          <span class="kind" class:agent-kind={item.kind === "AGENT"} class:tst-kind={item.kind === "TST"}>{item.kind}</span>
           <strong>{item.title}</strong>
           <span class="detail">{item.detail}</span>
         </button>
@@ -77,9 +78,13 @@
   li button.urgent {
     border-color: var(--warn);
   }
-  li button.agent {
-    border-color: #a78bfa;
-    background: rgba(88, 28, 135, 0.2);
+  li button.tst {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25);
+  }
+  .kind.tst-kind {
+    color: #ef4444;
   }
   .kind.agent-kind {
     color: #c4b5fd;
