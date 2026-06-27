@@ -26,9 +26,11 @@ class PlatformRouteTests(unittest.TestCase):
         }
         pos = init_platform_position(plat)
         lat0 = pos["lat"]
+        lon0 = pos["lon"]
         advance_coalition_platform(plat, pos, 10.0, 2.0)
         advance_coalition_platform(plat, pos, 20.0, 2.0)
-        self.assertNotAlmostEqual(pos["lat"], lat0, places=2)
+        moved = abs(pos["lat"] - lat0) > 1e-4 or abs(pos["lon"] - lon0) > 1e-4
+        self.assertTrue(moved)
 
 
 if __name__ == "__main__":

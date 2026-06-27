@@ -71,6 +71,8 @@ Blocked by Commlink-Directory.
 Blocked by Commlink-Schedule.
 
 - Consume a fixture that Schedule has already validated for conflicts and missing references.
+- Upstream reference fixture: `Commlink-Schedule/app/static/fixtures/commlink-directory-v1.1.xml`
+- Local copy: `fixtures/commlink-directory-v1.1.xml`
 - Add test fixture mapping:
   - directory contact -> coalition platform
   - resource -> comm subsystem
