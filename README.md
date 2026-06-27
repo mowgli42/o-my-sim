@@ -96,6 +96,14 @@ Includes **commlink-status** + **platform-status-sim** for comm subsystem enrich
 docker compose -f docker-compose.gulfwar.yml up redis commlink-status platform-status-sim
 ```
 
+### OMS-UCI-SIM walkthrough (screenshots)
+
+```bash
+./scripts/capture-o-my-walkthrough.sh   # o-my base + Gulf War sim + feed fusion
+```
+
+See [O-MY-WALKTHROUGH.md](docs/O-MY-WALKTHROUGH.md) for the full tour.
+
 ### OMS-UCI-SIM (Phase 0)
 
 ```bash
@@ -125,6 +133,7 @@ bd ready                           # next beads task (Phase 1+)
 
 | Doc | Purpose |
 |-----|---------|
+| [O-MY-WALKTHROUGH.md](docs/O-MY-WALKTHROUGH.md) | **o-my + o-my-sim** demo walkthrough with screenshots |
 | [GULF_WAR_SCENARIO.md](docs/GULF_WAR_SCENARIO.md) | Operator narrative — *Hour Before the Storm* |
 | [GULF_WAR_MICROSERVICES.md](docs/GULF_WAR_MICROSERVICES.md) | Service map, ports, run commands |
 | [FOLLOW_ON_GULF_WAR.md](docs/FOLLOW_ON_GULF_WAR.md) | Architecture and processing design |
