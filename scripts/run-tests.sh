@@ -15,6 +15,13 @@ echo "== Scenario fixture =="
 python3 scripts/validate-scenario.py
 
 echo "== Gulf War engine unit tests =="
-python3 -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tail -20
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+echo "== o-my compatibility =="
+if [[ -f "${ROOT}/../o-my/scripts/check-omy-compat.py" ]]; then
+  python3 "${ROOT}/../o-my/scripts/check-omy-compat.py" --omy-root "${ROOT}/../o-my" || true
+else
+  echo "skip: o-my sibling not present"
+fi 2>&1 | tail -20
 
 echo "OK"

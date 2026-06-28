@@ -1,0 +1,19 @@
+{
+  "manifest_version": "1",
+  "contract_id": "omy-gulfwar-1",
+  "contract_semver": "1.0.0",
+  "owner_repo": "o-my-sim",
+  "requires_c2_core": "omy-c2-core-1",
+  "spec": "docs/o-my-uci-service-lifecycle-and-interop-spec.md",
+  "topics_module": "uci_common.topics",
+  "topic_groups": {
+    "scenario": ["uci.scenario.clock", "uci.scenario.event"],
+    "sensing": ["uci.raw.track", "uci.signal.report"],
+    "fusion": ["uci.correlated.entity", "uci.correlation.event", "uci.threat.picture"],
+    "platform": ["uci.platform.status"],
+    "tasking": ["uci.task", "uci.task.status"],
+    "killchain": ["uci.killchain.state"],
+    "advisor": ["uci.agent.suggestion"],
+    "shared_with_omy": ["uci.entity", "uci.entity.notification", "uci.commlink.inventory", "uci.commlink.status", "uci.commlink.reservation"]
+  }
+}

@@ -1,6 +1,6 @@
 # o-my-sim
 
-Simulation tools split out from [`o-my`](https://github.com/mowgli42/o-my). This repository is a **prototype battlespace stack** for Gulf War–era scenarios: scenario orchestration, synthetic sensor feeds, track fusion, OMS-style platform tasking, F2T2EA kill chains, commlink-driven subsystem state, and a Svelte operator display — all over a **UCI-shaped message bus** (Redis pub/sub stand-in for OMS ASB).
+Simulation tools split out from [`o-my`](https://github.com/mowgli42/o-my). **Tested against o-my `0.2.0`** (`omy-c2-core-1`) — see [`compat/tested-against.json`](compat/tested-against.json) and run `./scripts/check-omy-compat.py`. This repository is a **prototype battlespace stack** for Gulf War–era scenarios: scenario orchestration, synthetic sensor feeds, track fusion, OMS-style platform tasking, F2T2EA kill chains, commlink-driven subsystem state, and a Svelte operator display — all over a **UCI-shaped message bus** (Redis pub/sub stand-in for OMS ASB).
 
 ---
 
