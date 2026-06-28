@@ -7,8 +7,9 @@ import sys
 import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+BM = os.environ.get("BATTLESPACE_MANAGER_ROOT", os.path.join(ROOT, "..", "battlespace-manager"))
 sys.path.insert(0, os.path.join(ROOT, "packages", "uci_common", "src"))
-sys.path.insert(0, os.path.join(ROOT, "services", "battlespace-display", "api"))
+sys.path.insert(0, os.path.join(BM, "services", "battlespace-display", "api"))
 
 from uci_common.gulfwar_engine import GulfWarEngine  # noqa: E402
 

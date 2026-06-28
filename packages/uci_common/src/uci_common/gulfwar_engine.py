@@ -156,6 +156,9 @@ class GulfWarEngine:
         self._feed_tick_counts: dict[str, int] = {}
         self._threat_picture_cache: dict[str, Any] = {}
         self._external_processing = os.getenv("GULFWAR_EXTERNAL_PROCESSING", "0").lower() in ("1", "true", "yes")
+        self._paused = False
+        self._disabled_feeds: set[str] = set()
+        self._disabled_components: set[str] = set()
         self._init_positions()
         self._init_bulk_positions()
         for hvt in self._scenario.get("highValueTargets", []):
@@ -171,6 +174,108 @@ class GulfWarEngine:
         for eid in self._entity_meta:
             self._entity_meta[eid].setdefault("last_updated_sim", 0.0)
         self._seed_air_tasking_order()
+
+    _PRESENTATION_FEEDS = ("LINK16-TACTICAL", "AWACS-MAGIC", "AIS-NAG", "MTI-KUWAIT")
+
+    def set_paused(self, paused: bool) -> None:
+        self._paused = bool(paused)
+
+    def set_feed_enabled(self, feed_id: str, enabled: bool) -> None:
+        if enabled:
+            self._disabled_feeds.discard(feed_id)
+            self._active_feeds.add(feed_id)
+        else:
+            self._disabled_feeds.add(feed_id)
+            self._active_feeds.discard(feed_id)
+
+    def set_component_enabled(self, component_id: str, enabled: bool) -> None:
+        if enabled:
+            self._disabled_components.discard(component_id)
+        else:
+            self._disabled_components.add(component_id)
+
+    def _seed_presentation_feeds(self) -> None:
+        for fid in self._PRESENTATION_FEEDS:
+            if fid not in self._disabled_feeds:
+                self._active_feeds.add(fid)
+
+    def seek_to(self, offset_minutes: float) -> None:
+        """Reset and fast-forward to a scenario offset (for demos and screenshot capture)."""
+        was_paused = self._paused
+        self._paused = True
+        time.sleep(0.05)
+        target = max(0.0, float(offset_minutes))
+        self.reset()
+        self._seed_presentation_feeds()
+        step = 1.0
+        while self._sim_minutes < target - 1e-6:
+            delta = min(step, target - self._sim_minutes)
+            with self._lock:
+                self._sim_minutes += delta
+                self._feed_tick_counts = {}
+                self._advance_motion(delta)
+            self._process_timeline()
+        self._publish_platform_status()
+        self._publish_active_sensor_tracks()
+        self._publish_threat_picture()
+        self._publish(
+            TOPIC_SCENARIO_CLOCK,
+            f"<ScenarioClock simMinutes=\"{self._sim_minutes:.1f}\"/>",
+        )
+        self._paused = was_paused
+
+    def sim_control_status(self, *, running: bool) -> dict[str, Any]:
+        feed_defs = {
+            f.get("feedId", ""): f.get("description", f.get("feedId", ""))
+            for f in self._scenario.get("sensorFeeds", [])
+            if f.get("feedId")
+        }
+        feeds = [
+            {
+                "id": fid,
+                "label": label,
+                "enabled": fid in self._active_feeds and fid not in self._disabled_feeds,
+            }
+            for fid, label in feed_defs.items()
+        ]
+        components = [
+            {"id": "scenario_clock", "label": "Scenario clock", "enabled": not self._paused},
+            {"id": "advisor", "label": "Mission advisor", "enabled": "advisor" not in self._disabled_components},
+        ]
+        bookmarks: list[dict[str, Any]] = []
+        for ev in self._scenario.get("timeline", []):
+            et = ev.get("event", "")
+            if et in ("SCENARIO_START", "SCUD_LAUNCH", "TASK_REQUEST", "HVT_PHASE", "POPUP_THREAT"):
+                bookmarks.append(
+                    {
+                        "label": et,
+                        "offset_minutes": int(ev.get("simOffsetMinutes", 0)),
+                        "narrative": ev.get("narrative", ""),
+                    }
+                )
+        return {
+            "sim_minutes": round(self._sim_minutes, 1),
+            "running": running,
+            "feeds": feeds,
+            "components": components,
+            "bookmarks": bookmarks[:12],
+        }
+
+    def _advance_sim(self, sim_delta_minutes: float) -> None:
+        if self._external_processing:
+            return
+        with self._lock:
+            self._sim_minutes += sim_delta_minutes
+            self._feed_tick_counts = {}
+            self._advance_motion(sim_delta_minutes)
+        self._process_timeline()
+        self._publish_platform_status()
+        self._publish_active_sensor_tracks()
+        self._publish_threat_picture()
+        self._publish(
+            TOPIC_SCENARIO_CLOCK,
+            f"<ScenarioClock simMinutes=\"{self._sim_minutes:.1f}\"/>",
+        )
 
     def reset(self) -> None:
         """Reset scenario to T+0 for a fresh demo run."""
@@ -478,22 +583,9 @@ class GulfWarEngine:
                     self._entity_meta.setdefault(eid, {})["last_updated_sim"] = 0.0
 
     def tick(self, sim_delta_minutes: float = 1.0) -> None:
-        if self._external_processing:
+        if self._external_processing or self._paused:
             return
-        with self._lock:
-            self._sim_minutes += sim_delta_minutes
-            self._feed_tick_counts = {}
-            self._advance_motion(sim_delta_minutes)
-            self._process_timeline()
-        # Publish outside lock — track ingest may schedule timers that also take _lock.
-        self._publish_platform_status()
-        self._publish_active_sensor_tracks()
-        self._publish_threat_picture()
-
-        self._publish(
-            TOPIC_SCENARIO_CLOCK,
-            f"<ScenarioClock simMinutes=\"{self._sim_minutes:.1f}\"/>",
-        )
+        self._advance_sim(sim_delta_minutes)
 
     def _advance_motion(self, dt_min: float) -> None:
         for hvt in self._scenario.get("highValueTargets", []):

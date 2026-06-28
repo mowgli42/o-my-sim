@@ -1,0 +1,18 @@
+{
+  "manifest_version": "1",
+  "repo": "o-my-sim",
+  "repo_semver": "0.2.0",
+  "extension_contract_id": "omy-gulfwar-1",
+  "tested_against": {
+    "o_my_semver": "0.2.0",
+    "o_my_contract_id": "omy-c2-core-1",
+    "o_my_git_ref": "v0.2.0",
+    "tested_at": "2026-06-28"
+  },
+  "requires": {
+    "o_my_contract_id": "omy-c2-core-1",
+    "o_my_semver_min": "0.2.0",
+    "o_my_semver_max_exclusive": "1.0.0"
+  },
+  "notes": "Gulf War topics extend o-my C2 core. See docs/o-my-uci-service-lifecycle-and-interop-spec.md"
+}

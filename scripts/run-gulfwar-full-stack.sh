@@ -3,6 +3,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=bm-path.sh
+. "$(dirname "$0")/bm-path.sh"
 
 export REDIS_URL="${REDIS_URL:-redis://localhost:6379/0}"
 export GULFWAR_EXTERNAL_PROCESSING=1
@@ -40,15 +42,15 @@ echo "== Mission advisor =="
 ADV_PID=$!
 sleep 2
 
-echo "== Battlespace UI (preview :8080) =="
-(cd services/battlespace-display/web && npm run build --silent)
-(cd services/battlespace-display/web && VITE_API_URL=http://127.0.0.1:8004 npm run preview -- --port 8080 --host 0.0.0.0) &
+echo "== Battlespace UI (preview :8081) =="
+(cd "${BM_ROOT}/services/battlespace-display/web" && npm run build --silent)
+(cd "${BM_ROOT}/services/battlespace-display/web" && VITE_API_URL=http://127.0.0.1:8004 npm run preview -- --port 8081 --host 0.0.0.0) &
 UI_PID=$!
 sleep 3
 
 echo ""
 echo "Microservices demo ready:"
-echo "  UI        http://127.0.0.1:8080"
+echo "  UI        http://127.0.0.1:8081  (battlespace-manager)"
 echo "  API       http://127.0.0.1:8004/health"
 echo "  Advisor   http://127.0.0.1:8005/health"
 echo "  Director  http://127.0.0.1:8010/health"

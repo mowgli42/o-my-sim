@@ -3,8 +3,8 @@
 ## Project context
 
 o-my-sim contains the Gulf War simulation stack split out from `o-my`.
-The ADS-B prototype remains in `o-my`; keep this repo focused on scenario,
-sensor, fusion, tasking, kill-chain, advisor, and battlespace display tools.
+Operator web displays live in **battlespace-manager**; keep this repo focused on scenario,
+sensor, fusion, tasking, kill-chain, advisor, and sim-control tools.
 
 ## Repository map
 
@@ -26,7 +26,7 @@ services/
   entity-correlator/           Fusion service
   task-allocator/              Task allocation service
   kill-chain-service/          Kill-chain service
-  battlespace-display/         API + Svelte operator UI
+  sim-control/web/             Lightweight sim engineer panel (:8090)
   mission-advisor/             Rule/LLM advisor service
   platform-status-sim/         OMS platform status + commlink subscriber
   commlink-status/             Directory-driven commlink publisher (o-my contract)

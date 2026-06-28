@@ -3,6 +3,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=bm-path.sh
+. "$(dirname "$0")/bm-path.sh"
 
 export PYTHONPATH="${ROOT}/packages/uci_common/src"
 export REDIS_URL="${REDIS_URL:-redis://localhost:6379/0}"
@@ -14,10 +16,10 @@ docker compose up -d redis
 sleep 2
 
 echo "== Build UI =="
-(cd services/battlespace-display/web && npm run build --silent)
+(cd "${BM_ROOT}/services/battlespace-display/web" && npm run build --silent)
 
 echo "== Stop prior ports =="
-for port in 8004 8005 8080; do fuser -k "${port}/tcp" 2>/dev/null || true; done
+for port in 8004 8005 8081; do fuser -k "${port}/tcp" 2>/dev/null || true; done
 sleep 1
 
 echo "== Gulf War API (Redis bus) =="
@@ -31,8 +33,8 @@ echo "== Mission advisor =="
 ADV_PID=$!
 sleep 2
 
-echo "== UI preview :8080 =="
-(cd services/battlespace-display/web && VITE_API_URL=http://127.0.0.1:8004 npm run preview -- --port 8080 --host 0.0.0.0) &
+echo "== UI preview :8081 =="
+(cd "${BM_ROOT}/services/battlespace-display/web" && VITE_API_URL=http://127.0.0.1:8004 npm run preview -- --port 8081 --host 0.0.0.0) &
 UI_PID=$!
 
 for i in $(seq 1 20); do
@@ -44,6 +46,6 @@ echo ""
 echo "Stack running:"
 echo "  Battlespace API  http://127.0.0.1:8004  (ADVISOR_URL=$ADVISOR_URL)"
 echo "  Mission advisor  http://127.0.0.1:8005"
-echo "  UI               http://127.0.0.1:8080"
+echo "  UI               http://127.0.0.1:8081  (battlespace-manager)"
 echo "  MCP tools        http://127.0.0.1:8005/api/mcp/tools"
 echo "Stop: kill $GW_PID $ADV_PID $UI_PID"
