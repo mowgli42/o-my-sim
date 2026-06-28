@@ -16,7 +16,8 @@ Simulation tools split out from [`o-my`](https://github.com/mowgli42/o-my). This
 | **Commlink integration** | Directory XML → platform comm subsystems (SATCOM, HF, XMPP) | `commlink-status/`, `platform_comm_state.py` |
 | **F2T2EA kill chain** | Find–Fix–Track–Target–Engage–Assess state machine | `kill_chain_orchestrator.py`, FKCM UI |
 | **Mission advisor** | Rule/LLM suggestions on the attention queue | `mission_advisor_rules.py`, `mission-advisor/` |
-| **Battlespace display** | Map, tracks, sources, decisions, assess, kill-chain tabs | `services/battlespace-display/` |
+| **Battlespace display** | Map, tracks, sources, decisions, assess, kill-chain tabs | **[battlespace-manager](https://github.com/mowgli42/battlespace-manager)** `services/battlespace-display/` |
+| **Sim control** | Toggle feeds/components, jump to scenario beats | `services/sim-control/web/`, `./scripts/run-sim-control.sh` |
 | **OMS-UCI-SIM** *(in progress)* | DCS Retribution routes + Open Arsenal UCI output + **feed fusion pipeline** | `packages/oms_uci_sim/`, [FEED-FUSION-DEMO.md](docs/FEED-FUSION-DEMO.md), beads epic `o-my-sim-7a6` |
 
 ### Design principles
@@ -68,19 +69,14 @@ python3 -m venv .venv
 ./scripts/run-tests.sh
 ```
 
-### Single-process demo (fastest)
+### Sim control panel (default UI)
 
 ```bash
-./scripts/demo-presentation.sh   # builds UI, starts API, captures screenshots
-# Live: http://127.0.0.1:8080  (API :8004)
+./scripts/run-sim-control.sh
+# http://127.0.0.1:8090 — toggle feeds/components, jump to T+12 SCUD, T+20 SEAD, etc.
 ```
 
-Or manually:
-
-```bash
-python3 scripts/run-gulfwar-local.py
-cd services/battlespace-display/web && npm install && npm run dev
-```
+Gulf War **operator display** is in **[battlespace-manager](https://github.com/mowgli42/battlespace-manager)** (`battlespace-display` on :8081). C2 entity map is there too (`entity-display` on :8080).
 
 ### Microservice stack
 

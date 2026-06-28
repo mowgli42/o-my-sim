@@ -3,7 +3,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-export PYTHONPATH="${ROOT}/packages/uci_common/src:${ROOT}/packages/oms_uci_sim/src:${ROOT}/services/battlespace-display/api:${ROOT}/services/task-allocator:${ROOT}/services/kill-chain-service:${PYTHONPATH:-}"
+BM="${BATTLESPACE_MANAGER_ROOT:-$(cd "$(dirname "$0")/../battlespace-manager" && pwd)}"
+export PYTHONPATH="${ROOT}/packages/uci_common/src:${ROOT}/packages/oms_uci_sim/src:${BM}/services/battlespace-display/api:${ROOT}/services/task-allocator:${ROOT}/services/kill-chain-service:${PYTHONPATH:-}"
 # Avoid blocking redis.subscribe in service TestClient tests unless integration job sets REDIS_URL
 export REDIS_URL="${REDIS_URL:-memory://}"
 
