@@ -102,7 +102,7 @@ def main() -> int:
         print("FKCM row selection ...")
         click_tab(page, "Kill chain")
         page.wait_for_timeout(1500)
-        for sel in (".fkcm-panel tbody tr", ".killchain-panel tbody tr", ".dg-table tbody tr"):
+        for sel in (".target-card", ".fkcm-panel tbody tr", ".killchain-panel tbody tr", ".dg-table tbody tr"):
             row = page.locator(sel).first
             if row.count() > 0:
                 try:

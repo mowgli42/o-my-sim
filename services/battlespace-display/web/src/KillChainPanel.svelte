@@ -1,48 +1,55 @@
 <script>
-  import { onMount, onDestroy } from "svelte";
+  import { onDestroy } from "svelte";
   import L from "leaflet";
-  import DataGrid from "./DataGrid.svelte";
 
-  let { picture = {}, selectedEntityId = $bindable(null) } = $props();
+  let {
+    picture = {},
+    selectedEntityId = $bindable(null),
+    phaseFilter = $bindable(null),
+  } = $props();
 
-  let fkcmMap;
-  let markers = new Map();
-  let trackLayers = new Map();
-  let selectedId = $derived(selectedEntityId);
+  let fkcmMap = $state(null);
+  let mapEl = $state(null);
+  let markerLayer = $state(null);
+  let trackLayer = $state(null);
 
   const F2T2EA = ["Find", "Fix", "Track", "Target", "Engage", "Assess"];
+  const PHASE_COLORS = {
+    Find: "#3b82f6",
+    Fix: "#eab308",
+    Track: "#22c55e",
+    Target: "#f97316",
+    Engage: "#ef4444",
+    Assess: "#a855f7",
+  };
 
   let targets = $derived(picture.fkcm_targets || []);
   let history = $derived(picture.track_history || {});
+  let phaseCounts = $derived.by(() => {
+    const c = Object.fromEntries(F2T2EA.map((ph) => [ph, 0]));
+    for (const t of targets) {
+      if (t.phase in c) c[t.phase] += 1;
+    }
+    return c;
+  });
 
-  const columns = [
-    { key: "target_name", label: "Target", width: "120px" },
-    {
-      key: "phase",
-      label: "Phase",
-      width: "80px",
-      html: (r) =>
-        `<span class="phase-pill" style="--phase-color:${r.phase_color}">${r.phase}</span>`,
-    },
-    { key: "classification", label: "Class", width: "70px" },
-    {
-      key: "latitude",
-      label: "Position",
-      width: "110px",
-      render: (r) =>
-        `${r.latitude?.toFixed(2)}°, ${r.longitude?.toFixed(2)}° · ${Math.round(r.altitude_feet || 0)} ft`,
-    },
-    { key: "last_updated_label", label: "Updated", width: "70px" },
-    { key: "assigned_task", label: "Task" },
-    { key: "task_status", label: "Status", width: "90px" },
-    { key: "bda_status", label: "BDA", width: "80px" },
-    {
-      key: "flags",
-      label: "Flags",
-      width: "100px",
-      render: (r) => (r.flags?.length ? r.flags.join(", ") : "—"),
-    },
-  ];
+  let filteredTargets = $derived(
+    phaseFilter ? targets.filter((t) => t.phase === phaseFilter) : targets
+  );
+
+  let sel = $derived(targets.find((t) => t.target_id === selectedEntityId) || null);
+
+  let assignedPlatform = $derived.by(() => {
+    if (!sel?.assigned_platform_id) return null;
+    return (picture.platforms || []).find((p) => p.platform_id === sel.assigned_platform_id) || null;
+  });
+
+  let assignedTaskRow = $derived.by(() => {
+    if (!sel) return null;
+    const rows = picture.task_rows || [];
+    if (sel.task_id) return rows.find((r) => r.task_id === sel.task_id) || null;
+    return rows.find((r) => r.target_entity_id === sel.target_id) || null;
+  });
 
   function flagLabel(f) {
     const labels = {
@@ -56,168 +63,266 @@
 
   function selectTarget(row) {
     selectedEntityId = row.target_id;
-    updateFkcmMap();
   }
 
-  function updateFkcmMap() {
-    if (!fkcmMap) return;
-    const seen = new Set();
-    for (const row of targets) {
-      seen.add(row.target_id);
-      const color = row.phase_color || "#94a3b8";
-      const isSel = selectedId === row.target_id;
-      const radius = isSel ? 10 : 7;
-      if (markers.has(row.target_id)) {
-        const m = markers.get(row.target_id);
-        m.setLatLng([row.latitude, row.longitude]);
-        m.setStyle({
-          fillColor: color,
-          color: isSel ? "#fff" : color,
-          weight: isSel ? 3 : 2,
-          radius,
-        });
-      } else {
-        const m = L.circleMarker([row.latitude, row.longitude], {
-          radius,
-          fillColor: color,
-          color: isSel ? "#ffffff" : color,
-          weight: isSel ? 3 : 2,
-          fillOpacity: 0.9,
-        });
-        m.bindTooltip(
-          `<strong>${row.target_name}</strong><br/>${row.phase} · ${row.task_status}`,
-          { direction: "top" }
-        );
-        m.on("click", () => selectTarget(row));
-        m.addTo(fkcmMap);
-        markers.set(row.target_id, m);
-      }
-      const pts = history[row.target_id];
-      if (pts && pts.length > 1) {
-        if (trackLayers.has(row.target_id)) {
-          trackLayers.get(row.target_id).setLatLngs(pts);
-        } else {
-          const line = L.polyline(pts, {
-            color,
-            weight: 2,
-            opacity: 0.65,
-            dashArray: row.phase === "Track" ? null : "4 6",
-          });
-          line.addTo(fkcmMap);
-          trackLayers.set(row.target_id, line);
-        }
-      }
-    }
-    for (const [id, m] of markers) {
-      if (!seen.has(id)) {
-        fkcmMap.removeLayer(m);
-        markers.delete(id);
-      }
-    }
-    for (const [id, line] of trackLayers) {
-      if (!seen.has(id)) {
-        fkcmMap.removeLayer(line);
-        trackLayers.delete(id);
-      }
-    }
-    if (selectedId) {
-      const row = targets.find((t) => t.target_id === selectedId);
-      if (row) fkcmMap.panTo([row.latitude, row.longitude], { animate: true });
+  function clearSelection() {
+    selectedEntityId = null;
+  }
+
+  function togglePhase(ph) {
+    phaseFilter = phaseFilter === ph ? null : ph;
+    if (phaseFilter && sel && sel.phase !== phaseFilter) {
+      selectedEntityId = null;
     }
   }
 
-  onMount(() => {
-    fkcmMap = L.map("fkcm-map", { zoomControl: true }).setView([29.75, 47.75], 7);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: "CARTO",
-      maxZoom: 12,
-    }).addTo(fkcmMap);
-    setTimeout(() => {
-      fkcmMap.invalidateSize();
-      updateFkcmMap();
-    }, 200);
-  });
+  function destroyMap() {
+    if (fkcmMap) {
+      fkcmMap.remove();
+      fkcmMap = null;
+      markerLayer = null;
+      trackLayer = null;
+    }
+  }
 
-  onDestroy(() => {
-    fkcmMap?.remove();
-  });
+  function updateDetailMap() {
+    if (!fkcmMap || !sel) return;
+    const color = sel.phase_color || PHASE_COLORS[sel.phase] || "#94a3b8";
+    const lat = sel.latitude;
+    const lon = sel.longitude;
+    if (markerLayer) {
+      markerLayer.setLatLng([lat, lon]);
+      markerLayer.setStyle({ fillColor: color, color: "#ffffff" });
+    } else {
+      markerLayer = L.circleMarker([lat, lon], {
+        radius: 10,
+        fillColor: color,
+        color: "#ffffff",
+        weight: 3,
+        fillOpacity: 0.95,
+      }).addTo(fkcmMap);
+      markerLayer.bindTooltip(`<strong>${sel.target_name}</strong><br/>${sel.phase}`, { direction: "top" });
+    }
+    if (trackLayer) {
+      fkcmMap.removeLayer(trackLayer);
+      trackLayer = null;
+    }
+    const pts = history[sel.target_id];
+    if (pts?.length > 1) {
+      trackLayer = L.polyline(pts, {
+        color,
+        weight: 3,
+        opacity: 0.75,
+        dashArray: sel.phase === "Track" ? null : "6 8",
+      }).addTo(fkcmMap);
+      fkcmMap.fitBounds(trackLayer.getBounds().pad(0.25), { animate: false, maxZoom: 10 });
+    } else {
+      fkcmMap.setView([lat, lon], 9, { animate: false });
+    }
+    setTimeout(() => fkcmMap?.invalidateSize(), 80);
+  }
 
   $effect(() => {
-    targets;
-    history;
-    selectedId;
-    if (fkcmMap) updateFkcmMap();
+    if (!sel || !mapEl) {
+      destroyMap();
+      return;
+    }
+    if (!fkcmMap) {
+      fkcmMap = L.map(mapEl, { zoomControl: true }).setView([sel.latitude, sel.longitude], 9);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        attribution: "CARTO",
+        maxZoom: 12,
+      }).addTo(fkcmMap);
+    }
+    updateDetailMap();
+    return () => destroyMap();
   });
 
-  let sel = $derived(targets.find((t) => t.target_id === selectedId));
+  onDestroy(() => destroyMap());
 </script>
 
 <div class="fkcm-layout">
-  <div class="fkcm-grid-wrap">
-    <div class="fkcm-toolbar">
-      <h2>F2T2EA targets</h2>
-      <span class="hint">UCI kill-chain · {targets.length} priority tracks · click row or map</span>
+  <header class="fkcm-toolbar">
+    <div class="toolbar-top">
+      <h2>F2T2EA</h2>
+      <span class="hint">
+        {targets.length} priority target{targets.length === 1 ? "" : "s"}
+        {#if phaseFilter}· filtered: {phaseFilter}{:else}· select a target for map & assignment{/if}
+      </span>
     </div>
-    <div class="fkcm-dg">
-      <DataGrid
-        rows={targets}
-        {columns}
-        rowKey="target_id"
-        bind:selectedId={selectedEntityId}
-        onSelect={selectTarget}
-        searchPlaceholder="Search targets, phases, tasks…"
-        emptyMessage="No HVT kill-chain targets yet — advance scenario (T+15+)"
-        detailTitle="Kill chain detail"
+    <div class="phase-rail" role="tablist" aria-label="F2T2EA phase filter">
+      <button
+        type="button"
+        class="phase-btn"
+        class:active={!phaseFilter}
+        onclick={() => (phaseFilter = null)}
       >
-        {#snippet children(row)}
-          <p>{row.notes}</p>
-          <div class="phase-bar">
-            {#each F2T2EA as ph}
-              <span class:on={ph === row.phase}>{ph}</span>
-            {/each}
-          </div>
-          {#if row.flags?.length}
-            <div class="flags">
-              {#each row.flags as fl}
-                <span class="flag flag-{fl}">{flagLabel(fl)}</span>
-              {/each}
-            </div>
-          {/if}
-        {/snippet}
-      </DataGrid>
-    </div>
-  </div>
-  <div class="fkcm-map-wrap">
-    <div id="fkcm-map"></div>
-    <div class="map-legend">
+        <span class="ph-name">All</span>
+        <span class="ph-count">{targets.length}</span>
+      </button>
       {#each F2T2EA as ph}
-        <span><i></i>{ph}</span>
+        <button
+          type="button"
+          class="phase-btn"
+          class:active={phaseFilter === ph}
+          style="--ph-color: {PHASE_COLORS[ph]}"
+          onclick={() => togglePhase(ph)}
+          title="{ph}: {phaseCounts[ph]} targets"
+        >
+          <span class="ph-name">{ph}</span>
+          <span class="ph-count">{phaseCounts[ph] ?? 0}</span>
+        </button>
       {/each}
     </div>
+  </header>
+
+  <div class="fkcm-body" class:has-detail={!!sel}>
+    <section class="target-list" aria-label="F2T2EA targets">
+      {#if filteredTargets.length === 0}
+        <p class="empty">
+          {#if phaseFilter}
+            No targets in <strong>{phaseFilter}</strong> — try another phase or advance the scenario.
+          {:else}
+            No HVT kill-chain targets yet — advance scenario (T+15+).
+          {/if}
+        </p>
+      {:else}
+        <ul>
+          {#each filteredTargets as row (row.target_id)}
+            <li>
+              <button
+                type="button"
+                class="target-card"
+                class:selected={selectedEntityId === row.target_id}
+                onclick={() => selectTarget(row)}
+              >
+                <div class="card-head">
+                  <span class="phase-pill" style="--phase-color: {row.phase_color}">{row.phase}</span>
+                  <strong>{row.target_name}</strong>
+                  <span class="class">{row.classification}</span>
+                </div>
+                <div class="card-meta">
+                  <span>{row.platform_type || row.domain}</span>
+                  <span>{row.last_updated_label}</span>
+                  {#if row.assigned_task && row.assigned_task !== "—"}
+                    <span class="task-chip">{row.assigned_task}</span>
+                  {/if}
+                </div>
+                {#if row.flags?.length}
+                  <div class="flags">
+                    {#each row.flags as fl}
+                      <span class="flag flag-{fl}">{flagLabel(fl)}</span>
+                    {/each}
+                  </div>
+                {/if}
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    </section>
+
+    {#if sel}
+      <section class="target-detail" aria-label="Target detail">
+        <div class="detail-header">
+          <div>
+            <h3>{sel.target_name}</h3>
+            <p class="sub">{sel.classification} · {sel.platform_type || sel.domain}</p>
+          </div>
+          <button type="button" class="close-btn" onclick={clearSelection} title="Close detail">✕</button>
+        </div>
+
+        <div class="phase-track" aria-label="F2T2EA progress">
+          {#each F2T2EA as ph}
+            <span class:on={ph === sel.phase} style={ph === sel.phase ? `--phase-color: ${sel.phase_color}` : ""}>
+              {ph}
+            </span>
+          {/each}
+        </div>
+
+        <dl class="detail-grid">
+          <div>
+            <dt>Location</dt>
+            <dd>
+              {sel.latitude?.toFixed(4)}°, {sel.longitude?.toFixed(4)}° · {Math.round(sel.altitude_feet || 0)} ft
+            </dd>
+          </div>
+          <div>
+            <dt>Updated</dt>
+            <dd>{sel.last_updated_label}</dd>
+          </div>
+          <div>
+            <dt>Assigned task</dt>
+            <dd>
+              {#if sel.assigned_task && sel.assigned_task !== "—"}
+                {sel.assigned_task}
+                {#if sel.task_status && sel.task_status !== "—"}
+                  <span class="status-pill">{sel.task_status}</span>
+                {/if}
+              {:else}
+                —
+              {/if}
+            </dd>
+          </div>
+          <div>
+            <dt>Assigned asset</dt>
+            <dd>
+              {#if assignedPlatform}
+                <strong>{assignedPlatform.callsign}</strong>
+                · {assignedPlatform.platform_type}
+                {#if assignedPlatform.operational_role}
+                  · {assignedPlatform.operational_role}
+                {/if}
+                <span class="dim">Fuel {Math.round(assignedPlatform.fuel_percent)}%</span>
+              {:else if sel.assigned_platform_id}
+                {sel.assigned_platform_id}
+              {:else}
+                Unassigned
+              {/if}
+            </dd>
+          </div>
+          {#if assignedTaskRow?.platform_callsign && !assignedPlatform}
+            <div>
+              <dt>Platform</dt>
+              <dd>{assignedTaskRow.platform_callsign}</dd>
+            </div>
+          {/if}
+          <div>
+            <dt>BDA</dt>
+            <dd>{sel.bda_status || "—"}</dd>
+          </div>
+        </dl>
+
+        {#if sel.notes}
+          <p class="notes">{sel.notes}</p>
+        {/if}
+
+        <div class="map-panel">
+          <span class="map-label">Target location & track</span>
+          <div class="map-host" bind:this={mapEl}></div>
+        </div>
+      </section>
+    {/if}
   </div>
 </div>
 
 <style>
   .fkcm-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    height: 100%;
-    min-height: 0;
-  }
-  .fkcm-grid-wrap {
     display: flex;
     flex-direction: column;
-    min-height: 0;
-    border-right: 1px solid var(--glass-border);
-  }
-  .fkcm-dg {
-    flex: 1;
+    height: 100%;
     min-height: 0;
   }
   .fkcm-toolbar {
     padding: 12px 14px;
     border-bottom: 1px solid var(--glass-border);
     background: rgba(6, 12, 24, 0.95);
+  }
+  .toolbar-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
   }
   .fkcm-toolbar h2 {
     margin: 0;
@@ -230,7 +335,98 @@
     font-size: 11px;
     color: #8899aa;
   }
-  :global(.phase-pill) {
+  .phase-rail {
+    display: flex;
+    gap: 6px;
+  }
+  .phase-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 10px;
+  }
+  .phase-btn:hover {
+    border-color: var(--ph-color, var(--accent));
+    color: var(--text-primary);
+  }
+  .phase-btn.active {
+    border-color: var(--ph-color, var(--accent));
+    background: color-mix(in srgb, var(--ph-color, var(--accent)) 18%, transparent);
+    color: var(--ph-color, var(--accent));
+    font-weight: 600;
+  }
+  .ph-name {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .ph-count {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+  }
+  .fkcm-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .fkcm-body.has-detail {
+    grid-template-columns: minmax(260px, 44%) 1fr;
+  }
+  .target-list {
+    overflow: auto;
+    padding: 12px;
+    border-right: 1px solid var(--glass-border);
+    min-height: 0;
+  }
+  .target-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .target-card {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .target-card:hover {
+    border-color: var(--accent);
+  }
+  .target-card.selected {
+    outline: 1px solid var(--accent);
+    background: rgba(0, 212, 255, 0.08);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .card-head strong {
+    font-size: 13px;
+  }
+  .class {
+    font-size: 10px;
+    color: #fca5a5;
+    margin-left: auto;
+  }
+  .phase-pill {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 4px;
@@ -238,32 +434,24 @@
     border: 1px solid var(--phase-color);
     color: var(--phase-color);
     font-weight: 600;
-    font-size: 11px;
+    font-size: 10px;
   }
-  .phase-bar {
+  .card-meta {
     display: flex;
-    gap: 4px;
-    margin-top: 8px;
-  }
-  .phase-bar span {
-    flex: 1;
-    text-align: center;
-    font-size: 9px;
-    padding: 4px 2px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10px;
     color: #8899aa;
   }
-  .phase-bar span.on {
-    background: rgba(0, 212, 255, 0.35);
-    color: #fff;
-    font-weight: 600;
+  .task-chip {
+    color: #c8e6ff;
+    font-family: ui-monospace, monospace;
   }
   .flags {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    margin-top: 8px;
+    margin-top: 6px;
   }
   .flag {
     font-size: 9px;
@@ -287,52 +475,129 @@
     background: rgba(148, 163, 184, 0.2);
     color: #94a3b8;
   }
-  .fkcm-map-wrap {
-    position: relative;
-    min-height: 0;
+  .empty {
+    font-size: 12px;
+    color: #8899aa;
+    padding: 16px;
   }
-  #fkcm-map {
-    width: 100%;
-    height: 100%;
-    background: #08142b;
-  }
-  .map-legend {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 10px;
+  .target-detail {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     gap: 8px;
-    z-index: 1000;
   }
-  .map-legend i {
+  .detail-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text-primary);
+  }
+  .sub {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #8899aa;
+  }
+  .close-btn {
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: #8899aa;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+  }
+  .close-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent);
+  }
+  .phase-track {
+    display: flex;
+    gap: 4px;
+  }
+  .phase-track span {
+    flex: 1;
+    text-align: center;
+    font-size: 9px;
+    padding: 6px 2px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #8899aa;
+    text-transform: uppercase;
+  }
+  .phase-track span.on {
+    background: color-mix(in srgb, var(--phase-color, var(--accent)) 35%, transparent);
+    color: #fff;
+    font-weight: 700;
+    border: 1px solid var(--phase-color, var(--accent));
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin: 0;
+  }
+  .detail-grid dt {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8899aa;
+    margin-bottom: 2px;
+  }
+  .detail-grid dd {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .status-pill {
     display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 4px;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
   }
-  .map-legend span:nth-child(1) i {
-    background: #3b82f6;
+  .dim {
+    display: block;
+    font-size: 10px;
+    color: #8899aa;
+    margin-top: 2px;
   }
-  .map-legend span:nth-child(2) i {
-    background: #eab308;
+  .notes {
+    margin: 0;
+    font-size: 11px;
+    color: #c8e6ff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(0, 212, 255, 0.06);
+    border: 1px solid rgba(0, 212, 255, 0.15);
   }
-  .map-legend span:nth-child(3) i {
-    background: #22c55e;
+  .map-panel {
+    flex: 1;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
-  .map-legend span:nth-child(4) i {
-    background: #f97316;
+  .map-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
   }
-  .map-legend span:nth-child(5) i {
-    background: #ef4444;
-  }
-  .map-legend span:nth-child(6) i {
-    background: #a855f7;
+  .map-host {
+    flex: 1;
+    min-height: 220px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: #08142b;
+    overflow: hidden;
   }
 </style>

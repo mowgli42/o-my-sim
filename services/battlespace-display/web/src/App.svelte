@@ -21,6 +21,7 @@
 
   let tab = $state("map");
   let selectedEntityId = $state(null);
+  let killChainPhaseFilter = $state(null);
   let picture = $state({
     sim_minutes: 0,
     narrative: "",
@@ -79,7 +80,15 @@
     }
     if (item.entity_id) selectEntity(item.entity_id);
     if (item.kind === "TASK" || item.kind === "TST") tab = "decisions";
-    else if (item.kind === "TARGET" || item.kind === "POPUP") tab = "killchain";
+    else if (item.kind === "TARGET" || item.kind === "POPUP") {
+      tab = "killchain";
+      if (item.entity_id) selectedEntityId = item.entity_id;
+    }
+  }
+
+  function onPhaseClick(ph) {
+    tab = "killchain";
+    killChainPhaseFilter = killChainPhaseFilter === ph ? null : ph;
   }
 
   function updateMap() {
@@ -198,7 +207,8 @@
     if (t && valid.includes(t)) tab = t;
     if (t === "fusion") tab = "sources";
     if (t === "tasking") tab = "decisions";
-    if (t === "tasking") tab = "decisions";
+    const phase = params.get("phase");
+    if (phase && tab === "killchain") killChainPhaseFilter = phase;
     window.addEventListener("keydown", onKey);
     map = L.map("map", { zoomControl: true }).setView([29.75, 47.75], 7);
     L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
@@ -260,7 +270,7 @@
     <span class="class-banner">UNCLASS // SIMULATION · Keys 1–6 tabs</span>
   </header>
 
-  <MissionThreadBar {picture} onPhaseClick={() => (tab = "killchain")} />
+  <MissionThreadBar {picture} onPhaseClick={onPhaseClick} />
 
   <nav class="tabs" aria-label="Main views">
     {#each TABS as t}
@@ -294,7 +304,7 @@
         <AssessPanel {picture} bind:selectedEntityId onSelectEntity={selectEntity} />
       </div>
       <div class="panel fkcm-panel" class:active={tab === "killchain"}>
-        <KillChainPanel {picture} bind:selectedEntityId />
+        <KillChainPanel {picture} bind:selectedEntityId bind:phaseFilter={killChainPhaseFilter} />
       </div>
     </div>
   </div>
