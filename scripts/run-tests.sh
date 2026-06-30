@@ -19,9 +19,9 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 echo "== o-my compatibility =="
 if [[ -f "${ROOT}/../o-my/scripts/check-omy-compat.py" ]]; then
-  python3 "${ROOT}/../o-my/scripts/check-omy-compat.py" --omy-root "${ROOT}/../o-my" || true
+  python3 "${ROOT}/../o-my/scripts/check-omy-compat.py" --omy-root "${ROOT}/../o-my"
 else
   echo "skip: o-my sibling not present"
-fi 2>&1 | tail -20
+fi
 
 echo "OK"
