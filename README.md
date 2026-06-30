@@ -120,7 +120,7 @@ bd ready                           # next beads task (Phase 1+)
 | Sensor simulators | `services/*-sensor/`, `services/*-tracker/`, `platform-status-sim/` |
 | Commlink publisher | `services/commlink-status/` |
 | Processing | `entity-correlator/`, `task-allocator/`, `kill-chain-service/` |
-| Operator UI | `services/battlespace-display/`, `services/mission-advisor/` |
+| Operator UI | **[battlespace-manager](https://github.com/mowgli42/battlespace-manager)**; sim control `services/sim-control/`; `services/mission-advisor/` |
 | Run scripts | `scripts/demo-*.sh`, `scripts/run-gulfwar-*.sh`, `scripts/capture-*.py` |
 
 ---

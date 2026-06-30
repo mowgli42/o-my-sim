@@ -25,6 +25,7 @@ class ScenarioDirector:
         self._fired: set[int] = set()
         self._narrative = scenario.get("description", "")
         self._active_feeds: set[str] = set()
+        self._disabled_feeds: set[str] = set()
 
     @property
     def sim_minutes(self) -> float:
@@ -46,7 +47,29 @@ class ScenarioDirector:
         self._sim_minutes = 0.0
         self._fired.clear()
         self._active_feeds.clear()
+        self._disabled_feeds: set[str] = set()
         self._narrative = self._scenario.get("description", "")
+
+    def seek_to(self, offset_minutes: float, *, tick_step: float = 1.0) -> DirectorTickResult:
+        """Reset and fast-forward to scenario offset (replay timeline events)."""
+        self.reset()
+        last = DirectorTickResult(sim_minutes=0.0, narrative=self._narrative)
+        step = max(0.1, float(tick_step))
+        while self._sim_minutes < offset_minutes:
+            delta = min(step, offset_minutes - self._sim_minutes)
+            last = self.tick(delta)
+        return last
+
+    def set_feed_enabled(self, feed_id: str, enabled: bool) -> None:
+        if enabled:
+            self._disabled_feeds.discard(feed_id)
+            self._active_feeds.add(feed_id)
+        else:
+            self._disabled_feeds.add(feed_id)
+            self._active_feeds.discard(feed_id)
+
+    def is_feed_enabled(self, feed_id: str) -> bool:
+        return feed_id in self._active_feeds and feed_id not in self._disabled_feeds
 
     def tick(self, delta_minutes: float = 1.0) -> DirectorTickResult:
         self._sim_minutes += delta_minutes

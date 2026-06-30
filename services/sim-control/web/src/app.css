@@ -1,0 +1,27 @@
+:root {
+  --bg: #060c18;
+  --panel: rgba(10, 18, 36, 0.95);
+  --border: rgba(0, 212, 255, 0.2);
+  --text: #e8f4ff;
+  --muted: #8899aa;
+  --accent: #00d4ff;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
