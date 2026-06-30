@@ -174,6 +174,7 @@ class GulfWarEngine:
         for eid in self._entity_meta:
             self._entity_meta[eid].setdefault("last_updated_sim", 0.0)
         self._seed_air_tasking_order()
+        self._refresh_picture_state()
 
     _PRESENTATION_FEEDS = ("LINK16-TACTICAL", "AWACS-MAGIC", "AIS-NAG", "MTI-KUWAIT")
 
@@ -215,9 +216,8 @@ class GulfWarEngine:
                 self._feed_tick_counts = {}
                 self._advance_motion(delta)
             self._process_timeline()
-        self._publish_platform_status()
+        self._refresh_picture_state()
         self._publish_active_sensor_tracks()
-        self._publish_threat_picture()
         self._publish(
             TOPIC_SCENARIO_CLOCK,
             f"<ScenarioClock simMinutes=\"{self._sim_minutes:.1f}\"/>",
@@ -312,6 +312,12 @@ class GulfWarEngine:
                     )
                     self._entity_meta.setdefault(eid, {})["last_updated_sim"] = 0.0
             self._seed_air_tasking_order()
+        self._refresh_picture_state()
+
+    def _refresh_picture_state(self) -> None:
+        """Hydrate OMS platforms and threat counts for UI immediately after reset/seek."""
+        self._publish_platform_status()
+        self._publish_threat_picture()
 
     def _seed_air_tasking_order(self) -> None:
         """Seed ATO strike and ISR collection tasks at T+0 (known targets)."""
