@@ -51,9 +51,9 @@ Staged presentation sequence: [`docs/images/presentation/`](docs/images/presenta
 
 ### OMS-UCI-SIM program (Phase 0 landed)
 
-Planned integration: **DCS Retribution** campaigns → ground-truth motion → AWACS/SAT feeds → **Open Arsenal UCI** messages → existing microservices.
+Publisher-only reference stack + optional DCS Retribution integration path.
 
-![OMS-UCI-SIM architecture](docs/images/oms-uci-sim/architecture-flow.png)
+![o-my-sim publisher stack and cross-stack integration](docs/images/oms-uci-sim/architecture-flow.png)
 
 ![CLI and beads workflow](docs/images/oms-uci-sim/cli-and-beads.png)
 

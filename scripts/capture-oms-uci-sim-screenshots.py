@@ -50,20 +50,20 @@ def architecture_html() -> str:
   .tag.reuse { background: #23863633; color: #3fb950; }
   .tag.new { background: #8957e533; color: #a371f7; }
 </style></head><body>
-  <h1>OMS-UCI-SIM architecture (Phase 0–7)</h1>
-  <p>Extends o-my-sim — reuses platform routes, feeds, UCI messages, and Redis bus.</p>
+  <h1>o-my-sim reference stack (publisher-only profile)</h1>
+  <p>Recommended cross-stack path: sim publishes sensing + platform state; o-my processors fuse and task; battlespace-manager displays subscribe on the bus.</p>
   <div class="flow">
-    <div class="box new"><strong>DCS Retribution / pydcs</strong><span class="tag new">new</span><br/>Campaign JSON, aircraft routes, ATO timing</div>
+    <div class="box reuse"><strong>scenario-director :8010</strong><span class="tag reuse">sim-control :8090</span><br/>Scenario clock, timeline events, feed toggles</div>
     <div class="arrow">↓</div>
-    <div class="box new"><strong>oms_uci_sim GroundTruthProvider</strong><span class="tag new">new</span><br/>Interpolated positions at sim time T</div>
+    <div class="box reuse"><strong>Sensor feed simulators</strong><span class="tag reuse">gulfwar_sim/feeds</span><br/>LINK16, AWACS, AIS, MTI, SAT → uci.raw.track / uci.signal.report</div>
     <div class="arrow">↓</div>
-    <div class="box reuse"><strong>OMS platform layer</strong><span class="tag reuse">extends uci_common</span><br/>Fighter, AWACS, SatelliteProxy + registry</div>
+    <div class="box reuse"><strong>platform-status-sim</strong><span class="tag reuse">uci.platform.status</span><br/>Coalition platform position, readiness, route name</div>
     <div class="arrow">↓</div>
-    <div class="box reuse"><strong>AWACS / SAT feed simulators</strong><span class="tag reuse">gulfwar_sim/feeds</span><br/>Noisy tracks — ground truth never published</div>
+    <div class="box reuse"><strong>Redis UCI bus</strong><span class="tag reuse">uci.* topics</span><br/>Shared with o-my entity-fusion, entity-sorter, target-allocator</div>
     <div class="arrow">↓</div>
-    <div class="box reuse"><strong>UCI XML + Redis uci.* topics</strong><span class="tag reuse">gw_messages, bus.py</span><br/>TrackReport, PlatformStatus, SignalReport</div>
+    <div class="box reuse"><strong>battlespace-manager displays</strong><span class="tag reuse">subscribers only</span><br/>entity-display :8080 · battlespace-display :8081 (BUS_PICTURE_MODE)</div>
     <div class="arrow">↓</div>
-    <div class="box reuse"><strong>Gulf War microservices + battlespace display</strong><span class="tag reuse">existing stack</span><br/>Correlator, task-allocator, kill-chain, Svelte UI</div>
+    <div class="box new"><strong>OMS-UCI-SIM (optional)</strong><span class="tag new">Phase 0–7</span><br/>DCS Retribution ground truth → AWACS/SAT feeds → same UCI topics</div>
   </div>
 </body></html>"""
 
