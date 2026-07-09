@@ -51,9 +51,9 @@ Staged presentation sequence: [`docs/images/presentation/`](docs/images/presenta
 
 ### OMS-UCI-SIM program (Phase 0 landed)
 
-Planned integration: **DCS Retribution** campaigns → ground-truth motion → AWACS/SAT feeds → **Open Arsenal UCI** messages → existing microservices.
+Publisher-only reference stack + optional DCS Retribution integration path.
 
-![OMS-UCI-SIM architecture](docs/images/oms-uci-sim/architecture-flow.png)
+![o-my-sim publisher stack and cross-stack integration](docs/images/oms-uci-sim/architecture-flow.png)
 
 ![CLI and beads workflow](docs/images/oms-uci-sim/cli-and-beads.png)
 
@@ -72,9 +72,13 @@ python3 -m venv .venv
 ### Sim control panel (default UI)
 
 ```bash
+# Requires scenario-director on :8010 (cross-stack or publishers stack)
+./scripts/run-publishers-stack.sh -d   # or: cd ../o-my && ./scripts/run-cross-stack-compose.sh -d
 ./scripts/run-sim-control.sh
-# http://127.0.0.1:8090 — toggle feeds/components, jump to T+12 SCUD, T+20 SEAD, etc.
+# http://127.0.0.1:8090 — proxies to scenario-director /api/sim/* (not battlespace :8004)
 ```
+
+**Legacy:** `SIM_CONTROL_LEGACY=1 ./scripts/run-sim-control.sh` starts embedded GulfWarEngine on `:8004` (deprecated).
 
 Gulf War **operator display** is in **[battlespace-manager](https://github.com/mowgli42/battlespace-manager)** (`battlespace-display` on :8081). C2 entity map is there too (`entity-display` on :8080).
 

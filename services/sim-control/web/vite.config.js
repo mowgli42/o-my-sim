@@ -8,7 +8,7 @@ export default defineConfig({
     port: 8090,
     proxy: {
       "/api": {
-        target: process.env.VITE_API_URL || "http://localhost:8004",
+        target: process.env.VITE_API_URL || process.env.SCENARIO_DIRECTOR_URL || "http://localhost:8010",
         changeOrigin: true,
       },
     },
@@ -18,7 +18,7 @@ export default defineConfig({
     port: 8090,
     proxy: {
       "/api": {
-        target: process.env.VITE_API_URL || "http://localhost:8004",
+        target: process.env.VITE_API_URL || process.env.SCENARIO_DIRECTOR_URL || "http://localhost:8010",
         changeOrigin: true,
       },
     },
