@@ -1,5 +1,11 @@
-# Gulf War stack — Redis + sims + correlator + engine + advisor
-# Usage: docker compose -f docker-compose.gulfwar.yml up --build
+# Gulf War legacy stack — full sim-side processing (entity-correlator, task-allocator, kill chain).
+#
+# Prefer publisher-only integration with o-my processors:
+#   docker compose -f docker-compose.publishers.yml up --build
+#   or o-my cross-stack: docs/CROSS-STACK-WALKTHROUGH.md (o-my repo)
+#
+# Legacy full sim processing (deprecated for bus-interop demos):
+#   docker compose -f docker-compose.gulfwar.yml --profile publishers --profile legacy up --build
 
 services:
   redis:
@@ -13,6 +19,8 @@ services:
       retries: 10
 
   scenario-director:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/scenario-director/Dockerfile
@@ -26,6 +34,8 @@ services:
         condition: service_healthy
 
   link16-tactical-sensor:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/link16-tactical-sensor/Dockerfile
@@ -35,6 +45,8 @@ services:
       - scenario-director
 
   ais-naval-sensor:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/ais-naval-sensor/Dockerfile
@@ -44,6 +56,8 @@ services:
       - scenario-director
 
   awacs-tracker:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/awacs-tracker/Dockerfile
@@ -53,6 +67,8 @@ services:
       - scenario-director
 
   mti-sensor:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/mti-sensor/Dockerfile
@@ -62,6 +78,8 @@ services:
       - scenario-director
 
   sat-feed-sensor:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/sat-feed-sensor/Dockerfile
@@ -71,6 +89,8 @@ services:
       - scenario-director
 
   commlink-status:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/commlink-status/Dockerfile
@@ -83,6 +103,8 @@ services:
         condition: service_healthy
 
   platform-status-sim:
+    profiles:
+      - publishers
     build:
       context: .
       dockerfile: services/platform-status-sim/Dockerfile
@@ -93,6 +115,8 @@ services:
       - commlink-status
 
   entity-correlator:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/entity-correlator/Dockerfile
@@ -105,6 +129,8 @@ services:
         condition: service_healthy
 
   task-allocator:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/task-allocator/Dockerfile
@@ -117,6 +143,8 @@ services:
       - platform-status-sim
 
   kill-chain-service:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/kill-chain-service/Dockerfile
@@ -128,6 +156,8 @@ services:
       - scenario-director
 
   gulfwar-entity-sorter:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/gulfwar-entity-sorter/Dockerfile
@@ -139,6 +169,8 @@ services:
       - entity-correlator
 
   feed-fusion-publisher:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/feed-fusion-publisher/Dockerfile
@@ -153,6 +185,8 @@ services:
       - redis
 
   gulfwar-engine:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/gulfwar-engine/Dockerfile
@@ -169,6 +203,8 @@ services:
         condition: service_started
 
   mission-advisor:
+    profiles:
+      - legacy
     build:
       context: .
       dockerfile: services/mission-advisor/Dockerfile
