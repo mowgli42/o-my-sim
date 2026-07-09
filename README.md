@@ -78,18 +78,27 @@ python3 -m venv .venv
 
 Gulf War **operator display** is in **[battlespace-manager](https://github.com/mowgli42/battlespace-manager)** (`battlespace-display` on :8081). C2 entity map is there too (`entity-display` on :8080).
 
-### Microservice stack
+### Publisher-only stack (recommended — o-my-w19.6)
+
+Sensor feeds and platform status on the UCI bus; fusion and tasking run in **o-my**:
 
 ```bash
-./scripts/run-gulfwar-full-stack.sh
-# or
-docker compose -f docker-compose.gulfwar.yml up --build
+./scripts/run-publishers-stack.sh
+# or: docker compose -f docker-compose.publishers.yml up --build
+```
+
+Cross-stack with o-my processors: [o-my CROSS-STACK-WALKTHROUGH](https://github.com/mowgli42/o-my/blob/main/docs/CROSS-STACK-WALKTHROUGH.md).
+
+### Legacy microservice stack (sim-side processing)
+
+```bash
+docker compose -f docker-compose.gulfwar.yml --profile publishers --profile legacy up --build
 ```
 
 Includes **commlink-status** + **platform-status-sim** for comm subsystem enrichment:
 
 ```bash
-docker compose -f docker-compose.gulfwar.yml up redis commlink-status platform-status-sim
+docker compose -f docker-compose.publishers.yml up redis commlink-status platform-status-sim
 ```
 
 ### OMS-UCI-SIM walkthrough (screenshots)

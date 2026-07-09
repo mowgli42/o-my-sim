@@ -4,7 +4,17 @@
 
 o-my-sim contains the Gulf War simulation stack split out from `o-my`.
 Operator web displays live in **battlespace-manager**; keep this repo focused on scenario,
-sensor, fusion, tasking, kill-chain, advisor, and sim-control tools.
+sensor feeds, and platform publishers. **Fusion, classification, tasking, and F2T2EA belong in o-my**
+(see [o-my UCI-BUS-ARCHITECTURE](https://github.com/mowgli42/o-my/blob/main/docs/UCI-BUS-ARCHITECTURE.md)).
+
+## Publisher vs legacy processing
+
+| Role | Services | Compose |
+|------|----------|---------|
+| **Publishers (default)** | scenario-director, `*-sensor/`, platform-status-sim | `docker-compose.publishers.yml` |
+| **Legacy processing** | entity-correlator, task-allocator, kill-chain-service, gulfwar-entity-sorter, gulfwar-engine, mission-advisor | `docker-compose.gulfwar.yml --profile legacy` |
+
+Cross-stack with o-my processors: o-my `docs/CROSS-STACK-WALKTHROUGH.md` (shared Redis; no sim-side correlator).
 
 ## Repository map
 
@@ -22,14 +32,18 @@ packages/uci_common/src/uci_common/
 
 services/
   scenario-director/           Sim clock and timeline events
-  *-sensor/, *-tracker/        Simulated feeds
-  entity-correlator/           Fusion service
-  task-allocator/              Task allocation service
-  kill-chain-service/          Kill-chain service
+  *-sensor/, *-tracker/        Simulated feeds (publish uci.raw.track / uci.signal.report)
+  platform-status-sim/         OMS platform status publisher (uci.platform.status)
+  commlink-status/             Directory-driven commlink publisher (standalone publishers stack)
   sim-control/web/             Lightweight sim engineer panel (:8090)
-  mission-advisor/             Rule/LLM advisor service
-  platform-status-sim/         OMS platform status + commlink subscriber
-  commlink-status/             Directory-driven commlink publisher (o-my contract)
+
+  # Legacy — sim-side processing (use o-my processors instead; profile `legacy` only)
+  entity-correlator/           Fusion service → migrate to o-my entity-fusion
+  task-allocator/              Task allocation → migrate to o-my target-allocator
+  kill-chain-service/          Kill-chain → migrate to o-my f2t2ea-orchestrator
+  gulfwar-entity-sorter/       Threat picture → migrate to o-my entity-sorter
+  gulfwar-engine/              Monolith battlespace API (battlespace-manager owns display)
+  mission-advisor/             Advisor (optional; bus topic uci.agent.suggestion)
 ```
 
 ## Local setup
@@ -46,12 +60,31 @@ python3 -m venv .venv
 ./scripts/run-tests.sh
 ```
 
+## Publisher-only stack (recommended)
+
+Sensor feeds and platform status on the UCI bus — **no sim-side correlator or task allocator**:
+
+```bash
+./scripts/run-publishers-stack.sh
+# or: docker compose -f docker-compose.publishers.yml up --build
+```
+
+Pair with **o-my** processors on shared Redis: see o-my `docs/CROSS-STACK-WALKTHROUGH.md`.
+
+## Legacy full sim stack
+
+Sim-side fusion, tasking, kill chain, and embedded battlespace engine (deprecated for bus-interop):
+
+```bash
+docker compose -f docker-compose.gulfwar.yml --profile publishers --profile legacy up --build
+```
+
 ## Commlink integration (Phases 4–5)
 
 `platform-status-sim` subscribes to `uci.commlink.inventory`, `.status`, and `.reservation` and merges comm subsystem state into `PlatformStatusReport.subsystems` via `fixtures/commlink_platform_mapping.json`. `task_allocator` and `task_readiness` gate strike/CAP roles on comm availability.
 
 ```bash
-docker compose -f docker-compose.gulfwar.yml up redis commlink-status platform-status-sim
+docker compose -f docker-compose.publishers.yml up redis commlink-status platform-status-sim
 ```
 
 See `docs/COMMLINK-OMS-INTEGRATION-ROADMAP.md`.

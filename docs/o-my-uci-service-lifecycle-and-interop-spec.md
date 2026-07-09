@@ -24,6 +24,16 @@ Non-goals: full UCI 2.5 XSD validation, production ASB security, live classified
 
 ## 2. Deployment profiles
 
+### Profile R — Publisher-only + o-my processors (recommended, o-my-w19.6)
+
+| Service | Role |
+|---------|------|
+| o-my-sim `scenario-director`, `*-sensor`, `platform-status-sim` | Publish `uci.raw.track`, `uci.signal.report`, `uci.platform.status`, `uci.scenario.*` |
+| o-my `entity-fusion`, `entity-sorter`, `target-allocator`, … | Fuse, classify, task on shared Redis |
+
+Compose: o-my-sim `docker-compose.publishers.yml` + o-my cross-stack (`docs/CROSS-STACK-WALKTHROUGH.md` in o-my repo).  
+**Legacy sim processing** (`entity-correlator`, `task-allocator`, `kill-chain-service`, `gulfwar-engine`) is **deprecated** for bus-interop demos — use o-my processors instead (`docker-compose.gulfwar.yml --profile legacy` only when needed).
+
 ### Profile A — ADS-B MVP
 
 | Service | Port | Lifecycle |
@@ -127,12 +137,12 @@ All Gulf War bodies use namespace `urn:omy:gulfwar:1.0` with UCI header wrapper.
 | `CommLinkInventoryReport` | `uci.commlink.inventory` | commlink-status | Directory inventory snapshot |
 | `CommLinkStatusReport` | `uci.commlink.status` | commlink-status | Per-link status + billing |
 | `CommLinkReservationReport` | `uci.commlink.reservation` | commlink-status | Reservation windows |
-| `CorrelatedEntity` | `uci.correlated.entity` | correlator, engine¹ | Fused entity |
-| `CorrelationEvent` | `uci.correlation.event` | correlator | MERGE/SPAWN audit |
-| `Task` | `uci.task` | task-allocator, advisor (ISR) | Assignment |
-| `TaskStatus` | `uci.task.status` | task-allocator | Lifecycle transitions |
-| `KillChainState` | `uci.killchain.state` | kill-chain-service, engine¹ | F2T2EA phase |
-| `ThreatPictureUpdate` | `uci.threat.picture` | gulfwar-entity-sorter | Aggregate counts |
+| `CorrelatedEntity` | `uci.correlated.entity` | **o-my entity-fusion** (legacy: correlator, engine¹) | Fused entity |
+| `CorrelationEvent` | `uci.correlation.event` | **o-my entity-fusion** (legacy: correlator) | MERGE/SPAWN audit |
+| `Task` | `uci.task` | **o-my target-allocator** (legacy: task-allocator, advisor ISR) | Assignment |
+| `TaskStatus` | `uci.task.status` | **o-my** / OMS platform (legacy: task-allocator) | Lifecycle transitions |
+| `KillChainState` | `uci.killchain.state` | **o-my f2t2ea-orchestrator** (legacy: kill-chain-service, engine¹) | F2T2EA phase |
+| `ThreatPictureUpdate` | `uci.threat.picture` | **o-my entity-sorter** (legacy: gulfwar-entity-sorter) | Aggregate counts |
 | `AgentSuggestion` | `uci.agent.suggestion` | mission-advisor | Strike proposal |
 
 ¹ Monolith may also publish when not in external-processing mode.

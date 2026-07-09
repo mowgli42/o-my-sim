@@ -1,0 +1,99 @@
+# Publisher-only Gulf War stack (o-my-w19.6).
+# Sensor feeds, platform status, and scenario clock — no sim-side fusion, tasking, or kill chain.
+#
+# Standalone (includes Redis + commlink for platform-status-sim):
+#   docker compose -f docker-compose.publishers.yml up --build
+#
+# Cross-stack with o-my processors (o-my provides Redis + commlink-status):
+#   see o-my docs/CROSS-STACK-WALKTHROUGH.md
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+  scenario-director:
+    build:
+      context: .
+      dockerfile: services/scenario-director/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SCENARIO_TICK_SECONDS: "1.0"
+    ports:
+      - "8010:8010"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  link16-tactical-sensor:
+    build:
+      context: .
+      dockerfile: services/link16-tactical-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  ais-naval-sensor:
+    build:
+      context: .
+      dockerfile: services/ais-naval-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  awacs-tracker:
+    build:
+      context: .
+      dockerfile: services/awacs-tracker/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  mti-sensor:
+    build:
+      context: .
+      dockerfile: services/mti-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  sat-feed-sensor:
+    build:
+      context: .
+      dockerfile: services/sat-feed-sensor/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+
+  commlink-status:
+    build:
+      context: .
+      dockerfile: services/commlink-status/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      COMMLINK_DIRECTORY_XML: /app/fixtures/commlink-directory-v1.1.xml
+      STATUS_INTERVAL_SEC: "5"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  platform-status-sim:
+    build:
+      context: .
+      dockerfile: services/platform-status-sim/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - scenario-director
+      - commlink-status
