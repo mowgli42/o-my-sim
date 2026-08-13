@@ -15,6 +15,24 @@ TOPIC_SCENARIO_CLOCK = "uci.scenario.clock"
 TOPIC_SCENARIO_EVENT = "uci.scenario.event"
 TOPIC_AGENT_SUGGESTION = "uci.agent.suggestion"
 
+# MissionPlan / EOB / in-mission C2 (hop 0 — match o-my-mission-plan / o-my)
+TOPIC_MISSION_PLAN = "uci.mission.plan"
+TOPIC_MISSION_PLAN_COMMAND = "uci.mission.plan.command"
+TOPIC_MISSION_PLAN_STATUS = "uci.mission.plan.status"
+TOPIC_MISSION_PLAN_ACTIVATION = "uci.mission.plan.activation"
+TOPIC_MISSION_PLAN_ACTIVATION_STATUS = "uci.mission.plan.activation.status"
+TOPIC_MISSION_PLAN_EXECUTION = "uci.mission.plan.execution"
+TOPIC_MISSION_PLAN_VALIDATION = "uci.mission.plan.validation"
+TOPIC_ROUTE_PLAN = "uci.route.plan"
+TOPIC_TASK_PLAN = "uci.task.plan"
+TOPIC_ROUTE_ACTIVITY_PLAN = "uci.route.activity.plan"
+TOPIC_TASK_COMMAND = "uci.task.command"
+TOPIC_TASK_CANCEL = "uci.task.cancel"
+TOPIC_ROUTE_MODIFICATION = "uci.route.modification"
+TOPIC_ORDER_OF_BATTLE = "uci.oob"
+TOPIC_WORKING_EOB = "uci.eob.working"
+TOPIC_PLATFORM_ROUTE = "uci.platform.route"
+
 TOPIC_COMMLINK_INVENTORY = "uci.commlink.inventory"
 TOPIC_COMMLINK_STATUS = "uci.commlink.status"
 TOPIC_COMMLINK_RESERVATION = "uci.commlink.reservation"
@@ -43,6 +61,22 @@ COMMLINK_TOPICS = [
     TOPIC_COMMLINK_INVENTORY,
     TOPIC_COMMLINK_STATUS,
     TOPIC_COMMLINK_RESERVATION,
+]
+
+MISSION_PLAN_INGEST_TOPICS = [
+    TOPIC_MISSION_PLAN,
+    TOPIC_ROUTE_PLAN,
+    TOPIC_TASK_PLAN,
+    TOPIC_ROUTE_ACTIVITY_PLAN,
+    TOPIC_MISSION_PLAN_ACTIVATION,
+    TOPIC_MISSION_PLAN_ACTIVATION_STATUS,
+    TOPIC_MISSION_PLAN_EXECUTION,
+    TOPIC_TASK_COMMAND,
+    TOPIC_TASK_CANCEL,
+    TOPIC_ROUTE_MODIFICATION,
+    TOPIC_ORDER_OF_BATTLE,
+    TOPIC_WORKING_EOB,
+    TOPIC_PLATFORM_ROUTE,
 ]
 
 ADVISOR_SUBSCRIBE_TOPICS = [
