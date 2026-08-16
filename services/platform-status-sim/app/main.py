@@ -10,14 +10,27 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from uci_common.gw_messages import PlatformStatusReport, build_platform_status_xml, parse_task_status_xml, parse_task_xml
+from uci_common.gw_messages import (
+    PlatformStatusReport,
+    TaskStatusMsg,
+    build_platform_status_xml,
+    build_task_status_xml,
+    parse_task_status_xml,
+    parse_task_xml,
+)
 from uci_common.gulfwar_sim.feeds import platform_status
 from uci_common.gulfwar_sim.sensor_runtime import SensorSimRuntime
 from uci_common.mission_plan_ingest import get_mission_plan_store
 from uci_common.mission_plan_messages import (
     build_mission_plan_activation_status_xml,
     build_mission_plan_execution_xml,
+    build_route_modification_request_status_xml,
+    build_route_plan_xml,
+    build_task_cancel_command_status_xml,
     parse_mission_plan_activation_xml,
+    parse_route_modification_request_xml,
+    parse_task_cancel_command_xml,
+    parse_task_command_xml,
 )
 from uci_common.platform_comm_state import get_platform_comm_state
 from uci_common.platform_routes import init_platform_position as init_route_pos
@@ -29,7 +42,11 @@ from uci_common.topics import (
     TOPIC_PLATFORM_ROUTE,
     TOPIC_PLATFORM_STATUS,
     TOPIC_ROUTE,
+    TOPIC_ROUTE_MODIFICATION,
+    TOPIC_ROUTE_PLAN,
     TOPIC_TASK,
+    TOPIC_TASK_CANCEL,
+    TOPIC_TASK_COMMAND,
     TOPIC_TASK_STATUS,
 )
 
@@ -148,7 +165,6 @@ def _handle_activation_bus(topic: str, xml_body: str) -> None:
             )
             _reinit_platform_positions(updated)
         elif status.accepted and cmd.command.upper() == "DEACTIVATE":
-            # Clear MissionPlanID from platforms for this plan
             plan = _plan_store.get(cmd.mission_plan_id)
             if plan:
                 by_id = {p["platformId"]: p for p in runtime.scenario.get("coalitionPlatforms", [])}
@@ -166,6 +182,99 @@ def _handle_activation_bus(topic: str, xml_body: str) -> None:
         )
     except Exception:
         logger.exception("platform-status activation handler error")
+
+
+def _message_type(xml_body: str) -> str:
+    try:
+        import xml.etree.ElementTree as ET
+
+        root = ET.fromstring(xml_body)
+        header = root.find("{urn:uci:standard:1.0}Header")
+        if header is None:
+            return ""
+        el = header.find("{urn:uci:standard:1.0}MessageType")
+        return (el.text or "").strip() if el is not None else ""
+    except Exception:
+        return ""
+
+
+def _handle_in_mission_c2(topic: str, xml_body: str) -> None:
+    try:
+        msg_type = _message_type(xml_body)
+        if topic == TOPIC_TASK_COMMAND:
+            if msg_type and msg_type != "TaskCommand":
+                return
+            cmd = parse_task_command_xml(xml_body)
+            ts, _plan = _plan_store.handle_task_command(cmd)
+            runtime.bus.publish(TOPIC_TASK_STATUS, build_task_status_xml(ts))
+            if ts.status == "IN_PROGRESS" and cmd.platform_id:
+                _sync_task(cmd.platform_id, cmd.task_id, increment=True)
+            logger.info("TaskCommand %s → TaskStatus %s", cmd.task_id, ts.status)
+        elif topic == TOPIC_TASK_CANCEL:
+            if msg_type and msg_type != "TaskCancelCommand":
+                return
+            cmd = parse_task_cancel_command_xml(xml_body)
+            status = _plan_store.handle_task_cancel(cmd)
+            runtime.bus.publish(TOPIC_TASK_CANCEL, build_task_cancel_command_status_xml(status))
+            runtime.bus.publish(
+                TOPIC_TASK_STATUS,
+                build_task_status_xml(
+                    TaskStatusMsg(
+                        task_id=cmd.task_id,
+                        status="ABORTED" if status.accepted else "IN_PROGRESS",
+                        reason=status.reason,
+                        platform_id=cmd.platform_id,
+                        mission_plan_id=status.mission_plan_id,
+                    )
+                ),
+            )
+            if status.accepted and cmd.platform_id:
+                _sync_task(cmd.platform_id, cmd.task_id, increment=False)
+            logger.info("TaskCancel %s → accepted=%s", cmd.task_id, status.accepted)
+        elif topic == TOPIC_ROUTE_MODIFICATION:
+            if msg_type and msg_type != "RouteModificationRequest":
+                return
+            req = parse_route_modification_request_xml(xml_body)
+            status, new_rp = _plan_store.handle_route_modification(req)
+            runtime.bus.publish(
+                TOPIC_ROUTE_MODIFICATION,
+                build_route_modification_request_status_xml(status),
+            )
+            if status.accepted and new_rp is not None:
+                updated = _plan_store.apply_to_scenario(
+                    runtime.scenario,
+                    mission_plan_id=req.mission_plan_id,
+                    start_sim_minutes=runtime.sim_minutes,
+                )
+                _reinit_platform_positions([pid for pid in updated if pid == req.platform_id] or updated)
+                runtime.bus.publish(
+                    TOPIC_ROUTE_PLAN,
+                    build_route_plan_xml(
+                        route_plan_id=new_rp.route_plan_id,
+                        platform_id=new_rp.platform_id,
+                        route_name=new_rp.route_name,
+                        waypoints=[
+                            {
+                                "name": wp.name,
+                                "lat": wp.latitude,
+                                "lon": wp.longitude,
+                                "altitudeFeet": wp.altitude_feet,
+                            }
+                            for wp in new_rp.waypoints
+                        ],
+                        pattern=new_rp.pattern,
+                        version=status.route_plan_version,
+                        mission_plan_id=req.mission_plan_id,
+                    ),
+                )
+            logger.info(
+                "RouteModification %s → accepted=%s version=%s",
+                req.platform_id,
+                status.accepted,
+                status.route_plan_version,
+            )
+    except Exception:
+        logger.exception("platform-status in-mission C2 handler error")
 
 
 def _on_clock(sim: float) -> None:
@@ -245,9 +354,22 @@ def startup() -> None:
         target=lambda: runtime.bus.subscribe([TOPIC_MISSION_PLAN_ACTIVATION], _handle_activation_bus),
         daemon=True,
     ).start()
+    threading.Thread(
+        target=lambda: runtime.bus.subscribe(
+            [TOPIC_TASK_COMMAND, TOPIC_TASK_CANCEL, TOPIC_ROUTE_MODIFICATION],
+            _handle_in_mission_c2,
+        ),
+        daemon=True,
+    ).start()
     logger.info("Subscribed to commlink topics: %s", ", ".join(COMMLINK_TOPICS))
     logger.info("Subscribed to mission route topics: %s, %s", TOPIC_ROUTE, TOPIC_PLATFORM_ROUTE)
     logger.info("Subscribed to activation topic: %s", TOPIC_MISSION_PLAN_ACTIVATION)
+    logger.info(
+        "Subscribed to in-mission C2: %s, %s, %s",
+        TOPIC_TASK_COMMAND,
+        TOPIC_TASK_CANCEL,
+        TOPIC_ROUTE_MODIFICATION,
+    )
 
 
 @app.get("/health")

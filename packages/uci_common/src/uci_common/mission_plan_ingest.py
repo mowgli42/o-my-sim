@@ -62,6 +62,8 @@ class PersistedMissionPlan:
     activated_at_sim_minutes: float = 0.0
     in_mission_retask: bool = False
     platform_execution_state: dict[str, str] = field(default_factory=dict)
+    route_plan_versions: dict[str, int] = field(default_factory=dict)
+    cancelled_task_ids: set[str] = field(default_factory=set)
 
 
 def _waypoint_from_dict(wp: dict[str, Any]) -> IngestedWaypoint:
@@ -178,6 +180,7 @@ class MissionPlanStore:
             )
             plan.route_plans[platform_id] = rp
             plan.route_plan_ids.append(route_plan_id)
+            plan.route_plan_versions[platform_id] = 1
 
         for raw in bundle.get("tasks") or []:
             task = IngestedTask(
@@ -411,6 +414,148 @@ class MissionPlanStore:
             return ""
         task = plan.tasks.get(task_id)
         return task.target_entity_id if task else ""
+
+    def handle_task_command(self, cmd) -> tuple:
+        """Persist in-mission TaskCommand without rewriting RoutePlan. Returns (TaskStatusMsg, plan)."""
+        from uci_common.gw_messages import TaskStatusMsg
+
+        mp_id = cmd.mission_plan_id or self._active_id
+        plan = self.get(mp_id) if mp_id else self.active
+        if plan is None:
+            return (
+                TaskStatusMsg(
+                    task_id=cmd.task_id,
+                    status="ABORTED",
+                    reason="MissionPlan not found",
+                    platform_id=cmd.platform_id,
+                    mission_plan_id=mp_id or "",
+                ),
+                None,
+            )
+
+        # Do not silently rewrite RoutePlan — only add/replace the task record.
+        plan.tasks[cmd.task_id] = IngestedTask(
+            task_id=cmd.task_id,
+            target_entity_id=cmd.target_entity_id,
+            assigned_platform_id=cmd.platform_id,
+            role=cmd.role,
+            latitude=float(cmd.latitude or 0),
+            longitude=float(cmd.longitude or 0),
+        )
+        if cmd.task_id not in plan.task_plan_ids:
+            plan.task_plan_ids.append(cmd.task_id)
+        plan.cancelled_task_ids.discard(cmd.task_id)
+        plan.in_mission_retask = True
+        return (
+            TaskStatusMsg(
+                task_id=cmd.task_id,
+                status="IN_PROGRESS",
+                reason=cmd.reason or "TaskCommand accepted",
+                platform_id=cmd.platform_id,
+                mission_plan_id=plan.mission_plan_id,
+            ),
+            plan,
+        )
+
+    def handle_task_cancel(self, cmd):
+        from uci_common.mission_plan_messages import TaskCancelCommandStatus
+
+        mp_id = cmd.mission_plan_id or self._active_id
+        plan = self.get(mp_id) if mp_id else self.active
+        if plan is None:
+            return TaskCancelCommandStatus(
+                command_id=cmd.command_id,
+                task_id=cmd.task_id,
+                accepted=False,
+                reason="MissionPlan not found",
+                mission_plan_id=mp_id or "",
+                correlation_id=mp_id or cmd.command_id,
+            )
+        plan.cancelled_task_ids.add(cmd.task_id)
+        plan.in_mission_retask = True
+        return TaskCancelCommandStatus(
+            command_id=cmd.command_id,
+            task_id=cmd.task_id,
+            accepted=True,
+            reason=cmd.reason or "cancelled",
+            mission_plan_id=plan.mission_plan_id,
+            correlation_id=plan.mission_plan_id,
+        )
+
+    def handle_route_modification(self, req):
+        """Replace platform RoutePlan with a new version. Returns (status, new IngestedRoutePlan|None)."""
+        from uci_common.mission_plan_messages import RouteModificationRequestStatus
+
+        plan = self.get(req.mission_plan_id)
+        if plan is None:
+            return (
+                RouteModificationRequestStatus(
+                    request_id=req.request_id,
+                    mission_plan_id=req.mission_plan_id,
+                    platform_id=req.platform_id,
+                    accepted=False,
+                    reason="MissionPlan not found",
+                    correlation_id=req.mission_plan_id,
+                ),
+                None,
+            )
+        if not req.waypoints:
+            return (
+                RouteModificationRequestStatus(
+                    request_id=req.request_id,
+                    mission_plan_id=req.mission_plan_id,
+                    platform_id=req.platform_id,
+                    accepted=False,
+                    reason="RouteModificationRequest missing waypoints",
+                    correlation_id=req.mission_plan_id,
+                ),
+                None,
+            )
+
+        prior = plan.route_plans.get(req.platform_id)
+        base_id = req.route_plan_id or (prior.route_plan_id if prior else f"RP-{req.platform_id}")
+        root_id = base_id.rsplit("-v", 1)[0] if "-v" in base_id else base_id
+        version = plan.route_plan_versions.get(req.platform_id, 1) + 1
+        plan.route_plan_versions[req.platform_id] = version
+        new_id = f"{root_id}-v{version}"
+
+        waypoints = [
+            IngestedWaypoint(
+                name=str(wp.get("name") or wp.get("id") or f"WP-{i}"),
+                latitude=float(wp.get("lat", wp.get("Latitude", 0))),
+                longitude=float(wp.get("lon", wp.get("Longitude", 0))),
+                altitude_feet=float(wp.get("altitudeFeet", wp.get("AltitudeFeet", 20000))),
+            )
+            for i, wp in enumerate(req.waypoints)
+        ]
+        route_name = req.route_name or (prior.route_name if prior else f"ROUTE-{req.platform_id}")
+        new_rp = IngestedRoutePlan(
+            route_plan_id=new_id,
+            platform_id=req.platform_id,
+            route_name=route_name,
+            pattern="transit",
+            waypoints=waypoints,
+            speed_kts=prior.speed_kts if prior else 420.0,
+            leg_minutes=prior.leg_minutes if prior else 25.0,
+            callsign=prior.callsign if prior else "",
+            aircraft_type=prior.aircraft_type if prior else "",
+            assigned_task_ids=list(prior.assigned_task_ids) if prior else [],
+        )
+        plan.route_plans[req.platform_id] = new_rp
+        if new_id not in plan.route_plan_ids:
+            plan.route_plan_ids.append(new_id)
+        plan.in_mission_retask = True
+
+        status = RouteModificationRequestStatus(
+            request_id=req.request_id,
+            mission_plan_id=plan.mission_plan_id,
+            platform_id=req.platform_id,
+            accepted=True,
+            new_route_plan_id=new_id,
+            route_plan_version=version,
+            correlation_id=plan.mission_plan_id,
+        )
+        return status, new_rp
 
 
 _STORE: MissionPlanStore | None = None

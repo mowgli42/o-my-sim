@@ -131,6 +131,8 @@ class TaskStatusMsg:
     task_id: str
     status: str
     reason: str = ""
+    platform_id: str = ""
+    mission_plan_id: str = ""
 
 
 @dataclass
@@ -268,11 +270,15 @@ def build_task_xml(t: TaskAllocation) -> str:
 
 
 def build_task_status_xml(ts: TaskStatusMsg) -> str:
-    root = _header("TaskStatus", "task-allocator")
+    root = _header("TaskStatus", "platform-status-sim", correlation_id=ts.mission_plan_id)
     body = ET.SubElement(root, f"{{{NS_GW}}}TaskStatus")
     body.append(_q("TaskID", NS_GW, ts.task_id))
     body.append(_q("Status", NS_GW, ts.status))
     body.append(_q("Reason", NS_GW, ts.reason))
+    if ts.platform_id:
+        body.append(_q("PlatformID", NS_GW, ts.platform_id))
+    if ts.mission_plan_id:
+        body.append(_q("MissionPlanID", NS_GW, ts.mission_plan_id))
     return _xml(root)
 
 
@@ -436,6 +442,8 @@ def parse_task_status_xml(xml_body: str) -> TaskStatusMsg:
         task_id=_text(body, "TaskID"),
         status=_text(body, "Status"),
         reason=_text(body, "Reason"),
+        platform_id=_text(body, "PlatformID"),
+        mission_plan_id=_text(body, "MissionPlanID"),
     )
 
 
