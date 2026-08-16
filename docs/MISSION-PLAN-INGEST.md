@@ -111,7 +111,7 @@ See hop 0 in the hub contract. Strings must match o-my-mission-plan `topics.py` 
 
 ## Acceptance
 
-- [ ] Load exported MissionPlan XML; fly waypoints; `PlatformStatus.MissionPlanID` matches
-- [ ] Activation command always yields ActivationStatus
-- [ ] TaskCommand on bus yields TaskStatus (no HTTP-only path in cross-stack profile)
+- [x] Load exported MissionPlan routes (`o-my.mission-plan.routes/v1`); fly waypoints; `PlatformStatus.MissionPlanID` matches (`u1n.1`)
+- [ ] Activation command always yields ActivationStatus (`u1n.2`)
+- [ ] TaskCommand on bus yields TaskStatus (no HTTP-only path in cross-stack profile) (`u1n.3`)
 - [ ] gulf_base seeds OB; gulf_delta produces at least one detection whose geometry differs for a known id (#18/#19)

@@ -32,6 +32,8 @@ TOPIC_ROUTE_MODIFICATION = "uci.route.modification"
 TOPIC_ORDER_OF_BATTLE = "uci.oob"
 TOPIC_WORKING_EOB = "uci.eob.working"
 TOPIC_PLATFORM_ROUTE = "uci.platform.route"
+# JSON companion until XML RoutePlan is authoritative (o-my.mission-plan.routes/v1)
+TOPIC_ROUTE = "uci.route"
 
 TOPIC_COMMLINK_INVENTORY = "uci.commlink.inventory"
 TOPIC_COMMLINK_STATUS = "uci.commlink.status"
@@ -77,6 +79,7 @@ MISSION_PLAN_INGEST_TOPICS = [
     TOPIC_ORDER_OF_BATTLE,
     TOPIC_WORKING_EOB,
     TOPIC_PLATFORM_ROUTE,
+    TOPIC_ROUTE,
 ]
 
 ADVISOR_SUBSCRIBE_TOPICS = [

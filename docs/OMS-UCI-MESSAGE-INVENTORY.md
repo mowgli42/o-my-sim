@@ -26,9 +26,9 @@ Maps Open Arsenal UCI/OMS artifacts to o-my-sim implementations for the OMS-UCI-
 
 Phase 4 will cross-check against `vendor/open-arsenal-uci/standard` XSD releases and align element names with UCI 2.5 where feasible (Tier B per `docs/UCI_COMPLIANCE_TIERS.md`).
 
-## MissionPlan / EOB (specified; not yet flown)
+## MissionPlan / EOB (ingest + fly — JSON routes/v1)
 
-See [MISSION-PLAN-INGEST.md](MISSION-PLAN-INGEST.md). Ingest `MissionPlan`/`RoutePlan`/`TaskPlan`; send `MissionPlanActivationStatus`, coarse `MissionPlanExecutionStatus`, `PlatformStatus.MissionPlanID`. Gulf **base** = known OB; **delta** = detections (#18/#19). In-mission `TaskCommand` on `uci.task.command` (no HTTP-only ACK).
+See [MISSION-PLAN-INGEST.md](MISSION-PLAN-INGEST.md). `uci_common.mission_plan_ingest` persists `o-my.mission-plan.routes/v1` (and RoutePlan dicts); `platform-status-sim` applies transit waypoints and publishes `PlatformStatus.MissionPlanID` + `AltitudeFeet`. Activation ACK / TaskCommand C2 are follow-on beads (`u1n.2`, `u1n.3`).
 
 ## Redis topics (do not hardcode strings)
 
