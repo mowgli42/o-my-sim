@@ -28,7 +28,7 @@ Phase 4 will cross-check against `vendor/open-arsenal-uci/standard` XSD releases
 
 ## MissionPlan / EOB (ingest + fly — JSON routes/v1)
 
-See [MISSION-PLAN-INGEST.md](MISSION-PLAN-INGEST.md). `uci_common.mission_plan_ingest` persists `o-my.mission-plan.routes/v1` (and RoutePlan dicts); `platform-status-sim` applies transit waypoints and publishes `PlatformStatus.MissionPlanID` + `AltitudeFeet`. Activation ACK / TaskCommand C2 are follow-on beads (`u1n.2`, `u1n.3`).
+See [MISSION-PLAN-INGEST.md](MISSION-PLAN-INGEST.md). `uci_common.mission_plan_ingest` persists `o-my.mission-plan.routes/v1`; `platform-status-sim` flies transit waypoints, ACKs `MissionPlanActivation` with `MissionPlanActivationStatus`, and publishes coarse `MissionPlanExecutionStatus` (EXECUTING→COMPLETE). TaskCommand C2 is follow-on (`u1n.3`).
 
 ## Redis topics (do not hardcode strings)
 

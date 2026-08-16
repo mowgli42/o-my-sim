@@ -59,6 +59,9 @@ class PersistedMissionPlan:
     task_plan_ids: list[str] = field(default_factory=list)
     threat_entity_ids: list[str] = field(default_factory=list)
     activated: bool = False
+    activated_at_sim_minutes: float = 0.0
+    in_mission_retask: bool = False
+    platform_execution_state: dict[str, str] = field(default_factory=dict)
 
 
 def _waypoint_from_dict(wp: dict[str, Any]) -> IngestedWaypoint:
@@ -89,6 +92,7 @@ def route_plan_to_scenario_route(rp: IngestedRoutePlan) -> dict[str, Any]:
         "altitudeFeet": alt,
         "speedKts": rp.speed_kts,
         "legMinutes": rp.leg_minutes,
+        "loop": False,
         "waypoints": [
             {
                 "name": wp.name,
@@ -233,7 +237,13 @@ class MissionPlanStore:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         return self.ingest_routes_v1(data, activate=activate)
 
-    def apply_to_scenario(self, scenario: dict[str, Any], *, mission_plan_id: str = "") -> list[str]:
+    def apply_to_scenario(
+        self,
+        scenario: dict[str, Any],
+        *,
+        mission_plan_id: str = "",
+        start_sim_minutes: float | None = None,
+    ) -> list[str]:
         """Overwrite matching coalition platform routes with ingested transit waypoints.
 
         Returns platform IDs that were updated. Does not invent platforms or PROX-* fixes.
@@ -246,6 +256,11 @@ class MissionPlanStore:
         by_callsign = {
             str(p.get("callsign", "")).upper(): p for p in scenario.get("coalitionPlatforms", []) if p.get("callsign")
         }
+        epoch = (
+            float(start_sim_minutes)
+            if start_sim_minutes is not None
+            else float(plan.activated_at_sim_minutes)
+        )
         updated: list[str] = []
         for platform_id, rp in plan.route_plans.items():
             plat = by_id.get(platform_id)
@@ -253,10 +268,127 @@ class MissionPlanStore:
                 plat = by_callsign.get(rp.callsign.upper())
             if plat is None:
                 continue
-            plat["route"] = route_plan_to_scenario_route(rp)
-            plat["missionPlanId"] = plan.mission_plan_id
+            route = route_plan_to_scenario_route(rp)
+            route["startSimMinutes"] = epoch
+            plat["route"] = route
+            if plan.activated:
+                plat["missionPlanId"] = plan.mission_plan_id
+            else:
+                plat.pop("missionPlanId", None)
             updated.append(plat["platformId"])
         return updated
+
+    def handle_activation(
+        self,
+        mission_plan_id: str,
+        command: str,
+        *,
+        sim_minutes: float = 0.0,
+    ):
+        """Process ACTIVATE/DEACTIVATE. Always returns an ActivationStatus (Command-2)."""
+        from uci_common.mission_plan_messages import MissionPlanActivationStatus
+
+        cmd = (command or "ACTIVATE").strip().upper()
+        plan = self.get(mission_plan_id)
+
+        if cmd == "ACTIVATE":
+            if plan is None:
+                return MissionPlanActivationStatus(
+                    mission_plan_id=mission_plan_id or "UNKNOWN",
+                    accepted=False,
+                    state="REJECTED",
+                    reason="MissionPlan not found",
+                    correlation_id=mission_plan_id,
+                )
+            if not plan.route_plans:
+                return MissionPlanActivationStatus(
+                    mission_plan_id=mission_plan_id,
+                    accepted=False,
+                    state="REJECTED",
+                    reason="MissionPlan has no RoutePlans",
+                    correlation_id=mission_plan_id,
+                )
+            plan.activated = True
+            plan.activated_at_sim_minutes = float(sim_minutes)
+            plan.in_mission_retask = False
+            plan.platform_execution_state = {pid: "EXECUTING" for pid in plan.route_plans}
+            self._active_id = mission_plan_id
+            return MissionPlanActivationStatus(
+                mission_plan_id=mission_plan_id,
+                accepted=True,
+                state="EXECUTING",
+                correlation_id=mission_plan_id,
+            )
+
+        if cmd == "DEACTIVATE":
+            if plan is None:
+                return MissionPlanActivationStatus(
+                    mission_plan_id=mission_plan_id or "UNKNOWN",
+                    accepted=False,
+                    state="REJECTED",
+                    reason="MissionPlan not found",
+                    correlation_id=mission_plan_id,
+                )
+            plan.activated = False
+            for pid in list(plan.platform_execution_state):
+                plan.platform_execution_state[pid] = "ABORTED"
+            if self._active_id == mission_plan_id:
+                self._active_id = ""
+            return MissionPlanActivationStatus(
+                mission_plan_id=mission_plan_id,
+                accepted=True,
+                state="EXECUTING",
+                reason="DEACTIVATED",
+                correlation_id=mission_plan_id,
+            )
+
+        return MissionPlanActivationStatus(
+            mission_plan_id=mission_plan_id or "UNKNOWN",
+            accepted=False,
+            state="REJECTED",
+            reason=f"Unknown command: {command}",
+            correlation_id=mission_plan_id,
+        )
+
+    def route_duration_minutes(self, platform_id: str, *, mission_plan_id: str = "") -> float:
+        plan = self.get(mission_plan_id) if mission_plan_id else self.active
+        if plan is None:
+            return 0.0
+        rp = plan.route_plans.get(platform_id)
+        if rp is None or len(rp.waypoints) < 2:
+            return 0.0
+        return (len(rp.waypoints) - 1) * rp.leg_minutes
+
+    def coarse_execution_statuses(self, sim_minutes: float):
+        """Per-platform coarse EXECUTING/COMPLETE/ABORTED (deviation scoring is o-my)."""
+        from uci_common.mission_plan_messages import MissionPlanExecutionStatus
+
+        plan = self.active
+        if plan is None or not plan.activated:
+            # Still emit ABORTED for recently deactivated platforms if tracked on last plan
+            return []
+
+        out: list[MissionPlanExecutionStatus] = []
+        elapsed = max(0.0, float(sim_minutes) - float(plan.activated_at_sim_minutes))
+        for platform_id, rp in plan.route_plans.items():
+            prior = plan.platform_execution_state.get(platform_id, "EXECUTING")
+            if prior == "ABORTED":
+                state = "ABORTED"
+            else:
+                duration = max(0.0, (len(rp.waypoints) - 1) * rp.leg_minutes)
+                state = "COMPLETE" if duration > 0 and elapsed >= duration else "EXECUTING"
+            plan.platform_execution_state[platform_id] = state
+            out.append(
+                MissionPlanExecutionStatus(
+                    mission_plan_id=plan.mission_plan_id,
+                    platform_id=platform_id,
+                    state=state,
+                    in_mission_retask=plan.in_mission_retask,
+                    deviation_severity="NONE",
+                    correlation_id=plan.mission_plan_id,
+                )
+            )
+        return out
 
     def mission_plan_id_for(self, platform_id: str) -> str:
         plan = self.active
@@ -268,7 +400,7 @@ class MissionPlanStore:
 
     def route_name_for(self, platform_id: str) -> str:
         plan = self.active
-        if plan is None:
+        if plan is None or not plan.activated:
             return ""
         rp = plan.route_plans.get(platform_id)
         return rp.route_name if rp else ""

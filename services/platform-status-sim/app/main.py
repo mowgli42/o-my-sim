@@ -14,10 +14,18 @@ from uci_common.gw_messages import PlatformStatusReport, build_platform_status_x
 from uci_common.gulfwar_sim.feeds import platform_status
 from uci_common.gulfwar_sim.sensor_runtime import SensorSimRuntime
 from uci_common.mission_plan_ingest import get_mission_plan_store
+from uci_common.mission_plan_messages import (
+    build_mission_plan_activation_status_xml,
+    build_mission_plan_execution_xml,
+    parse_mission_plan_activation_xml,
+)
 from uci_common.platform_comm_state import get_platform_comm_state
 from uci_common.platform_routes import init_platform_position as init_route_pos
 from uci_common.topics import (
     COMMLINK_TOPICS,
+    TOPIC_MISSION_PLAN_ACTIVATION,
+    TOPIC_MISSION_PLAN_ACTIVATION_STATUS,
+    TOPIC_MISSION_PLAN_EXECUTION,
     TOPIC_PLATFORM_ROUTE,
     TOPIC_PLATFORM_STATUS,
     TOPIC_ROUTE,
@@ -33,6 +41,8 @@ runtime = SensorSimRuntime()
 _comm_state = get_platform_comm_state()
 _plan_store = get_mission_plan_store()
 _published = 0
+_activation_acks = 0
+_execution_published = 0
 _platform_tasks: dict[str, str] = {}
 _platform_active_count: dict[str, int] = {}
 
@@ -58,16 +68,30 @@ def _reinit_platform_positions(platform_ids: list[str]) -> None:
         runtime.positions[pid] = init_route_pos(plat)
 
 
-def _apply_mission_routes(bundle: dict) -> list[str]:
-    plan = _plan_store.ingest_routes_v1(bundle, activate=True)
-    updated = _plan_store.apply_to_scenario(runtime.scenario, mission_plan_id=plan.mission_plan_id)
+def _apply_mission_routes(bundle: dict, *, activate: bool = False) -> list[str]:
+    plan = _plan_store.ingest_routes_v1(bundle, activate=activate)
+    updated = _plan_store.apply_to_scenario(
+        runtime.scenario,
+        mission_plan_id=plan.mission_plan_id,
+        start_sim_minutes=runtime.sim_minutes if activate else 0.0,
+    )
     _reinit_platform_positions(updated)
     logger.info(
-        "MissionPlan %s applied to %d platforms",
+        "MissionPlan %s ingested (%s) for %d platforms",
         plan.mission_plan_id,
+        "activated" if activate else "persisted",
         len(updated),
     )
     return updated
+
+
+def _publish_activation_status(status) -> None:
+    global _activation_acks
+    runtime.bus.publish(
+        TOPIC_MISSION_PLAN_ACTIVATION_STATUS,
+        build_mission_plan_activation_status_xml(status),
+    )
+    _activation_acks += 1
 
 
 def _handle_task_bus(topic: str, xml_body: str) -> None:
@@ -97,7 +121,7 @@ def _handle_mission_route_bus(topic: str, body: str) -> None:
             return
         data = json.loads(body)
         if isinstance(data, dict) and data.get("schema") == "o-my.mission-plan.routes/v1":
-            _apply_mission_routes(data)
+            _apply_mission_routes(data, activate=False)
         elif isinstance(data, dict) and (data.get("waypoints") or data.get("Waypoint")):
             _plan_store.ingest_route_plan_dict(data)
             updated = _plan_store.apply_to_scenario(runtime.scenario)
@@ -106,8 +130,46 @@ def _handle_mission_route_bus(topic: str, body: str) -> None:
         logger.exception("platform-status mission-route handler error")
 
 
+def _handle_activation_bus(topic: str, xml_body: str) -> None:
+    try:
+        if topic != TOPIC_MISSION_PLAN_ACTIVATION:
+            return
+        cmd = parse_mission_plan_activation_xml(xml_body)
+        status = _plan_store.handle_activation(
+            cmd.mission_plan_id,
+            cmd.command,
+            sim_minutes=runtime.sim_minutes,
+        )
+        if status.accepted and cmd.command.upper() == "ACTIVATE":
+            updated = _plan_store.apply_to_scenario(
+                runtime.scenario,
+                mission_plan_id=cmd.mission_plan_id,
+                start_sim_minutes=runtime.sim_minutes,
+            )
+            _reinit_platform_positions(updated)
+        elif status.accepted and cmd.command.upper() == "DEACTIVATE":
+            # Clear MissionPlanID from platforms for this plan
+            plan = _plan_store.get(cmd.mission_plan_id)
+            if plan:
+                by_id = {p["platformId"]: p for p in runtime.scenario.get("coalitionPlatforms", [])}
+                for pid in plan.route_plans:
+                    plat = by_id.get(pid)
+                    if plat is not None:
+                        plat.pop("missionPlanId", None)
+        _publish_activation_status(status)
+        logger.info(
+            "Activation %s %s → accepted=%s state=%s",
+            cmd.command,
+            cmd.mission_plan_id,
+            status.accepted,
+            status.state,
+        )
+    except Exception:
+        logger.exception("platform-status activation handler error")
+
+
 def _on_clock(sim: float) -> None:
-    global _published
+    global _published, _execution_published
     for plat in runtime.scenario.get("coalitionPlatforms", []):
         pid = plat["platformId"]
         meta = platform_status(
@@ -118,15 +180,21 @@ def _on_clock(sim: float) -> None:
             active_task_id=_platform_tasks.get(pid, ""),
             comm_subsystems=_comm_state.platform_subsystems(pid),
         )
-        if not meta.get("mission_plan_id"):
-            meta["mission_plan_id"] = _plan_store.mission_plan_id_for(pid)
-        if not meta.get("route_name"):
-            rn = _plan_store.route_name_for(pid)
-            if rn:
-                meta["route_name"] = rn
+        mp_id = _plan_store.mission_plan_id_for(pid)
+        if mp_id:
+            meta["mission_plan_id"] = mp_id
+        elif not meta.get("mission_plan_id"):
+            meta["mission_plan_id"] = ""
+        rn = _plan_store.route_name_for(pid)
+        if rn:
+            meta["route_name"] = rn
         ps = PlatformStatusReport(**meta)
         runtime.bus.publish(TOPIC_PLATFORM_STATUS, build_platform_status_xml(ps))
         _published += 1
+
+    for ex in _plan_store.coarse_execution_statuses(sim):
+        runtime.bus.publish(TOPIC_MISSION_PLAN_EXECUTION, build_mission_plan_execution_xml(ex))
+        _execution_published += 1
 
 
 runtime.on_clock(_on_clock)
@@ -140,10 +208,21 @@ def _maybe_load_routes_file() -> None:
     if not p.is_file():
         logger.warning("MISSION_PLAN_ROUTES_PATH not found: %s", path)
         return
-    plan = _plan_store.load_routes_file(p, activate=True)
-    updated = _plan_store.apply_to_scenario(runtime.scenario, mission_plan_id=plan.mission_plan_id)
+    # Persist only — ACTIVATE command required for MissionPlanID on PlatformStatus
+    auto = os.environ.get("MISSION_PLAN_AUTO_ACTIVATE", "").strip().lower() in ("1", "true", "yes")
+    plan = _plan_store.load_routes_file(p, activate=auto)
+    updated = _plan_store.apply_to_scenario(
+        runtime.scenario,
+        mission_plan_id=plan.mission_plan_id,
+        start_sim_minutes=0.0,
+    )
     _reinit_platform_positions(updated)
-    logger.info("Loaded MissionPlan routes from %s (%d platforms)", path, len(updated))
+    logger.info(
+        "Loaded MissionPlan routes from %s (%d platforms, auto_activate=%s)",
+        path,
+        len(updated),
+        auto,
+    )
 
 
 @app.on_event("startup")
@@ -162,8 +241,13 @@ def startup() -> None:
         target=lambda: runtime.bus.subscribe([TOPIC_ROUTE, TOPIC_PLATFORM_ROUTE], _handle_mission_route_bus),
         daemon=True,
     ).start()
+    threading.Thread(
+        target=lambda: runtime.bus.subscribe([TOPIC_MISSION_PLAN_ACTIVATION], _handle_activation_bus),
+        daemon=True,
+    ).start()
     logger.info("Subscribed to commlink topics: %s", ", ".join(COMMLINK_TOPICS))
     logger.info("Subscribed to mission route topics: %s, %s", TOPIC_ROUTE, TOPIC_PLATFORM_ROUTE)
+    logger.info("Subscribed to activation topic: %s", TOPIC_MISSION_PLAN_ACTIVATION)
 
 
 @app.get("/health")
@@ -179,5 +263,8 @@ def health() -> dict:
         "tasked_platforms": len(_platform_tasks),
         "commlink_platforms": len(comm_platforms),
         "mission_plan_id": active.mission_plan_id if active else "",
+        "mission_plan_activated": bool(active and active.activated),
         "mission_route_platforms": len(active.route_plans) if active else 0,
+        "activation_acks": _activation_acks,
+        "execution_published": _execution_published,
     }
