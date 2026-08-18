@@ -84,12 +84,31 @@ def advance_coalition_platform(
     elif pattern == "transit":
         wps = route.get("waypoints") or [{"lat": clat, "lon": clon}]
         leg_min = float(route.get("legMinutes", 25))
-        idx = int(sim_minutes / leg_min) % len(wps)
-        nxt = (idx + 1) % len(wps)
+        t = max(0.0, float(sim_minutes) - float(route.get("startSimMinutes", 0)))
+        loop = bool(route.get("loop", True))
+        if loop:
+            idx = int(t / leg_min) % len(wps)
+            nxt = (idx + 1) % len(wps)
+            frac = (t % leg_min) / max(leg_min, 1)
+        else:
+            max_leg = max(len(wps) - 1, 1)
+            raw_idx = int(t / max(leg_min, 1))
+            if raw_idx >= max_leg:
+                idx = len(wps) - 1
+                nxt = idx
+                frac = 1.0
+            else:
+                idx = raw_idx
+                nxt = idx + 1
+                frac = (t % max(leg_min, 1)) / max(leg_min, 1)
         a, b = wps[idx], wps[nxt]
-        frac = (sim_minutes % leg_min) / max(leg_min, 1)
         pos["lat"] = float(a["lat"]) + (float(b["lat"]) - float(a["lat"])) * frac
         pos["lon"] = float(a["lon"]) + (float(b["lon"]) - float(a["lon"])) * frac
+        if "altitudeFeet" in b or "altitudeFeet" in a:
+            pos["alt"] = float(a.get("altitudeFeet", pos.get("alt", alt))) + (
+                float(b.get("altitudeFeet", a.get("altitudeFeet", alt)))
+                - float(a.get("altitudeFeet", pos.get("alt", alt)))
+            ) * frac
         pos["heading"] = math.degrees(
             math.atan2(float(b["lon"]) - float(a["lon"]), float(b["lat"]) - float(a["lat"]))
         ) % 360

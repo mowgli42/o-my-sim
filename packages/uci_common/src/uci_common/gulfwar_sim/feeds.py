@@ -174,6 +174,8 @@ def platform_status(
         "route_name": route_name,
         "active_task_id": active_task_id,
         "subsystems": subs,
+        "mission_plan_id": str(platform.get("missionPlanId") or ""),
+        "altitude_feet": float(pos.get("alt", route.get("altitudeFeet", 0)) or 0),
     }
 
 

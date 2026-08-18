@@ -26,6 +26,10 @@ Maps Open Arsenal UCI/OMS artifacts to o-my-sim implementations for the OMS-UCI-
 
 Phase 4 will cross-check against `vendor/open-arsenal-uci/standard` XSD releases and align element names with UCI 2.5 where feasible (Tier B per `docs/UCI_COMPLIANCE_TIERS.md`).
 
+## MissionPlan / EOB (ingest + fly — JSON routes/v1)
+
+See [MISSION-PLAN-INGEST.md](MISSION-PLAN-INGEST.md). `platform-status-sim` ingests routes/v1, ACKs activation, publishes coarse execution, and honors bus `TaskCommand` / `TaskCancelCommand` / `RouteModificationRequest` (new RoutePlan version; no HTTP-only ACK).
+
 ## Redis topics (do not hardcode strings)
 
 | Topic constant | Payload | Publisher |

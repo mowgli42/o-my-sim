@@ -113,6 +113,8 @@ class PlatformStatusReport:
     route_name: str = ""
     active_task_id: str = ""
     subsystems: dict[str, str] = field(default_factory=dict)
+    mission_plan_id: str = ""
+    altitude_feet: float = 0.0
 
 
 @dataclass
@@ -129,6 +131,8 @@ class TaskStatusMsg:
     task_id: str
     status: str
     reason: str = ""
+    platform_id: str = ""
+    mission_plan_id: str = ""
 
 
 @dataclass
@@ -232,6 +236,7 @@ def build_platform_status_xml(p: PlatformStatusReport) -> str:
     pos = ET.SubElement(body, f"{{{NS_GW}}}Position")
     pos.append(_q("Latitude", NS_GW, round(p.latitude, 4)))
     pos.append(_q("Longitude", NS_GW, round(p.longitude, 4)))
+    pos.append(_q("AltitudeFeet", NS_GW, int(p.altitude_feet)))
     body.append(_q("FuelPercent", NS_GW, round(p.fuel_percent, 1)))
     body.append(_q("WeaponsRemaining", NS_GW, p.weapons_remaining))
     body.append(_q("ActiveTaskCount", NS_GW, p.active_task_count))
@@ -242,6 +247,8 @@ def build_platform_status_xml(p: PlatformStatusReport) -> str:
         body.append(_q("RouteName", NS_GW, p.route_name))
     if p.active_task_id:
         body.append(_q("ActiveTaskID", NS_GW, p.active_task_id))
+    if p.mission_plan_id:
+        body.append(_q("MissionPlanID", NS_GW, p.mission_plan_id))
     if p.subsystems:
         subs = ET.SubElement(body, f"{{{NS_GW}}}Subsystems")
         for name, status in p.subsystems.items():
@@ -263,11 +270,15 @@ def build_task_xml(t: TaskAllocation) -> str:
 
 
 def build_task_status_xml(ts: TaskStatusMsg) -> str:
-    root = _header("TaskStatus", "task-allocator")
+    root = _header("TaskStatus", "platform-status-sim", correlation_id=ts.mission_plan_id)
     body = ET.SubElement(root, f"{{{NS_GW}}}TaskStatus")
     body.append(_q("TaskID", NS_GW, ts.task_id))
     body.append(_q("Status", NS_GW, ts.status))
     body.append(_q("Reason", NS_GW, ts.reason))
+    if ts.platform_id:
+        body.append(_q("PlatformID", NS_GW, ts.platform_id))
+    if ts.mission_plan_id:
+        body.append(_q("MissionPlanID", NS_GW, ts.mission_plan_id))
     return _xml(root)
 
 
@@ -407,6 +418,8 @@ def parse_platform_status_xml(xml_body: str) -> PlatformStatusReport:
         route_name=_text(body, "RouteName"),
         active_task_id=_text(body, "ActiveTaskID"),
         subsystems=subsystems,
+        mission_plan_id=_text(body, "MissionPlanID"),
+        altitude_feet=float(_text(pos, "AltitudeFeet") or 0),
     )
 
 
@@ -429,6 +442,8 @@ def parse_task_status_xml(xml_body: str) -> TaskStatusMsg:
         task_id=_text(body, "TaskID"),
         status=_text(body, "Status"),
         reason=_text(body, "Reason"),
+        platform_id=_text(body, "PlatformID"),
+        mission_plan_id=_text(body, "MissionPlanID"),
     )
 
 

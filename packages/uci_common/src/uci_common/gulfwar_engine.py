@@ -517,6 +517,8 @@ class GulfWarEngine:
             "route_name": p.route_name,
             "active_task_id": p.active_task_id,
             "subsystems": dict(p.subsystems),
+            "mission_plan_id": p.mission_plan_id,
+            "altitude_feet": p.altitude_feet,
             "kill_chain_phase": "",
             "task_role": "",
         }

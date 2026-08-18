@@ -1,0 +1,131 @@
+{
+  "schema": "o-my.mission-plan.routes/v1",
+  "mission_plan_id": "MP-GULF-PSAB-DEMO",
+  "scenario_id": "gulf-war-psab-001",
+  "scenario_name": "Desert Storm — PSAB launch (demo ingest)",
+  "generated_at": "2026-08-16T00:00:00+00:00",
+  "launch_base_id": "OEPS",
+  "uci": {
+    "route_topic": "uci.route",
+    "notes": "Fixture for o-my-sim MissionPlan ingest (u1n.1). Platform IDs match gulf_war_1991 coalition fleet."
+  },
+  "summary": {
+    "route_count": 2,
+    "go": 2,
+    "nogo": 0
+  },
+  "tasks": [
+    {
+      "task_id": "STK-01",
+      "target_entity_id": "HVT-IRQ-CMD-01",
+      "assigned_platform_id": "COAL-FA18-01",
+      "role": "STRIKE",
+      "priority": 1,
+      "lat": 33.3,
+      "lon": 44.4
+    },
+    {
+      "task_id": "SEAD-01",
+      "target_entity_id": "HVT-IRQ-SAM-02",
+      "assigned_platform_id": "COAL-F16C-01",
+      "role": "SEAD",
+      "priority": 2,
+      "lat": 32.1,
+      "lon": 45.2
+    }
+  ],
+  "routes": [
+    {
+      "aircraft_id": "COAL-FA18-01",
+      "callsign": "HORNET01",
+      "aircraft_type": "F/A-18C",
+      "home_base_id": "OEPS",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-COAL-FA18-01",
+      "route_name": "HORNET01-STRIKE",
+      "pattern": "transit",
+      "leg_minutes": 20,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "OEPS"
+      },
+      "status": "GO",
+      "assigned_task_ids": ["STK-01"],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "OEPS",
+          "name": "Prince Sultan AB (PSAB) / Al Kharj",
+          "kind": "airbase",
+          "lat": 24.0627,
+          "lon": 47.5805,
+          "altitudeFeet": 500,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-NORTH",
+          "name": "IP North",
+          "kind": "navaid",
+          "lat": 30.5,
+          "lon": 46.0,
+          "altitudeFeet": 22000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-STK-01",
+          "name": "Strike Target STK-01",
+          "kind": "mission",
+          "lat": 33.3,
+          "lon": 44.4,
+          "altitudeFeet": 18000,
+          "associated_task_id": "STK-01"
+        }
+      ]
+    },
+    {
+      "aircraft_id": "COAL-F16C-01",
+      "callsign": "VIPER01",
+      "aircraft_type": "F-16C",
+      "home_base_id": "OEPS",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-COAL-F16C-01",
+      "route_name": "VIPER01-SEAD",
+      "pattern": "transit",
+      "leg_minutes": 20,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "OEPS"
+      },
+      "status": "GO",
+      "assigned_task_ids": ["SEAD-01"],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "OEPS",
+          "name": "Prince Sultan AB (PSAB) / Al Kharj",
+          "kind": "airbase",
+          "lat": 24.0627,
+          "lon": 47.5805,
+          "altitudeFeet": 500,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "RAS",
+          "name": "Ras Al Khafji area",
+          "kind": "navaid",
+          "lat": 28.42,
+          "lon": 48.5,
+          "altitudeFeet": 25000,
+          "associated_task_id": "SEAD-01"
+        }
+      ]
+    }
+  ]
+}

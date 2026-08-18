@@ -31,6 +31,23 @@ class PlatformStatusSubsystemTests(unittest.TestCase):
         self.assertEqual(back.active_task_id, "TSK-ABC123")
         self.assertEqual(back.subsystems.get("weapons"), "READY")
 
+    def test_mission_plan_id_and_altitude_roundtrip(self) -> None:
+        ps = PlatformStatusReport(
+            platform_id="COAL-FA18-01",
+            callsign="HORNET01",
+            platform_type="F/A-18C",
+            latitude=30.0,
+            longitude=46.0,
+            fuel_percent=70.0,
+            weapons_remaining=4,
+            route_name="HORNET01-STRIKE",
+            mission_plan_id="MP-GULF-PSAB-DEMO",
+            altitude_feet=22000,
+        )
+        back = parse_platform_status_xml(build_platform_status_xml(ps))
+        self.assertEqual(back.mission_plan_id, "MP-GULF-PSAB-DEMO")
+        self.assertEqual(back.altitude_feet, 22000)
+
 
 if __name__ == "__main__":
     unittest.main()
