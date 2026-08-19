@@ -10,7 +10,7 @@ Publisher of sensed kinematics and task execution. Does **not** own fusion, COP,
 | **MissionPlan ingest (normative send/ingest)** | [docs/MISSION-PLAN-INGEST.md](../../docs/MISSION-PLAN-INGEST.md) |
 | Hub contracts | o-my-mission-plan `docs/UCI-CONTRACTS.md` |
 
-This file closes part of GitHub **#20** (missing OpenSpec). Gherkin: `features/mission-plan-ingest.feature` (GitHub **#21**).
+This file is the MissionPlan ingest slice of GitHub **#20**. Publishers / sensors / sim-control architecture: [`architecture.md`](architecture.md). Gherkin: `features/mission-plan-ingest.feature` (GitHub **#21**).
 
 ## Purpose
 
