@@ -59,6 +59,55 @@ Publisher-only reference stack + optional DCS Retribution integration path.
 
 Regenerate: `python scripts/capture-oms-uci-sim-screenshots.py`
 
+## Architecture
+
+Publishers in this repo emit UCI-shaped messages onto Redis. **o-my** fuses and tasks; **battlespace-manager** renders the COP. The architecture-flow image above is the same split.
+
+```mermaid
+flowchart LR
+  Dir[scenario-director]
+  Feeds[sensor feeds]
+  Plat[platform-status-sim]
+  Bus[(Redis uci.*)]
+  Omy[o-my fusion / tasking]
+  UI[battlespace-manager displays]
+  Ctrl[sim-control :8090]
+  Ctrl --> Dir
+  Dir --> Bus
+  Feeds --> Bus
+  Plat --> Bus
+  Bus --> Omy
+  Omy --> Bus
+  Bus --> UI
+```
+
+## Sequence — director, sensors, bus, status
+
+```mermaid
+sequenceDiagram
+  actor Operator
+  participant Ctrl as Sim control
+  participant Dir as scenario-director
+  participant Feed as Sensor publishers
+  participant Bus as Redis uci.*
+  participant Omy as o-my processors
+  participant UI as battlespace-display
+
+  Operator->>Ctrl: Jump to scenario beat / toggle feed
+  Ctrl->>Dir: /api/sim/*
+  Dir->>Feed: activate timeline event
+  Feed->>Bus: uci.sensor / track XML
+  Bus->>Omy: subscribe
+  Omy->>Bus: correlated entity + tasks
+  UI->>Bus: SSE /api/stream picture
+  Bus-->>UI: snapshot + deltas
+  UI->>Operator: map, rail, kill chain
+```
+
+## Remaining / planned
+
+OMS-UCI-SIM Phases 1–7 (Retribution load → UCI output) and remaining Gherkin for sensors/correlator/sim-control. See beads epic `o-my-sim-7a6` and [OMS-UCI-SIM-ROADMAP.md](docs/OMS-UCI-SIM-ROADMAP.md).
+
 ---
 
 ## Quick start
