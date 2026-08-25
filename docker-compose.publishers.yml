@@ -26,7 +26,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       SCENARIO_TICK_SECONDS: "1.0"
     ports:
-      - "8010:8010"
+      - "8270:8270"
     depends_on:
       redis:
         condition: service_healthy

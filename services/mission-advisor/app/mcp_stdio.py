@@ -9,7 +9,7 @@ import urllib.request
 
 from mcp.server.fastmcp import FastMCP
 
-ADVISOR_URL = os.getenv("ADVISOR_URL", "http://127.0.0.1:8005").rstrip("/")
+ADVISOR_URL = os.getenv("ADVISOR_URL", "http://127.0.0.1:8070").rstrip("/")
 mcp = FastMCP(
     "mission-advisor",
     instructions="Gulf War mission advisor tools (list entities, kill chains, suggestions, rules).",

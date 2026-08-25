@@ -5,20 +5,20 @@ export default defineConfig({
   plugins: [svelte()],
   server: {
     host: "0.0.0.0",
-    port: 8090,
+    port: 8970,
     proxy: {
       "/api": {
-        target: process.env.VITE_API_URL || process.env.SCENARIO_DIRECTOR_URL || "http://localhost:8010",
+        target: process.env.VITE_API_URL || process.env.SCENARIO_DIRECTOR_URL || "http://localhost:8270",
         changeOrigin: true,
       },
     },
   },
   preview: {
     host: "0.0.0.0",
-    port: 8090,
+    port: 8970,
     proxy: {
       "/api": {
-        target: process.env.VITE_API_URL || process.env.SCENARIO_DIRECTOR_URL || "http://localhost:8010",
+        target: process.env.VITE_API_URL || process.env.SCENARIO_DIRECTOR_URL || "http://localhost:8270",
         changeOrigin: true,
       },
     },

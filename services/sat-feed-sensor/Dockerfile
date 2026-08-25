@@ -5,5 +5,5 @@ COPY fixtures /app/fixtures
 COPY services/sat-feed-sensor/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt && pip install --no-cache-dir -e /app/packages/uci_common
 COPY services/sat-feed-sensor/app /app/app
-EXPOSE 8015
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8015"]
+EXPOSE 8075
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8075"]

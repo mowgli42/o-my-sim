@@ -5,5 +5,5 @@ COPY fixtures /app/fixtures
 COPY services/kill-chain-service/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt && pip install --no-cache-dir -e /app/packages/uci_common
 COPY services/kill-chain-service/app /app/app
-EXPOSE 8019
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8019"]
+EXPOSE 8079
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8079"]

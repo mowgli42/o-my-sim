@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# o-my-sim sim control panel — routes to scenario-director (:8010) by default.
+# o-my-sim sim control panel — routes to scenario-director (:8270) by default.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 export PYTHONPATH="${ROOT}/packages/uci_common/src"
-export SCENARIO_DIRECTOR_URL="${SCENARIO_DIRECTOR_URL:-http://127.0.0.1:8010}"
+export SCENARIO_DIRECTOR_URL="${SCENARIO_DIRECTOR_URL:-http://127.0.0.1:8270}"
 export VITE_API_URL="${VITE_API_URL:-${SCENARIO_DIRECTOR_URL}}"
 
 PY="${PY:-python3}"
@@ -17,10 +17,10 @@ LEGACY="${SIM_CONTROL_LEGACY:-0}"
 if [[ "${LEGACY}" == "1" ]]; then
   echo "== LEGACY mode: embedded GulfWarEngine on :8004 (deprecated) =="
   export ADVISOR_EMBEDDED=1
-  echo "== Stopping prior sim on :8004 / :8090 =="
+  echo "== Stopping prior sim on :8004 / :8970 =="
   pkill -f "run-gulfwar-local" 2>/dev/null || true
-  pkill -f "vite.*8090" 2>/dev/null || true
-  for port in 8004 8090; do
+  pkill -f "vite.*8970" 2>/dev/null || true
+  for port in 8004 8970; do
     fuser -k "${port}/tcp" 2>/dev/null || true
   done
   sleep 1
@@ -40,16 +40,16 @@ else
     exit 1
   fi
   API_PID=""
-  pkill -f "vite.*8090" 2>/dev/null || true
-  fuser -k 8090/tcp 2>/dev/null || true
+  pkill -f "vite.*8970" 2>/dev/null || true
+  fuser -k 8970/tcp 2>/dev/null || true
   sleep 1
 fi
 
 echo "== Building sim-control UI =="
 (cd services/sim-control/web && npm install --silent && npm run build --silent)
 
-echo "== Starting sim-control UI :8090 =="
-(cd services/sim-control/web && VITE_API_URL="${VITE_API_URL}" npm run preview -- --port 8090 --host 0.0.0.0) &
+echo "== Starting sim-control UI :8970 =="
+(cd services/sim-control/web && VITE_API_URL="${VITE_API_URL}" npm run preview -- --port 8970 --host 0.0.0.0) &
 UI_PID=$!
 
 for _ in $(seq 1 20); do
@@ -59,9 +59,9 @@ for _ in $(seq 1 20); do
   else
     curl -sf "${SCENARIO_DIRECTOR_URL}/health" >/dev/null && api_ok=1
   fi
-  if [[ "${api_ok}" -eq 1 ]] && curl -sf http://127.0.0.1:8090/ >/dev/null; then
+  if [[ "${api_ok}" -eq 1 ]] && curl -sf http://127.0.0.1:8970/ >/dev/null; then
     echo ""
-    echo "Sim control: http://127.0.0.1:8090"
+    echo "Sim control: http://127.0.0.1:8970"
     if [[ -n "${API_PID}" ]]; then
       echo "Sim API:     http://127.0.0.1:8004 (legacy)"
       echo "Stop: kill ${API_PID} ${UI_PID}"

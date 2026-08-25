@@ -5,5 +5,5 @@ COPY fixtures /app/fixtures
 COPY services/entity-correlator/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt && pip install --no-cache-dir -e /app/packages/uci_common
 COPY services/entity-correlator/app /app/app
-EXPOSE 8017
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8017"]
+EXPOSE 8077
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8077"]

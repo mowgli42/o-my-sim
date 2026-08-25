@@ -28,7 +28,7 @@ services:
       REDIS_URL: redis://redis:6379/0
       SCENARIO_TICK_SECONDS: "1.0"
     ports:
-      - "8010:8010"
+      - "8270:8270"
     depends_on:
       redis:
         condition: service_healthy
@@ -123,7 +123,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379/0
     ports:
-      - "8017:8017"
+      - "8077:8077"
     depends_on:
       redis:
         condition: service_healthy
@@ -137,7 +137,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379/0
     ports:
-      - "8018:8018"
+      - "8078:8078"
     depends_on:
       - entity-correlator
       - platform-status-sim
@@ -151,7 +151,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379/0
     ports:
-      - "8019:8019"
+      - "8079:8079"
     depends_on:
       - scenario-director
 
@@ -213,7 +213,7 @@ services:
       ADVISOR_AUTO_ISR: "1"
       ADVISOR_SUGGEST_STRIKE: "1"
     ports:
-      - "8005:8005"
+      - "8070:8070"
     depends_on:
       redis:
         condition: service_healthy

@@ -9,8 +9,8 @@ cd "$ROOT"
 export REDIS_URL="${REDIS_URL:-redis://localhost:6379/0}"
 export GULFWAR_EXTERNAL_PROCESSING=1
 export ADVISOR_EMBEDDED=0
-export ADVISOR_URL="${ADVISOR_URL:-http://127.0.0.1:8005}"
-export TASK_ALLOCATOR_URL="${TASK_ALLOCATOR_URL:-http://127.0.0.1:8018}"
+export ADVISOR_URL="${ADVISOR_URL:-http://127.0.0.1:8070}"
+export TASK_ALLOCATOR_URL="${TASK_ALLOCATOR_URL:-http://127.0.0.1:8078}"
 export PYTHONPATH="${ROOT}/packages/uci_common/src:${PYTHONPATH:-}"
 
 pip install -q -e packages/uci_common fastapi uvicorn redis 2>/dev/null || true
@@ -38,7 +38,7 @@ GW_PID=$!
 sleep 3
 
 echo "== Mission advisor =="
-(cd services/mission-advisor && python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8005 --log-level warning) &
+(cd services/mission-advisor && python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8070 --log-level warning) &
 ADV_PID=$!
 sleep 2
 
@@ -52,8 +52,8 @@ echo ""
 echo "Microservices demo ready:"
 echo "  UI        http://127.0.0.1:8081  (battlespace-manager)"
 echo "  API       http://127.0.0.1:8004/health"
-echo "  Advisor   http://127.0.0.1:8005/health"
-echo "  Director  http://127.0.0.1:8010/health"
+echo "  Advisor   http://127.0.0.1:8070/health"
+echo "  Director  http://127.0.0.1:8270/health"
 echo "  PIDs sims=${SIMS_PID} engine=${GW_PID} advisor=${ADV_PID} ui=${UI_PID}"
 echo "Ctrl+C to stop background jobs"
 
