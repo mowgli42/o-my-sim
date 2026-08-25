@@ -5,6 +5,7 @@ TOPIC_ENTITY_NOTIFICATION = "uci.entity.notification"
 TOPIC_RAW_TRACK = "uci.raw.track"
 TOPIC_SIGNAL_REPORT = "uci.signal.report"
 TOPIC_CORRELATED = "uci.correlated.entity"
+TOPIC_CORRELATED_ENTITY = TOPIC_CORRELATED  # o-my name
 TOPIC_CORRELATION_EVENT = "uci.correlation.event"
 TOPIC_PLATFORM_STATUS = "uci.platform.status"
 TOPIC_TASK = "uci.task"

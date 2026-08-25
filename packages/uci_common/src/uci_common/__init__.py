@@ -1,3 +1,8 @@
+from pkgutil import extend_path
+
+# Merge with sibling o-my uci_common when both src trees are on sys.path.
+__path__ = extend_path(__path__, __name__)
+
 from uci_common.bus import RedisBus
 from uci_common.messages import (
     build_categorized_entity_xml,
