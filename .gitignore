@@ -14,3 +14,7 @@ dist/
 vendor/
 output/
 .gstack/
+
+# Secrets (never commit private keys)
+*-key.pem
+*.key
