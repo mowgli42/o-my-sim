@@ -20,7 +20,7 @@ clone_if_missing() {
   fi
 }
 
-clone_if_missing dcs_retribution https://github.com/dcs-labs/dcs_retribution.git
+clone_if_missing dcs_retribution https://github.com/dcs-retribution/dcs-retribution.git
 clone_if_missing pydcs https://github.com/pydcs/dcs.git
 clone_if_missing open-arsenal-uci https://github.com/open-arsenal/uci.git
 clone_if_missing open-arsenal-oms https://github.com/open-arsenal/oms.git
