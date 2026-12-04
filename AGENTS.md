@@ -59,10 +59,10 @@ No dedicated lint script in this repo; rely on `./scripts/run-tests.sh`.
 
 | Change type | Verify |
 |-------------|--------|
-| **Publisher** service (`services/*-sensor/`, `scenario-director/`, `platform-status-sim/`, `commlink-status/`) | `./scripts/run-tests.sh`; targeted `python3 -m unittest tests/test_<area>.py -v`; optional `./scripts/run-publishers-stack.sh` smoke |
+| **Publisher** service (`services/*-sensor/`, `scenario-director/`, `platform-status-sim/`, `commlink-status/`) | `./scripts/run-tests.sh`; targeted single-file unittest (same `PYTHONPATH` as Commands); optional `./scripts/run-publishers-stack.sh` smoke |
 | **UCI topic / message** (`gw_messages.py`, `topics.py`, XML payloads) | `./scripts/run-tests.sh`; grep `packages/uci_common/src/uci_common/topics.py`; update `docs/o-my-uci-service-lifecycle-and-interop-spec.md` |
 | **Scenario / fixture** (`fixtures/scenarios/`, golden, OMS YAML) | `python3 scripts/validate-scenario.py`; tests such as `tests/test_scenario_director.py`, `tests/test_mission_plan_ingest.py` |
-| **Redis bus** ingest, replay, golden sequences | `./scripts/run-tests.sh` (`REDIS_URL` defaults to `memory://` in `run-tests.sh`); integration: `REDIS_URL=redis://127.0.0.1:6379/0 python3 -m unittest tests/test_golden_bus_replay.py -v` when Redis is up |
+| **Redis bus** ingest, replay, golden sequences | `./scripts/run-tests.sh` (`REDIS_URL` defaults to `memory://` in `run-tests.sh`); integration: `REDIS_URL=redis://127.0.0.1:6379/0` + single-file unittest for `tests.test_golden_bus_replay` when Redis is up |
 | **Docker / compose** | `docker compose -f docker-compose.publishers.yml up --build` or `./scripts/run-publishers-stack.sh` |
 | **OpenSpec / Gherkin / beads** | Read `openspec/` and `features/`; track implementation with `bd` (`.beads/`), not duplicated prose in this file |
 
