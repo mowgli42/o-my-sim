@@ -3,16 +3,19 @@
 ## Commands
 
 ```bash
-# Install (from repo root)
+# Install (from repo root; needs python3-venv + git)
 python3 -m venv .venv
 .venv/bin/pip install -e packages/uci_common -e 'packages/oms_uci_sim[dev]' fastapi httpx uvicorn redis
-./scripts/vendor-clone.sh   # optional: DCS Retribution + Open Arsenal refs
+# optional vendor refs (network + git; clones into ./vendor by default)
+./scripts/vendor-clone.sh
+# custom dir: ./scripts/vendor-clone.sh /path/to/vendor
 
-# Test all (scenario smoke + unittest + o-my compat when sibling present)
+# Test all (scenario smoke + unittest; o-my compat when ../o-my present)
 ./scripts/run-tests.sh
 
-# Test one file
-python3 -m unittest tests/test_scenario_director.py -v
+# Test one file (repo root; module path + package PYTHONPATH)
+PYTHONPATH="packages/uci_common/src:packages/oms_uci_sim/src" \
+  python3 -m unittest tests.test_scenario_director -v
 
 # Secrets scan (run before commit when touching keys/certs)
 bash scripts/scan-secrets.sh .
@@ -27,9 +30,6 @@ bash scripts/scan-secrets.sh .
 
 # Commlink + platform status slice
 docker compose -f docker-compose.publishers.yml up redis commlink-status platform-status-sim
-
-# Legacy sim-side processing (deprecated for o-my cross-stack)
-docker compose -f docker-compose.gulfwar.yml --profile publishers --profile legacy up --build
 
 # Scenario fixture smoke only
 python3 scripts/validate-scenario.py
@@ -63,7 +63,7 @@ No dedicated lint script in this repo; rely on `./scripts/run-tests.sh`.
 | **UCI topic / message** (`gw_messages.py`, `topics.py`, XML payloads) | `./scripts/run-tests.sh`; grep `packages/uci_common/src/uci_common/topics.py`; update `docs/o-my-uci-service-lifecycle-and-interop-spec.md` |
 | **Scenario / fixture** (`fixtures/scenarios/`, golden, OMS YAML) | `python3 scripts/validate-scenario.py`; tests such as `tests/test_scenario_director.py`, `tests/test_mission_plan_ingest.py` |
 | **Redis bus** ingest, replay, golden sequences | `./scripts/run-tests.sh` (`REDIS_URL` defaults to `memory://` in `run-tests.sh`); integration: `REDIS_URL=redis://127.0.0.1:6379/0 python3 -m unittest tests/test_golden_bus_replay.py -v` when Redis is up |
-| **Docker / compose** | `docker compose -f docker-compose.publishers.yml up --build` or `./scripts/run-publishers-stack.sh`; legacy profile only when intentionally touching sim-side processors |
+| **Docker / compose** | `docker compose -f docker-compose.publishers.yml up --build` or `./scripts/run-publishers-stack.sh` |
 | **OpenSpec / Gherkin / beads** | Read `openspec/` and `features/`; track implementation with `bd` (`.beads/`), not duplicated prose in this file |
 
 ## Source of truth
@@ -86,7 +86,7 @@ Do not copy OpenSpec or Gherkin into `AGENTS.md`; link and align code with them.
 
 **Publishers stack (default)** — `scenario-director`, `*-sensor/` / `*-tracker/`, `platform-status-sim`, optional `commlink-status`; compose file `docker-compose.publishers.yml`. No sim-side correlator or task allocator.
 
-**Legacy processing** — `entity-correlator`, `task-allocator`, `kill-chain-service`, `gulfwar-entity-sorter`, `gulfwar-engine`, `mission-advisor`; `docker-compose.gulfwar.yml --profile legacy` only.
+**Legacy processing** — sim-side `entity-correlator`, `task-allocator`, `kill-chain-service`, etc. under `services/`; `docker-compose.gulfwar.yml` is **unsupported** here (still references removed `services/battlespace-display/` — repair tracked separately).
 
 **Gulf scenario** — fixtures under `fixtures/scenarios/` (e.g. `gulf_war_1991`); director timeline drives feed activation and injected tracks.
 

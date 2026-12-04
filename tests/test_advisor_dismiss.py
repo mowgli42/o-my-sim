@@ -8,12 +8,16 @@ import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BM = os.environ.get("BATTLESPACE_MANAGER_ROOT", os.path.join(ROOT, "..", "battlespace-manager"))
+BM_API = os.path.join(BM, "services", "battlespace-display", "api")
+_HAS_BM_API = os.path.isfile(os.path.join(BM_API, "app", "main.py"))
 sys.path.insert(0, os.path.join(ROOT, "packages", "uci_common", "src"))
-sys.path.insert(0, os.path.join(BM, "services", "battlespace-display", "api"))
+if _HAS_BM_API:
+    sys.path.insert(0, BM_API)
 
 from uci_common.gulfwar_engine import GulfWarEngine  # noqa: E402
 
 
+@unittest.skipUnless(_HAS_BM_API, "battlespace-manager battlespace-display API sibling required")
 class AdvisorDismissTests(unittest.TestCase):
     def setUp(self) -> None:
         import app.main as api_main
