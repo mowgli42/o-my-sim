@@ -144,6 +144,32 @@
         · {status.scenario_id}
       {/if}
     </p>
+    <div class="scenario-art" aria-label="Campaign art — click a panel to load that scenario">
+      <img
+        src="/scenarios-four-panel.jpg"
+        alt="Four campaign panels: Doolittle Raid 1942, Neptune D-Day 1944, Linebacker II 1972, Desert Storm 1991"
+        width="1536"
+        height="1024"
+      />
+      <div class="scenario-hotspots">
+        {#each [
+          { id: "doolittle_raid_1942", label: "Load Doolittle Raid" },
+          { id: "dday_neptune_1944", label: "Load Neptune / D-Day" },
+          { id: "linebacker_1972", label: "Load Linebacker II" },
+          { id: "gulf_war_1991", label: "Load Desert Storm" },
+        ] as cell (cell.id)}
+          <button
+            type="button"
+            class="hotspot"
+            class:active={cell.id === (status.scenario_slug || catalog.current)}
+            aria-label={cell.label}
+            title={cell.label}
+            disabled={loading}
+            onclick={() => loadScenario(cell.id)}
+          ></button>
+        {/each}
+      </div>
+    </div>
     <div class="bookmark-grid">
       {#each (catalog.scenarios || []).filter((s) => s.status === "ready") as sc (sc.id)}
         <button
@@ -342,6 +368,43 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 8px;
+  }
+  .scenario-art {
+    position: relative;
+    margin: 12px 0 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0b1220;
+  }
+  .scenario-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .scenario-hotspots {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  .hotspot {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .hotspot:hover:not(:disabled),
+  .hotspot:focus-visible {
+    background: rgba(0, 212, 255, 0.12);
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .hotspot.active {
+    box-shadow: inset 0 0 0 3px var(--accent, #3d7ea6);
   }
   .bookmark {
     text-align: left;
