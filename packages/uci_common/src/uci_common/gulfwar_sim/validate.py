@@ -24,6 +24,7 @@ REQUIRED_FEED_TYPES = {"ADS_B", "LINK16", "AIS", "SAT_SIGINT", "SAT_IMINT", "GRO
 
 KNOWN_EVENTS = {
     "SCENARIO_START",
+    "SCENARIO_LOAD",
     "INJECT_RAW_TRACKS",
     "INJECT_SIGNAL_REPORT",
     "HVT_PHASE",
@@ -34,22 +35,47 @@ KNOWN_EVENTS = {
 }
 
 
-def validate_scenario_dict(data: dict[str, Any]) -> list[str]:
-    """Return list of validation errors (empty if valid)."""
+def validate_scenario_dict(
+    data: dict[str, Any],
+    *,
+    profile: str = "core",
+) -> list[str]:
+    """Return validation errors (empty if valid).
+
+    ``profile="core"`` — any catalog scenario (orchestrator contract).
+    ``profile="gulf_war"`` — also require the full Desert Storm feed-type set.
+    """
     errors: list[str] = []
 
     missing = REQUIRED_TOP - set(data)
     if missing:
         errors.append(f"Missing keys: {sorted(missing)}")
 
+    if not data.get("coalitionPlatforms"):
+        errors.append("coalitionPlatforms must be non-empty")
+    if not data.get("timeline"):
+        errors.append("timeline must be non-empty")
+
     feeds = data.get("sensorFeeds", [])
     feed_types = {f.get("type") for f in feeds}
-    if not REQUIRED_FEED_TYPES <= feed_types:
+    if profile == "gulf_war" and not REQUIRED_FEED_TYPES <= feed_types:
         errors.append(f"Missing feed types: {sorted(REQUIRED_FEED_TYPES - feed_types)}")
+    elif profile == "core" and feeds and not ({"LINK16", "AIR_SURVEILLANCE"} & feed_types):
+        errors.append("core profile expects at least one of LINK16 or AIR_SURVEILLANCE feeds")
 
     hvt_ids = {h["entityId"] for h in data.get("highValueTargets", [])}
     cue_ids = {c["cueId"] for c in data.get("satelliteCues", [])}
     feed_ids = {f["feedId"] for f in feeds}
+    platform_ids = {p.get("platformId") for p in data.get("coalitionPlatforms", [])}
+    platform_ids |= {p.get("platformId") for p in data.get("threatPlatforms", [])}
+
+    for plat in data.get("coalitionPlatforms", []):
+        if not plat.get("platformId"):
+            errors.append("coalition platform missing platformId")
+            continue
+        route = plat.get("route") or {}
+        if route.get("pattern") == "transit" and not route.get("waypoints"):
+            errors.append(f"{plat['platformId']}: transit route needs waypoints")
 
     for ev in data.get("timeline", []):
         etype = ev.get("event", "")
@@ -64,6 +90,9 @@ def validate_scenario_dict(data: dict[str, Any]) -> list[str]:
         fid = ev.get("feedId")
         if fid and fid not in feed_ids and etype.startswith("INJECT"):
             errors.append(f"Unknown feedId in timeline: {fid}")
+        pid = ev.get("platformId")
+        if pid and etype == "BANDIT_SCRAMBLE" and pid not in platform_ids:
+            errors.append(f"Unknown platformId in BANDIT_SCRAMBLE: {pid}")
 
     return errors
 

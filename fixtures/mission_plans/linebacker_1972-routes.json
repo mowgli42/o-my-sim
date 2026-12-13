@@ -1,0 +1,236 @@
+{
+  "schema": "o-my.mission-plan.routes/v1",
+  "mission_plan_id": "MP-LINEBACKER-1972",
+  "scenario_id": "OMY-LINEBACKER-1972-01",
+  "scenario_name": "Linebacker II \u2014 planned cell and Iron Hand routes",
+  "generated_at": "2026-12-12T00:00:00+00:00",
+  "uci": {
+    "route_topic": "uci.route",
+    "notes": "Planned routes for scenario orchestrator"
+  },
+  "summary": {
+    "route_count": 3,
+    "go": 3,
+    "nogo": 0
+  },
+  "tasks": [
+    {
+      "task_id": "SEAD-01",
+      "target_entity_id": "HVT-SAM-RING",
+      "assigned_platform_id": "PACAF-F105-01",
+      "role": "SEAD",
+      "priority": 1,
+      "lat": 21.1,
+      "lon": 105.7
+    },
+    {
+      "task_id": "STK-HANOI",
+      "target_entity_id": "HVT-HANOI-RR",
+      "assigned_platform_id": "SAC-B52-01",
+      "role": "STRIKE",
+      "priority": 1,
+      "lat": 21.03,
+      "lon": 105.85
+    },
+    {
+      "task_id": "STK-HAIPHONG",
+      "target_entity_id": "HVT-HAIPHONG",
+      "assigned_platform_id": "SAC-B52-02",
+      "role": "STRIKE",
+      "priority": 1,
+      "lat": 20.86,
+      "lon": 106.68
+    }
+  ],
+  "routes": [
+    {
+      "aircraft_id": "PACAF-F105-01",
+      "callsign": "WEASEL01",
+      "aircraft_type": "F-105G",
+      "home_base_id": "KORAT",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-F105-01",
+      "route_name": "IRON-HAND",
+      "pattern": "transit",
+      "leg_minutes": 20,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "KORAT"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "SEAD-01"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "KORAT",
+          "name": "KORAT",
+          "kind": "waypoint",
+          "lat": 14.95,
+          "lon": 102.08,
+          "altitudeFeet": 5000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-SAM",
+          "name": "IP-SAM",
+          "kind": "waypoint",
+          "lat": 20.0,
+          "lon": 104.5,
+          "altitudeFeet": 18000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "SAM-RING",
+          "name": "SAM-RING",
+          "kind": "waypoint",
+          "lat": 21.1,
+          "lon": 105.7,
+          "altitudeFeet": 12000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "RTB",
+          "name": "RTB",
+          "kind": "waypoint",
+          "lat": 18.0,
+          "lon": 103.0,
+          "altitudeFeet": 15000,
+          "associated_task_id": null
+        }
+      ]
+    },
+    {
+      "aircraft_id": "SAC-B52-01",
+      "callsign": "BUFF01",
+      "aircraft_type": "B-52D",
+      "home_base_id": "ANDERSEN",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-B52-01",
+      "route_name": "CELL-A-HANOI",
+      "pattern": "transit",
+      "leg_minutes": 30,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "ANDERSEN"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "STK-HANOI"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "CELL-ENTRY",
+          "name": "CELL-ENTRY",
+          "kind": "waypoint",
+          "lat": 17.0,
+          "lon": 120.0,
+          "altitudeFeet": 30000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-RP6",
+          "name": "IP-RP6",
+          "kind": "waypoint",
+          "lat": 20.0,
+          "lon": 108.0,
+          "altitudeFeet": 35000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-HANOI",
+          "name": "TGT-HANOI",
+          "kind": "waypoint",
+          "lat": 21.03,
+          "lon": 105.85,
+          "altitudeFeet": 35000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 18.0,
+          "lon": 112.0,
+          "altitudeFeet": 35000,
+          "associated_task_id": null
+        }
+      ]
+    },
+    {
+      "aircraft_id": "SAC-B52-02",
+      "callsign": "BUFF02",
+      "aircraft_type": "B-52D",
+      "home_base_id": "ANDERSEN",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-B52-02",
+      "route_name": "CELL-B-HAIPHONG",
+      "pattern": "transit",
+      "leg_minutes": 30,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "ANDERSEN"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "STK-HAIPHONG"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "CELL-ENTRY",
+          "name": "CELL-ENTRY",
+          "kind": "waypoint",
+          "lat": 17.1,
+          "lon": 120.2,
+          "altitudeFeet": 30000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP",
+          "name": "IP",
+          "kind": "waypoint",
+          "lat": 20.2,
+          "lon": 108.5,
+          "altitudeFeet": 36000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-HAIPHONG",
+          "name": "TGT-HAIPHONG",
+          "kind": "waypoint",
+          "lat": 20.86,
+          "lon": 106.68,
+          "altitudeFeet": 36000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 18.0,
+          "lon": 112.5,
+          "altitudeFeet": 35000,
+          "associated_task_id": null
+        }
+      ]
+    }
+  ]
+}

@@ -3,10 +3,14 @@
     sim_minutes: 0,
     running: false,
     narrative: "",
+    scenario_slug: "",
+    scenario_name: "",
+    scenario_id: "",
     feeds: [],
     components: [],
     bookmarks: [],
   });
+  let catalog = $state({ current: "", scenarios: [] });
   let error = $state("");
   let loading = $state(false);
 
@@ -27,11 +31,27 @@
 
   async function refresh() {
     try {
-      status = await api("/api/sim/status");
+      const [st, cat] = await Promise.all([
+        api("/api/sim/status"),
+        api("/api/scenarios"),
+      ]);
+      status = st;
+      catalog = cat;
       error = "";
     } catch (e) {
       error = String(e.message || e);
     }
+  }
+
+  async function loadScenario(id) {
+    await run(() =>
+      api(`/api/scenarios/${encodeURIComponent(id)}/load`, { method: "POST" }).then(
+        async (st) => {
+          catalog = await api("/api/scenarios");
+          return st;
+        }
+      )
+    );
   }
 
   async function run(fn) {
@@ -101,7 +121,10 @@
     <div>
       <p class="eyebrow">o-my-sim</p>
       <h1>Sim control</h1>
-      <p class="sub">Turn scenario pieces on/off · jump to key moments · operator UI lives in <strong>o-my</strong></p>
+      <p class="sub">
+        {status.scenario_name || "Scenario orchestrator"} · turn pieces on/off · jump to key moments ·
+        operator UI lives in <strong>o-my</strong>
+      </p>
     </div>
     <div class="clock">
       <span class="zulu">{clockLabel(status.sim_minutes)}</span>
@@ -110,8 +133,41 @@
   </header>
 
   {#if error}
-    <p class="error" role="alert">{error} — start <code>python3 scripts/run-gulfwar-local.py</code></p>
+    <p class="error" role="alert">{error} — start publishers stack / scenario-director</p>
   {/if}
+
+  <section class="panel">
+    <h2>Scenario</h2>
+    <p class="narrative">
+      Active: <code>{status.scenario_slug || catalog.current || "—"}</code>
+      {#if status.scenario_id}
+        · {status.scenario_id}
+      {/if}
+    </p>
+    <div class="bookmark-grid">
+      {#each (catalog.scenarios || []).filter((s) => s.status === "ready") as sc (sc.id)}
+        <button
+          type="button"
+          class="bookmark"
+          class:active={sc.id === (status.scenario_slug || catalog.current)}
+          onclick={() => loadScenario(sc.id)}
+          disabled={loading}
+        >
+          <em>{sc.era || sc.period}</em>
+          <span>{sc.name}</span>
+        </button>
+      {/each}
+    </div>
+    {#if (catalog.scenarios || []).some((s) => s.status === "planned")}
+      <p class="muted">
+        Planned follow-ons:
+        {(catalog.scenarios || [])
+          .filter((s) => s.status === "planned")
+          .map((s) => s.id)
+          .join(", ")}
+      </p>
+    {/if}
+  </section>
 
   <section class="panel">
     <h2>Transport</h2>
@@ -292,6 +348,9 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+  }
+  .bookmark.active {
+    outline: 2px solid var(--accent, #3d7ea6);
   }
   .bookmark em {
     font-style: normal;
