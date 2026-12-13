@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.1.0",
+  "scenario_id": "doolittle_raid_1942",
+  "date": "1942-04-18",
+  "events": [
+    {
+      "event_id": "DRA-001",
+      "event_type": "operation_context",
+      "label": "Carrier-launched Army Air Forces raid",
+      "description": "TF-16 / USS Hornet launches sixteen B-25B Mitchells against Japan.",
+      "time": "1942-04-18",
+      "location": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "name": "Hornet launch box"
+      },
+      "sequence_index": 0,
+      "sim_offset_minutes": 0,
+      "source_ids": [
+        "SRC-NMUSAF",
+        "SRC-NHHC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "event_id": "DRA-002",
+      "event_type": "launch_start",
+      "label": "First B-25 launches from Hornet",
+      "description": "Crew 1 (Doolittle) launches; subsequent aircraft follow at short intervals.",
+      "time": "approx 08:20 ship time",
+      "location": {
+        "lat": 35.7167,
+        "lon": 153.4167
+      },
+      "sequence_index": 1,
+      "sim_offset_minutes": 0,
+      "source_ids": [
+        "SRC-NHHC",
+        "SRC-LAUNCH-POINT"
+      ],
+      "confidence": "high"
+    },
+    {
+      "event_id": "DRA-003",
+      "event_type": "package_airborne",
+      "label": "Sixteen B-25B aircraft airborne",
+      "description": "Full strike package launched from Hornet.",
+      "time": "approx 09:20 ship time",
+      "location": {
+        "lat": 35.7167,
+        "lon": 153.4167
+      },
+      "sequence_index": 2,
+      "sim_offset_minutes": 60,
+      "source_ids": [
+        "SRC-NMUSAF",
+        "SRC-NHHC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "event_id": "DRA-004",
+      "event_type": "target_phase",
+      "label": "Tokyo / Yokohama / Yokosuka / Nagoya target phase",
+      "description": "City-level target phase for reconstructed sim routes (NMUSAF crew target cities).",
+      "time": "unknown",
+      "location": {
+        "lat": 35.68,
+        "lon": 139.76,
+        "name": "Tokyo area"
+      },
+      "sequence_index": 3,
+      "sim_offset_minutes": 90,
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "event_id": "DRA-005",
+      "event_type": "egress_phase",
+      "label": "China-coast egress corridor",
+      "description": "Reconstructed egress toward China coast after target phase.",
+      "time": "unknown",
+      "location": {
+        "lat": 29.5,
+        "lon": 121.5
+      },
+      "sequence_index": 4,
+      "sim_offset_minutes": 150,
+      "source_ids": [
+        "SRC-NMUSAF"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "event_id": "DRA-006",
+      "event_type": "historical_outcome",
+      "label": "Aircraft and crews faced varied outcomes",
+      "description": "Broad historical summary only; individual fates require separate verification.",
+      "time": "unknown",
+      "location": null,
+      "sequence_index": 5,
+      "sim_offset_minutes": null,
+      "source_ids": [
+        "SRC-NMUSAF",
+        "SRC-NHHC"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "notes": [
+    "Events include sim_offset_minutes for director timeline alignment.",
+    "Route/track geometry remains reconstructed; do not treat as observed tracks."
+  ]
+}
