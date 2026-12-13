@@ -1,0 +1,236 @@
+{
+  "schema": "o-my.mission-plan.routes/v1",
+  "mission_plan_id": "MP-DDAY-NEPTUNE-1944",
+  "scenario_id": "OMY-DDAY-1944-01",
+  "scenario_name": "Neptune \u2014 planned airborne and bomber routes",
+  "generated_at": "2026-12-12T00:00:00+00:00",
+  "uci": {
+    "route_topic": "uci.route",
+    "notes": "Planned routes for scenario orchestrator"
+  },
+  "summary": {
+    "route_count": 3,
+    "go": 3,
+    "nogo": 0
+  },
+  "tasks": [
+    {
+      "task_id": "ABN-01",
+      "target_entity_id": "HVT-STE-MERE",
+      "assigned_platform_id": "IXTROOP-C47-01",
+      "role": "AIRBORNE",
+      "priority": 1,
+      "lat": 49.37,
+      "lon": -1.22
+    },
+    {
+      "task_id": "STK-OMAHA",
+      "target_entity_id": "HVT-OMAHA-DEF",
+      "assigned_platform_id": "8AF-B17-01",
+      "role": "STRIKE",
+      "priority": 1,
+      "lat": 49.37,
+      "lon": -0.87
+    },
+    {
+      "task_id": "CAS-OMAHA",
+      "target_entity_id": "HVT-OMAHA-DEF",
+      "assigned_platform_id": "9AF-P47-01",
+      "role": "CAS",
+      "priority": 2,
+      "lat": 49.37,
+      "lon": -0.87
+    }
+  ],
+  "routes": [
+    {
+      "aircraft_id": "IXTROOP-C47-01",
+      "callsign": "VULTURE01",
+      "aircraft_type": "C-47",
+      "home_base_id": "UPOTTERY",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-C47-01",
+      "route_name": "SERIAL-A-STE-MERE",
+      "pattern": "transit",
+      "leg_minutes": 20,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "UPOTTERY"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "ABN-01"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "UPOTTERY",
+          "name": "UPOTTERY",
+          "kind": "waypoint",
+          "lat": 50.88,
+          "lon": -3.15,
+          "altitudeFeet": 500,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-CHANNEL",
+          "name": "IP-CHANNEL",
+          "kind": "waypoint",
+          "lat": 50.2,
+          "lon": -2.0,
+          "altitudeFeet": 700,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "DZ-STE-MERE",
+          "name": "DZ-STE-MERE",
+          "kind": "waypoint",
+          "lat": 49.37,
+          "lon": -1.22,
+          "altitudeFeet": 700,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 49.5,
+          "lon": -1.5,
+          "altitudeFeet": 500,
+          "associated_task_id": null
+        }
+      ]
+    },
+    {
+      "aircraft_id": "8AF-B17-01",
+      "callsign": "FORT01",
+      "aircraft_type": "B-17G",
+      "home_base_id": "BASSINGBOURN",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-B17-01",
+      "route_name": "BOMBER-OMAHA",
+      "pattern": "transit",
+      "leg_minutes": 25,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "BASSINGBOURN"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "STK-OMAHA"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "BASSINGBOURN",
+          "name": "BASSINGBOURN",
+          "kind": "waypoint",
+          "lat": 52.1,
+          "lon": -0.05,
+          "altitudeFeet": 5000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP",
+          "name": "IP",
+          "kind": "waypoint",
+          "lat": 50.5,
+          "lon": -1.0,
+          "altitudeFeet": 18000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-OMAHA-COAST",
+          "name": "TGT-OMAHA-COAST",
+          "kind": "waypoint",
+          "lat": 49.37,
+          "lon": -0.87,
+          "altitudeFeet": 20000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 50.0,
+          "lon": 0.5,
+          "altitudeFeet": 15000,
+          "associated_task_id": null
+        }
+      ]
+    },
+    {
+      "aircraft_id": "9AF-P47-01",
+      "callsign": "THUNDER01",
+      "aircraft_type": "P-47D",
+      "home_base_id": "MERRYFIELD",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-P47-01",
+      "route_name": "CAS-OMAHA",
+      "pattern": "transit",
+      "leg_minutes": 15,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "MERRYFIELD"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "CAS-OMAHA"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "MERRYFIELD",
+          "name": "MERRYFIELD",
+          "kind": "waypoint",
+          "lat": 50.97,
+          "lon": -2.94,
+          "altitudeFeet": 5000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-CAS",
+          "name": "IP-CAS",
+          "kind": "waypoint",
+          "lat": 49.6,
+          "lon": -1.2,
+          "altitudeFeet": 8000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "CAS-OMAHA",
+          "name": "CAS-OMAHA",
+          "kind": "waypoint",
+          "lat": 49.37,
+          "lon": -0.87,
+          "altitudeFeet": 8000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "RTB",
+          "name": "RTB",
+          "kind": "waypoint",
+          "lat": 50.0,
+          "lon": -2.0,
+          "altitudeFeet": 5000,
+          "associated_task_id": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,757 @@
+{
+  "scenarioId": "OMY-DDAY-1944-01",
+  "name": "Operation Neptune \u2014 D-Day air / airborne (6 Jun 1944)",
+  "period": "1944-06-06",
+  "description": "Representative Neptune slice: IX Troop Carrier C-47 serials to Ste-M\u00e8re-\u00c9glise / Utah DZs, 8th AF bomber stream on beach defenses, 9th AF fighter cover, and bombardment / assault craft. Scale is a playable package standing in for the full invasion air armada.",
+  "bbox": {
+    "south": 48.5,
+    "north": 52.5,
+    "west": -4.0,
+    "east": 1.5,
+    "centerLat": 50.0,
+    "centerLon": -1.0
+  },
+  "maritimeBbox": {
+    "south": 49.0,
+    "north": 50.2,
+    "west": -2.0,
+    "east": 0.5,
+    "description": "English Channel assault area"
+  },
+  "coalitionPlatforms": [
+    {
+      "platformId": "IXTROOP-C47-01",
+      "callsign": "VULTURE01",
+      "type": "C-47",
+      "role": "AIRBORNE",
+      "homeBase": "Upottery",
+      "initialPosition": {
+        "lat": 50.88,
+        "lon": -3.15,
+        "altitudeFeet": 8000
+      },
+      "capabilities": [
+        "AIRBORNE",
+        "TRANSPORT"
+      ],
+      "initialFuelPercent": 90,
+      "weaponsRemaining": 0,
+      "route": {
+        "pattern": "transit",
+        "name": "SERIAL-A",
+        "altitudeFeet": 700,
+        "speedKts": 140,
+        "legMinutes": 20,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 50.88,
+            "lon": -3.15,
+            "altitudeFeet": 500,
+            "name": "UPOTTERY"
+          },
+          {
+            "lat": 50.2,
+            "lon": -2.0,
+            "altitudeFeet": 700,
+            "name": "IP-CHANNEL"
+          },
+          {
+            "lat": 49.37,
+            "lon": -1.22,
+            "altitudeFeet": 700,
+            "name": "DZ-STE-MERE"
+          },
+          {
+            "lat": 49.5,
+            "lon": -1.5,
+            "altitudeFeet": 500,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "IXTROOP-C47-02",
+      "callsign": "VULTURE02",
+      "type": "C-47",
+      "role": "AIRBORNE",
+      "homeBase": "Upottery",
+      "initialPosition": {
+        "lat": 50.9,
+        "lon": -3.1,
+        "altitudeFeet": 8000
+      },
+      "capabilities": [
+        "AIRBORNE",
+        "TRANSPORT"
+      ],
+      "initialFuelPercent": 88,
+      "weaponsRemaining": 0,
+      "route": {
+        "pattern": "transit",
+        "name": "SERIAL-B",
+        "altitudeFeet": 700,
+        "speedKts": 140,
+        "legMinutes": 20,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 50.9,
+            "lon": -3.1,
+            "altitudeFeet": 500,
+            "name": "UPOTTERY"
+          },
+          {
+            "lat": 50.2,
+            "lon": -1.8,
+            "altitudeFeet": 700,
+            "name": "IP-CHANNEL"
+          },
+          {
+            "lat": 49.4,
+            "lon": -1.25,
+            "altitudeFeet": 700,
+            "name": "DZ-STE-MERE"
+          },
+          {
+            "lat": 49.6,
+            "lon": -1.6,
+            "altitudeFeet": 500,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "IXTROOP-C47-03",
+      "callsign": "VULTURE03",
+      "type": "C-47",
+      "role": "AIRBORNE",
+      "homeBase": "Greenham Common",
+      "initialPosition": {
+        "lat": 51.38,
+        "lon": -1.28,
+        "altitudeFeet": 8000
+      },
+      "capabilities": [
+        "AIRBORNE"
+      ],
+      "initialFuelPercent": 85,
+      "weaponsRemaining": 0,
+      "route": {
+        "pattern": "transit",
+        "name": "SERIAL-C",
+        "altitudeFeet": 600,
+        "speedKts": 135,
+        "legMinutes": 22,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 51.38,
+            "lon": -1.28,
+            "altitudeFeet": 500,
+            "name": "GREENHAM"
+          },
+          {
+            "lat": 50.3,
+            "lon": -1.5,
+            "altitudeFeet": 600,
+            "name": "IP"
+          },
+          {
+            "lat": 49.35,
+            "lon": -1.1,
+            "altitudeFeet": 600,
+            "name": "DZ-UTAH"
+          },
+          {
+            "lat": 49.7,
+            "lon": -1.4,
+            "altitudeFeet": 500,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "8AF-B17-01",
+      "callsign": "FORT01",
+      "type": "B-17G",
+      "role": "BOMBER",
+      "homeBase": "Bassingbourn",
+      "initialPosition": {
+        "lat": 52.1,
+        "lon": -0.05,
+        "altitudeFeet": 20000
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 80,
+      "weaponsRemaining": 8,
+      "route": {
+        "pattern": "transit",
+        "name": "BOMBER-STREAM",
+        "altitudeFeet": 20000,
+        "speedKts": 180,
+        "legMinutes": 25,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 52.1,
+            "lon": -0.05,
+            "altitudeFeet": 5000,
+            "name": "BASSINGBOURN"
+          },
+          {
+            "lat": 50.5,
+            "lon": -1.0,
+            "altitudeFeet": 18000,
+            "name": "IP"
+          },
+          {
+            "lat": 49.37,
+            "lon": -0.87,
+            "altitudeFeet": 20000,
+            "name": "TGT-OMAHA-COAST"
+          },
+          {
+            "lat": 50.0,
+            "lon": 0.5,
+            "altitudeFeet": 15000,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "8AF-B17-02",
+      "callsign": "FORT02",
+      "type": "B-17G",
+      "role": "BOMBER",
+      "homeBase": "Bassingbourn",
+      "initialPosition": {
+        "lat": 52.12,
+        "lon": -0.08,
+        "altitudeFeet": 20000
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 78,
+      "weaponsRemaining": 8,
+      "route": {
+        "pattern": "transit",
+        "name": "BOMBER-STREAM-2",
+        "altitudeFeet": 21000,
+        "speedKts": 180,
+        "legMinutes": 25,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 52.12,
+            "lon": -0.08,
+            "altitudeFeet": 5000,
+            "name": "BASE"
+          },
+          {
+            "lat": 50.4,
+            "lon": -0.8,
+            "altitudeFeet": 19000,
+            "name": "IP"
+          },
+          {
+            "lat": 49.34,
+            "lon": -0.55,
+            "altitudeFeet": 21000,
+            "name": "TGT-GOLD"
+          },
+          {
+            "lat": 50.0,
+            "lon": 0.6,
+            "altitudeFeet": 15000,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "9AF-P51-01",
+      "callsign": "MUSTANG01",
+      "type": "P-51D",
+      "role": "CAP",
+      "homeBase": "Warmwell",
+      "initialPosition": {
+        "lat": 50.68,
+        "lon": -2.25,
+        "altitudeFeet": 18000
+      },
+      "capabilities": [
+        "CAP",
+        "AIR_SUPERIORITY"
+      ],
+      "initialFuelPercent": 75,
+      "weaponsRemaining": 6,
+      "route": {
+        "pattern": "cap_station",
+        "name": "CAP-BEACH",
+        "centerLat": 49.5,
+        "centerLon": -0.9,
+        "radiusNm": 25,
+        "altitudeFeet": 18000,
+        "speedKts": 280
+      }
+    },
+    {
+      "platformId": "9AF-P51-02",
+      "callsign": "MUSTANG02",
+      "type": "P-51D",
+      "role": "ESCORT",
+      "homeBase": "Warmwell",
+      "initialPosition": {
+        "lat": 50.7,
+        "lon": -2.2,
+        "altitudeFeet": 16000
+      },
+      "capabilities": [
+        "ESCORT",
+        "CAP"
+      ],
+      "initialFuelPercent": 72,
+      "weaponsRemaining": 6,
+      "route": {
+        "pattern": "cap_station",
+        "name": "CAP-DZ",
+        "centerLat": 49.4,
+        "centerLon": -1.2,
+        "radiusNm": 20,
+        "altitudeFeet": 16000,
+        "speedKts": 270
+      }
+    },
+    {
+      "platformId": "9AF-P47-01",
+      "callsign": "THUNDER01",
+      "type": "P-47D",
+      "role": "CAS",
+      "homeBase": "Merryfield",
+      "initialPosition": {
+        "lat": 50.97,
+        "lon": -2.94,
+        "altitudeFeet": 12000
+      },
+      "capabilities": [
+        "CAS",
+        "STRIKE"
+      ],
+      "initialFuelPercent": 70,
+      "weaponsRemaining": 8,
+      "route": {
+        "pattern": "racetrack",
+        "name": "CAS-OMAHA",
+        "centerLat": 49.37,
+        "centerLon": -0.87,
+        "radiusNm": 15,
+        "altitudeFeet": 8000,
+        "speedKts": 250
+      }
+    },
+    {
+      "platformId": "RN-BB-WARSPITE",
+      "callsign": "WARSPITE",
+      "type": "BB",
+      "role": "NGS",
+      "homeBase": "Bombardment Force",
+      "initialPosition": {
+        "lat": 49.45,
+        "lon": -0.95,
+        "altitudeFeet": 0
+      },
+      "capabilities": [
+        "NGS",
+        "SURFACE"
+      ],
+      "initialFuelPercent": 100,
+      "weaponsRemaining": 0
+    },
+    {
+      "platformId": "USN-BB-TEXAS",
+      "callsign": "TEXAS",
+      "type": "BB",
+      "role": "NGS",
+      "homeBase": "Bombardment Force",
+      "initialPosition": {
+        "lat": 49.4,
+        "lon": -0.8,
+        "altitudeFeet": 0
+      },
+      "capabilities": [
+        "NGS",
+        "SURFACE"
+      ],
+      "initialFuelPercent": 100,
+      "weaponsRemaining": 0
+    },
+    {
+      "platformId": "LCA-OMAHA-01",
+      "callsign": "LCA01",
+      "type": "Landing Craft",
+      "role": "ASSAULT",
+      "homeBase": "Force O",
+      "initialPosition": {
+        "lat": 49.42,
+        "lon": -0.88,
+        "altitudeFeet": 0
+      },
+      "capabilities": [
+        "AMPHIBIOUS"
+      ],
+      "initialFuelPercent": 100,
+      "weaponsRemaining": 0
+    }
+  ],
+  "threatPlatforms": [
+    {
+      "platformId": "LW-FW190-01",
+      "callsign": "JAEGER01",
+      "type": "Fw 190",
+      "role": "INTERCEPT",
+      "homeBase": "France",
+      "initialPosition": {
+        "lat": 49.2,
+        "lon": -0.5,
+        "altitudeFeet": 15000
+      },
+      "capabilities": [
+        "INTERCEPT"
+      ],
+      "initialFuelPercent": 60,
+      "weaponsRemaining": 4
+    }
+  ],
+  "highValueTargets": [
+    {
+      "entityId": "HVT-OMAHA-DEF",
+      "name": "Omaha Beach defenses",
+      "type": "COASTAL_DEFENSE",
+      "lat": 49.37,
+      "lon": -0.87,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-GOLD-DEF",
+      "name": "Gold Beach defenses",
+      "type": "COASTAL_DEFENSE",
+      "lat": 49.34,
+      "lon": -0.55,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-STE-MERE",
+      "name": "Ste-M\u00e8re-\u00c9glise / DZ",
+      "type": "AIRBORNE_DZ",
+      "lat": 49.37,
+      "lon": -1.22,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-UTAH-DZ",
+      "name": "Utah DZ complex",
+      "type": "AIRBORNE_DZ",
+      "lat": 49.35,
+      "lon": -1.1,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-CHERBOURG",
+      "name": "Cherbourg approaches",
+      "type": "PORT",
+      "lat": 49.63,
+      "lon": -1.62,
+      "priority": 2
+    }
+  ],
+  "navalContacts": [
+    {
+      "contactId": "RN-BB-WARSPITE",
+      "mmsi": "232000001",
+      "affiliation": "FRIENDLY",
+      "type": "BB",
+      "lat": 49.45,
+      "lon": -0.95
+    },
+    {
+      "contactId": "USN-BB-TEXAS",
+      "mmsi": "369970010",
+      "affiliation": "FRIENDLY",
+      "type": "BB",
+      "lat": 49.4,
+      "lon": -0.8
+    },
+    {
+      "contactId": "LCA-OMAHA-01",
+      "mmsi": "369970011",
+      "affiliation": "FRIENDLY",
+      "type": "Landing Craft",
+      "lat": 49.42,
+      "lon": -0.88
+    },
+    {
+      "contactId": "KM-EBOAT-01",
+      "mmsi": "211000001",
+      "affiliation": "OPFOR",
+      "type": "S-Boat",
+      "lat": 49.55,
+      "lon": -0.4
+    }
+  ],
+  "satelliteCues": [
+    {
+      "cueId": "RECON-OMAHA-01",
+      "sourceFeed": "SAT_IMINT",
+      "entityHint": "HVT-OMAHA-DEF",
+      "geo": {
+        "lat": 49.37,
+        "lon": -0.87,
+        "semiMajorNm": 2,
+        "semiMinorNm": 1,
+        "orientationDeg": 90
+      },
+      "confidence": 0.8,
+      "emitterOrTargetType": "COASTAL_DEFENSE",
+      "simOffsetMinutes": 10,
+      "validityMinutes": 120,
+      "narrative": "Beach obstacle / gun photo folder"
+    },
+    {
+      "cueId": "RECON-DZ-01",
+      "sourceFeed": "SAT_IMINT",
+      "entityHint": "HVT-STE-MERE",
+      "geo": {
+        "lat": 49.37,
+        "lon": -1.22,
+        "semiMajorNm": 3,
+        "semiMinorNm": 2,
+        "orientationDeg": 0
+      },
+      "confidence": 0.7,
+      "emitterOrTargetType": "AIRBORNE_DZ",
+      "simOffsetMinutes": 5,
+      "validityMinutes": 120,
+      "narrative": "DZ recon"
+    }
+  ],
+  "sensorFeeds": [
+    {
+      "feedId": "ADS-IXTCC",
+      "type": "ADS_B",
+      "description": "Troop carrier / transport picture",
+      "supplemental": true,
+      "threatPictureRole": "FRIENDLY_AIR_SUPPORT"
+    },
+    {
+      "feedId": "LINK16-NEPTUNE",
+      "type": "LINK16",
+      "description": "Fighter / bomber track picture (era stand-in)",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_AIR_PRIMARY",
+      "targets": [
+        "9AF-P51-01",
+        "9AF-P51-02",
+        "8AF-B17-01",
+        "LW-FW190-01"
+      ]
+    },
+    {
+      "feedId": "AIS-CHANNEL",
+      "type": "AIS",
+      "description": "Bombardment force and assault craft",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_SURFACE",
+      "targets": [
+        "RN-BB-WARSPITE",
+        "USN-BB-TEXAS",
+        "LCA-OMAHA-01",
+        "KM-EBOAT-01"
+      ]
+    },
+    {
+      "feedId": "SAT-SIGINT",
+      "type": "SAT_SIGINT",
+      "description": "Coastal radar / GCI stand-in",
+      "supplemental": true,
+      "threatPictureRole": "FIND_CUE",
+      "cues": []
+    },
+    {
+      "feedId": "SAT-IMINT",
+      "type": "SAT_IMINT",
+      "description": "Beach and DZ imagery folders",
+      "supplemental": true,
+      "threatPictureRole": "FIND_FIX_CUE",
+      "cues": [
+        "RECON-OMAHA-01",
+        "RECON-DZ-01"
+      ]
+    },
+    {
+      "feedId": "MTI-BEACH",
+      "type": "GROUND_MTI",
+      "description": "Coastal movement",
+      "supplemental": true,
+      "targets": [
+        "HVT-OMAHA-DEF",
+        "HVT-GOLD-DEF"
+      ]
+    },
+    {
+      "feedId": "AWACS-FIGHTER",
+      "type": "AIR_SURVEILLANCE",
+      "description": "Fighter-director stand-in",
+      "supplemental": true,
+      "sourcePlatformId": "9AF-P51-01",
+      "targets": [
+        "LW-FW190-01",
+        "8AF-B17-01"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "simOffsetMinutes": 0,
+      "event": "SCENARIO_START",
+      "narrative": "H-Hour minus: airborne serials inbound, bombardment force on station"
+    },
+    {
+      "simOffsetMinutes": 0,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AIS-CHANNEL",
+      "narrative": "Naval gunfire support and assault craft picture"
+    },
+    {
+      "simOffsetMinutes": 2,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "LINK16-NEPTUNE",
+      "narrative": "Fighter / bomber tracks"
+    },
+    {
+      "simOffsetMinutes": 5,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-IMINT",
+      "cueId": "RECON-DZ-01",
+      "narrative": "DZ folder"
+    },
+    {
+      "simOffsetMinutes": 8,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AWACS-FIGHTER",
+      "narrative": "Air picture over beachhead"
+    },
+    {
+      "simOffsetMinutes": 10,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-IMINT",
+      "cueId": "RECON-OMAHA-01",
+      "narrative": "Omaha defenses folder"
+    },
+    {
+      "simOffsetMinutes": 12,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "MTI-BEACH",
+      "narrative": "Beach movement"
+    },
+    {
+      "simOffsetMinutes": 15,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-STE-MERE",
+      "phase": "Find",
+      "narrative": "Pathfinders / serials over DZ"
+    },
+    {
+      "simOffsetMinutes": 25,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-OMAHA-DEF",
+      "role": "STRIKE",
+      "priority": 1,
+      "narrative": "Bomber stream on Omaha defenses"
+    },
+    {
+      "simOffsetMinutes": 35,
+      "event": "BANDIT_SCRAMBLE",
+      "platformId": "LW-FW190-01",
+      "narrative": "Luftwaffe reaction flight"
+    },
+    {
+      "simOffsetMinutes": 40,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-OMAHA-DEF",
+      "role": "CAS",
+      "priority": 1,
+      "narrative": "P-47 CAS on beach exits"
+    },
+    {
+      "simOffsetMinutes": 50,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-OMAHA-DEF",
+      "phase": "Engage",
+      "narrative": "Assault waves ashore (sim)"
+    }
+  ],
+  "taskAllocationDefaults": {
+    "maxAssignDistanceNm": 200,
+    "weights": {
+      "distance": 1.0,
+      "capabilityGap": 40.0,
+      "fuelPenalty": 20.0,
+      "busyPenalty": 15.0,
+      "weaponsPenalty": 20.0
+    }
+  },
+  "correlationDefaults": {
+    "positionGateNm": 5.0,
+    "headingGateDeg": 30,
+    "altitudeGateFt": 2000,
+    "surfaceGateNm": 2.0,
+    "signalCueAssociationNm": 3.0,
+    "spawnThreshold": 12.0,
+    "mergeThreshold": 8.0,
+    "link16AwacsMergeBoost": 2.0,
+    "aisMtiSurfaceMergeBoost": 1.5
+  },
+  "demoScale": {
+    "enabled": true,
+    "airTracks": 80,
+    "aisContacts": 40,
+    "mtiContacts": 30,
+    "priorityTargets": 20
+  },
+  "airTaskingOrder": [
+    {
+      "taskKind": "AIRBORNE",
+      "entityId": "HVT-STE-MERE",
+      "role": "AIRBORNE",
+      "priority": 1,
+      "assignedPlatformId": "IXTROOP-C47-01",
+      "notes": "Serial A \u2014 Ste-M\u00e8re-\u00c9glise"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-OMAHA-DEF",
+      "role": "STRIKE",
+      "priority": 1,
+      "assignedPlatformId": "8AF-B17-01",
+      "notes": "Beach defense bombardment"
+    },
+    {
+      "taskKind": "CAS",
+      "entityId": "HVT-OMAHA-DEF",
+      "role": "CAS",
+      "priority": 2,
+      "assignedPlatformId": "9AF-P47-01",
+      "notes": "CAS on exits"
+    }
+  ]
+}

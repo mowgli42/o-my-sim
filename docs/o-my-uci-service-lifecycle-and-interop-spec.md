@@ -130,7 +130,7 @@ All Gulf War bodies use namespace `urn:omy:gulfwar:1.0` with UCI header wrapper.
 | Message | Topic | Producer(s) | Semantics |
 |---------|-------|-------------|-----------|
 | `ScenarioClock` | `uci.scenario.clock` | scenario-director | Sim time advance |
-| `ScenarioEvent` | `uci.scenario.event` | scenario-director | Timeline inject (feeds, HVT phase, task request) |
+| `ScenarioEvent` | `uci.scenario.event` | scenario-director | Timeline inject (feeds, HVT phase, task request) and `SCENARIO_LOAD` |
 | `RawTrackUpdate` | `uci.raw.track` | sensor sims | Pre-correlation track |
 | `SignalReport` | `uci.signal.report` | sat-feed-sensor | SAT cue |
 | `PlatformStatusReport` | `uci.platform.status` | platform-status-sim | OMS platform state (includes comm subsystems) |
@@ -203,10 +203,11 @@ Phases: **Find → Fix → Track → Target → Engage → Assess**
 
 ## 8. Scenario event lifecycle
 
-Timeline events (`fixtures/scenarios/gulf_war_1991.json`) map to `ScenarioEvent` XML:
+Timeline events (catalog fixtures under `fixtures/scenarios/`, default `gulf_war_1991.json`) map to `ScenarioEvent` XML. Catalog + load API: `docs/SCENARIO-ORCHESTRATOR.md`.
 
 | `event` | Consumer action |
 |---------|-----------------|
+| `SCENARIO_LOAD` | Sensor runtime reloads fixture for `EntityID` (catalog id); reset positions/feeds |
 | `INJECT_RAW_TRACKS` | Sensor sim activates `feedId` |
 | `INJECT_SIGNAL_REPORT` | sat-feed-sensor publishes cue |
 | `HVT_PHASE` | kill-chain-service sets phase |

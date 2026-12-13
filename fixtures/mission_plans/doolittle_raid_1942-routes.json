@@ -1,0 +1,266 @@
+{
+  "schema": "o-my.mission-plan.routes/v1",
+  "mission_plan_id": "MP-DOOLITTLE-1942",
+  "scenario_id": "OMY-DOOLITTLE-1942-01",
+  "scenario_name": "Doolittle Raid \u2014 planned strike routes",
+  "generated_at": "2026-12-12T00:00:00+00:00",
+  "uci": {
+    "route_topic": "uci.route",
+    "notes": "Planned routes for scenario orchestrator"
+  },
+  "summary": {
+    "route_count": 3,
+    "go": 3,
+    "nogo": 0
+  },
+  "tasks": [
+    {
+      "task_id": "STK-TOKYO-C",
+      "target_entity_id": "HVT-TOKYO-C",
+      "assigned_platform_id": "DOOL-B25-01",
+      "role": "STRIKE",
+      "priority": 1,
+      "lat": 35.68,
+      "lon": 139.76
+    },
+    {
+      "task_id": "STK-YOKO",
+      "target_entity_id": "HVT-YOKOSUKA",
+      "assigned_platform_id": "DOOL-B25-10",
+      "role": "STRIKE",
+      "priority": 1,
+      "lat": 35.29,
+      "lon": 139.67
+    },
+    {
+      "task_id": "STK-NAGOYA",
+      "target_entity_id": "HVT-NAGOYA",
+      "assigned_platform_id": "DOOL-B25-13",
+      "role": "STRIKE",
+      "priority": 2,
+      "lat": 35.18,
+      "lon": 136.9
+    }
+  ],
+  "routes": [
+    {
+      "aircraft_id": "DOOL-B25-01",
+      "callsign": "RAID01",
+      "aircraft_type": "B-25B",
+      "home_base_id": "CV-8",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-DOOL-B25-01",
+      "route_name": "RAID01-TOKYO-C",
+      "pattern": "transit",
+      "leg_minutes": 45,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "CV-8"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "STK-TOKYO-C"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "HORNET-LAUNCH",
+          "name": "HORNET-LAUNCH",
+          "kind": "waypoint",
+          "lat": 35.7167,
+          "lon": 153.4167,
+          "altitudeFeet": 200,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-PACIFIC",
+          "name": "IP-PACIFIC",
+          "kind": "waypoint",
+          "lat": 35.5,
+          "lon": 145.0,
+          "altitudeFeet": 1000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-TOKYO-C",
+          "name": "TGT-TOKYO-C",
+          "kind": "waypoint",
+          "lat": 35.68,
+          "lon": 139.76,
+          "altitudeFeet": 1500,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 32.0,
+          "lon": 130.0,
+          "altitudeFeet": 3000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 4,
+          "id": "CHINA-COAST",
+          "name": "CHINA-COAST",
+          "kind": "waypoint",
+          "lat": 29.5,
+          "lon": 122.0,
+          "altitudeFeet": 2000,
+          "associated_task_id": null
+        }
+      ]
+    },
+    {
+      "aircraft_id": "DOOL-B25-10",
+      "callsign": "RAID10",
+      "aircraft_type": "B-25B",
+      "home_base_id": "CV-8",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-DOOL-B25-10",
+      "route_name": "RAID10-YOKOSUKA",
+      "pattern": "transit",
+      "leg_minutes": 45,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "CV-8"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "STK-YOKO"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "HORNET-LAUNCH",
+          "name": "HORNET-LAUNCH",
+          "kind": "waypoint",
+          "lat": 35.7167,
+          "lon": 153.4167,
+          "altitudeFeet": 200,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-SOUTH",
+          "name": "IP-SOUTH",
+          "kind": "waypoint",
+          "lat": 35.2,
+          "lon": 145.0,
+          "altitudeFeet": 1000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-YOKOSUKA",
+          "name": "TGT-YOKOSUKA",
+          "kind": "waypoint",
+          "lat": 35.29,
+          "lon": 139.67,
+          "altitudeFeet": 1500,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 32.0,
+          "lon": 130.0,
+          "altitudeFeet": 3000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 4,
+          "id": "CHINA-COAST",
+          "name": "CHINA-COAST",
+          "kind": "waypoint",
+          "lat": 29.5,
+          "lon": 122.0,
+          "altitudeFeet": 2000,
+          "associated_task_id": null
+        }
+      ]
+    },
+    {
+      "aircraft_id": "DOOL-B25-13",
+      "callsign": "RAID13",
+      "aircraft_type": "B-25B",
+      "home_base_id": "CV-8",
+      "uci_topic": "uci.route",
+      "route_plan_id": "RP-DOOL-B25-13",
+      "route_name": "RAID13-NAGOYA",
+      "pattern": "transit",
+      "leg_minutes": 45,
+      "launch": {
+        "when": "on_aircraft_launch",
+        "publish": true,
+        "launch_base_id": "CV-8"
+      },
+      "status": "GO",
+      "assigned_task_ids": [
+        "STK-NAGOYA"
+      ],
+      "unsatisfied_task_ids": [],
+      "waypoints": [
+        {
+          "seq": 0,
+          "id": "HORNET-LAUNCH",
+          "name": "HORNET-LAUNCH",
+          "kind": "waypoint",
+          "lat": 35.7167,
+          "lon": 153.4167,
+          "altitudeFeet": 200,
+          "associated_task_id": null
+        },
+        {
+          "seq": 1,
+          "id": "IP-SW",
+          "name": "IP-SW",
+          "kind": "waypoint",
+          "lat": 34.8,
+          "lon": 142.0,
+          "altitudeFeet": 1000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 2,
+          "id": "TGT-NAGOYA",
+          "name": "TGT-NAGOYA",
+          "kind": "waypoint",
+          "lat": 35.18,
+          "lon": 136.9,
+          "altitudeFeet": 2000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 3,
+          "id": "EGRESS",
+          "name": "EGRESS",
+          "kind": "waypoint",
+          "lat": 31.0,
+          "lon": 128.0,
+          "altitudeFeet": 3000,
+          "associated_task_id": null
+        },
+        {
+          "seq": 4,
+          "id": "CHINA-COAST",
+          "name": "CHINA-COAST",
+          "kind": "waypoint",
+          "lat": 29.5,
+          "lon": 122.0,
+          "altitudeFeet": 2000,
+          "associated_task_id": null
+        }
+      ]
+    }
+  ]
+}

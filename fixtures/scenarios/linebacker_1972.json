@@ -1,0 +1,844 @@
+{
+  "scenarioId": "OMY-LINEBACKER-1972-01",
+  "name": "Operation Linebacker II \u2014 Hanoi / Haiphong (Dec 1972)",
+  "period": "1972-12-18 to 1972-12-29",
+  "description": "Linebacker II night B-52 cells against Hanoi/Haiphong with F-4 MiGCAP, F-105G Iron Hand, F-111 diversionary strikes, Navy A-6/A-7, KC-135 tankers, and EB-66 ECM. Playable cell-scale package representing the larger 11-day campaign.",
+  "bbox": {
+    "south": 12.0,
+    "north": 23.0,
+    "west": 100.0,
+    "east": 145.0,
+    "centerLat": 18.0,
+    "centerLon": 108.0
+  },
+  "maritimeBbox": {
+    "south": 16.0,
+    "north": 20.0,
+    "west": 106.0,
+    "east": 110.0,
+    "description": "Yankee Station / Gulf of Tonkin"
+  },
+  "coalitionPlatforms": [
+    {
+      "platformId": "SAC-B52-01",
+      "callsign": "BUFF01",
+      "type": "B-52D",
+      "role": "STRATEGIC_BOMBER",
+      "homeBase": "Andersen AFB",
+      "initialPosition": {
+        "lat": 17.0,
+        "lon": 120.0,
+        "altitudeFeet": 35000
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 85,
+      "weaponsRemaining": 24,
+      "route": {
+        "pattern": "transit",
+        "name": "CELL-A",
+        "altitudeFeet": 35000,
+        "speedKts": 420,
+        "legMinutes": 30,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 17.0,
+            "lon": 120.0,
+            "altitudeFeet": 30000,
+            "name": "CELL-ENTRY"
+          },
+          {
+            "lat": 20.0,
+            "lon": 108.0,
+            "altitudeFeet": 35000,
+            "name": "IP-RP6"
+          },
+          {
+            "lat": 21.03,
+            "lon": 105.85,
+            "altitudeFeet": 35000,
+            "name": "TGT-HANOI"
+          },
+          {
+            "lat": 18.0,
+            "lon": 112.0,
+            "altitudeFeet": 35000,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "SAC-B52-02",
+      "callsign": "BUFF02",
+      "type": "B-52D",
+      "role": "STRATEGIC_BOMBER",
+      "homeBase": "Andersen AFB",
+      "initialPosition": {
+        "lat": 17.1,
+        "lon": 120.2,
+        "altitudeFeet": 36000
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 84,
+      "weaponsRemaining": 24,
+      "route": {
+        "pattern": "transit",
+        "name": "CELL-B",
+        "altitudeFeet": 36000,
+        "speedKts": 420,
+        "legMinutes": 30,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 17.1,
+            "lon": 120.2,
+            "altitudeFeet": 30000,
+            "name": "CELL-ENTRY"
+          },
+          {
+            "lat": 20.2,
+            "lon": 108.5,
+            "altitudeFeet": 36000,
+            "name": "IP"
+          },
+          {
+            "lat": 20.86,
+            "lon": 106.68,
+            "altitudeFeet": 36000,
+            "name": "TGT-HAIPHONG"
+          },
+          {
+            "lat": 18.0,
+            "lon": 112.5,
+            "altitudeFeet": 35000,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "SAC-B52-03",
+      "callsign": "BUFF03",
+      "type": "B-52G",
+      "role": "STRATEGIC_BOMBER",
+      "homeBase": "Andersen AFB",
+      "initialPosition": {
+        "lat": 17.2,
+        "lon": 119.8,
+        "altitudeFeet": 34000
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 82,
+      "weaponsRemaining": 24,
+      "route": {
+        "pattern": "transit",
+        "name": "CELL-C",
+        "altitudeFeet": 34000,
+        "speedKts": 420,
+        "legMinutes": 32,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 17.2,
+            "lon": 119.8,
+            "altitudeFeet": 30000,
+            "name": "CELL-ENTRY"
+          },
+          {
+            "lat": 20.5,
+            "lon": 107.5,
+            "altitudeFeet": 34000,
+            "name": "IP"
+          },
+          {
+            "lat": 21.04,
+            "lon": 105.86,
+            "altitudeFeet": 34000,
+            "name": "TGT-DOUMER"
+          },
+          {
+            "lat": 18.5,
+            "lon": 111.0,
+            "altitudeFeet": 34000,
+            "name": "EGRESS"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "PACAF-F4-01",
+      "callsign": "GUNFIGHT01",
+      "type": "F-4E",
+      "role": "CAP",
+      "homeBase": "Udorn",
+      "initialPosition": {
+        "lat": 17.4,
+        "lon": 102.8,
+        "altitudeFeet": 25000
+      },
+      "capabilities": [
+        "CAP",
+        "AIR_SUPERIORITY"
+      ],
+      "initialFuelPercent": 70,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "cap_station",
+        "name": "MIGCAP",
+        "centerLat": 21.2,
+        "centerLon": 105.5,
+        "radiusNm": 40,
+        "altitudeFeet": 25000,
+        "speedKts": 450
+      }
+    },
+    {
+      "platformId": "PACAF-F4-02",
+      "callsign": "GUNFIGHT02",
+      "type": "F-4E",
+      "role": "ESCORT",
+      "homeBase": "Udorn",
+      "initialPosition": {
+        "lat": 17.45,
+        "lon": 102.85,
+        "altitudeFeet": 24000
+      },
+      "capabilities": [
+        "ESCORT",
+        "CAP"
+      ],
+      "initialFuelPercent": 68,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "cap_station",
+        "name": "ESCORT",
+        "centerLat": 20.9,
+        "centerLon": 106.0,
+        "radiusNm": 35,
+        "altitudeFeet": 24000,
+        "speedKts": 440
+      }
+    },
+    {
+      "platformId": "PACAF-F105-01",
+      "callsign": "WEASEL01",
+      "type": "F-105G",
+      "role": "SEAD",
+      "homeBase": "Korat",
+      "initialPosition": {
+        "lat": 14.95,
+        "lon": 102.08,
+        "altitudeFeet": 18000
+      },
+      "capabilities": [
+        "SEAD",
+        "STRIKE"
+      ],
+      "initialFuelPercent": 75,
+      "weaponsRemaining": 6,
+      "route": {
+        "pattern": "transit",
+        "name": "IRON-HAND",
+        "altitudeFeet": 18000,
+        "speedKts": 480,
+        "legMinutes": 20,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 14.95,
+            "lon": 102.08,
+            "altitudeFeet": 5000,
+            "name": "KORAT"
+          },
+          {
+            "lat": 20.0,
+            "lon": 104.5,
+            "altitudeFeet": 18000,
+            "name": "IP-SAM"
+          },
+          {
+            "lat": 21.1,
+            "lon": 105.7,
+            "altitudeFeet": 12000,
+            "name": "SAM-RING"
+          },
+          {
+            "lat": 18.0,
+            "lon": 103.0,
+            "altitudeFeet": 15000,
+            "name": "RTB"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "PACAF-F111-01",
+      "callsign": "AARDVARK01",
+      "type": "F-111A",
+      "role": "STRIKE",
+      "homeBase": "Takhli",
+      "initialPosition": {
+        "lat": 15.25,
+        "lon": 100.3,
+        "altitudeFeet": 20000
+      },
+      "capabilities": [
+        "STRIKE",
+        "NIGHT"
+      ],
+      "initialFuelPercent": 78,
+      "weaponsRemaining": 8,
+      "route": {
+        "pattern": "transit",
+        "name": "DIVERSION",
+        "altitudeFeet": 500,
+        "speedKts": 500,
+        "legMinutes": 18,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 15.25,
+            "lon": 100.3,
+            "altitudeFeet": 1000,
+            "name": "TAKHLI"
+          },
+          {
+            "lat": 20.5,
+            "lon": 105.0,
+            "altitudeFeet": 500,
+            "name": "IP-LOW"
+          },
+          {
+            "lat": 21.0,
+            "lon": 105.9,
+            "altitudeFeet": 500,
+            "name": "TGT-AIRFIELD"
+          },
+          {
+            "lat": 18.0,
+            "lon": 102.0,
+            "altitudeFeet": 10000,
+            "name": "RTB"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "USN-A6-01",
+      "callsign": "INTRUDER01",
+      "type": "A-6A",
+      "role": "STRIKE",
+      "homeBase": "CVN Yankee Station",
+      "initialPosition": {
+        "lat": 17.5,
+        "lon": 108.5,
+        "altitudeFeet": 15000
+      },
+      "capabilities": [
+        "STRIKE",
+        "NIGHT"
+      ],
+      "initialFuelPercent": 72,
+      "weaponsRemaining": 10,
+      "route": {
+        "pattern": "transit",
+        "name": "NIGHT-STRIKE",
+        "altitudeFeet": 15000,
+        "speedKts": 420,
+        "legMinutes": 18,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 17.5,
+            "lon": 108.5,
+            "altitudeFeet": 500,
+            "name": "YANKEE"
+          },
+          {
+            "lat": 20.5,
+            "lon": 107.0,
+            "altitudeFeet": 12000,
+            "name": "IP"
+          },
+          {
+            "lat": 20.86,
+            "lon": 106.68,
+            "altitudeFeet": 8000,
+            "name": "TGT-PORT"
+          },
+          {
+            "lat": 18.0,
+            "lon": 109.0,
+            "altitudeFeet": 10000,
+            "name": "RTB"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "USN-A7-01",
+      "callsign": "CORSAIR01",
+      "type": "A-7E",
+      "role": "STRIKE",
+      "homeBase": "CVN Yankee Station",
+      "initialPosition": {
+        "lat": 17.6,
+        "lon": 108.6,
+        "altitudeFeet": 14000
+      },
+      "capabilities": [
+        "STRIKE",
+        "SEAD"
+      ],
+      "initialFuelPercent": 70,
+      "weaponsRemaining": 8,
+      "route": {
+        "pattern": "transit",
+        "name": "DAY-STRIKE",
+        "altitudeFeet": 14000,
+        "speedKts": 400,
+        "legMinutes": 18,
+        "loop": false,
+        "waypoints": [
+          {
+            "lat": 17.6,
+            "lon": 108.6,
+            "altitudeFeet": 500,
+            "name": "YANKEE"
+          },
+          {
+            "lat": 20.3,
+            "lon": 106.5,
+            "altitudeFeet": 14000,
+            "name": "IP"
+          },
+          {
+            "lat": 20.9,
+            "lon": 106.7,
+            "altitudeFeet": 10000,
+            "name": "TGT-HAIPHONG"
+          },
+          {
+            "lat": 18.0,
+            "lon": 109.0,
+            "altitudeFeet": 10000,
+            "name": "RTB"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "PACAF-KC135-01",
+      "callsign": "TEXACO01",
+      "type": "KC-135A",
+      "role": "TANKER",
+      "homeBase": "U-Tapao",
+      "initialPosition": {
+        "lat": 12.68,
+        "lon": 101.0,
+        "altitudeFeet": 28000
+      },
+      "capabilities": [
+        "TANKER"
+      ],
+      "initialFuelPercent": 90,
+      "weaponsRemaining": 0,
+      "orbit": {
+        "lat": 16.5,
+        "lon": 108.0,
+        "radiusNm": 40,
+        "altitudeFeet": 28000
+      }
+    },
+    {
+      "platformId": "PACAF-EB66-01",
+      "callsign": "JAMMER01",
+      "type": "EB-66",
+      "role": "ECM",
+      "homeBase": "Korat",
+      "initialPosition": {
+        "lat": 15.0,
+        "lon": 102.1,
+        "altitudeFeet": 30000
+      },
+      "capabilities": [
+        "ECM",
+        "ISR"
+      ],
+      "initialFuelPercent": 80,
+      "weaponsRemaining": 0,
+      "route": {
+        "pattern": "orbit",
+        "name": "JAM-ORBIT",
+        "centerLat": 20.0,
+        "centerLon": 105.0,
+        "radiusNm": 50,
+        "altitudeFeet": 30000,
+        "speedKts": 380
+      }
+    }
+  ],
+  "threatPlatforms": [
+    {
+      "platformId": "VPAF-MIG21-01",
+      "callsign": "FISHBED01",
+      "type": "MiG-21",
+      "role": "INTERCEPT",
+      "homeBase": "Phuc Yen",
+      "initialPosition": {
+        "lat": 21.22,
+        "lon": 105.81,
+        "altitudeFeet": 20000
+      },
+      "capabilities": [
+        "INTERCEPT"
+      ],
+      "initialFuelPercent": 70,
+      "weaponsRemaining": 2
+    },
+    {
+      "platformId": "VPAF-MIG21-02",
+      "callsign": "FISHBED02",
+      "type": "MiG-21",
+      "role": "INTERCEPT",
+      "homeBase": "Gia Lam",
+      "initialPosition": {
+        "lat": 21.04,
+        "lon": 105.89,
+        "altitudeFeet": 18000
+      },
+      "capabilities": [
+        "INTERCEPT"
+      ],
+      "initialFuelPercent": 65,
+      "weaponsRemaining": 2
+    }
+  ],
+  "highValueTargets": [
+    {
+      "entityId": "HVT-HANOI-RR",
+      "name": "Hanoi rail / power complex",
+      "type": "INFRASTRUCTURE",
+      "lat": 21.03,
+      "lon": 105.85,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-DOUMER",
+      "name": "Paul Doumer Bridge",
+      "type": "BRIDGE",
+      "lat": 21.04,
+      "lon": 105.86,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-HAIPHONG",
+      "name": "Haiphong port / storage",
+      "type": "PORT",
+      "lat": 20.86,
+      "lon": 106.68,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-SAM-RING",
+      "name": "Hanoi SA-2 ring",
+      "type": "SAM",
+      "lat": 21.1,
+      "lon": 105.7,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-PHUCYEN",
+      "name": "Phuc Yen airfield",
+      "type": "AIRFIELD",
+      "lat": 21.22,
+      "lon": 105.81,
+      "priority": 2
+    }
+  ],
+  "navalContacts": [
+    {
+      "contactId": "CVN-YANKEE",
+      "mmsi": "369970020",
+      "affiliation": "FRIENDLY",
+      "type": "CVN",
+      "lat": 17.55,
+      "lon": 108.55
+    },
+    {
+      "contactId": "NVN-PATROL-01",
+      "mmsi": "574000001",
+      "affiliation": "OPFOR",
+      "type": "Patrol",
+      "lat": 20.7,
+      "lon": 107.2
+    }
+  ],
+  "satelliteCues": [
+    {
+      "cueId": "SAT-SIGINT-SA2-01",
+      "sourceFeed": "SAT_SIGINT",
+      "entityHint": "HVT-SAM-RING",
+      "geo": {
+        "lat": 21.1,
+        "lon": 105.7,
+        "semiMajorNm": 4,
+        "semiMinorNm": 3,
+        "orientationDeg": 0
+      },
+      "confidence": 0.85,
+      "emitterOrTargetType": "SA-2",
+      "simOffsetMinutes": 10,
+      "validityMinutes": 40,
+      "narrative": "SA-2 Fan Song emitter cue"
+    },
+    {
+      "cueId": "SAT-IMINT-HANOI-01",
+      "sourceFeed": "SAT_IMINT",
+      "entityHint": "HVT-HANOI-RR",
+      "geo": {
+        "lat": 21.03,
+        "lon": 105.85,
+        "semiMajorNm": 2,
+        "semiMinorNm": 1.5,
+        "orientationDeg": 45
+      },
+      "confidence": 0.8,
+      "emitterOrTargetType": "INFRASTRUCTURE",
+      "simOffsetMinutes": 15,
+      "validityMinutes": 60,
+      "narrative": "Hanoi target folder"
+    }
+  ],
+  "sensorFeeds": [
+    {
+      "feedId": "ADS-TANKER",
+      "type": "ADS_B",
+      "description": "Tanker / support tracks",
+      "supplemental": true,
+      "threatPictureRole": "FRIENDLY_AIR_SUPPORT"
+    },
+    {
+      "feedId": "LINK16-RP6",
+      "type": "LINK16",
+      "description": "MiGCAP / strike package picture",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_AIR_PRIMARY",
+      "targets": [
+        "PACAF-F4-01",
+        "PACAF-F4-02",
+        "VPAF-MIG21-01",
+        "VPAF-MIG21-02",
+        "SAC-B52-01"
+      ]
+    },
+    {
+      "feedId": "AIS-TONKIN",
+      "type": "AIS",
+      "description": "Yankee Station surface picture",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_SURFACE",
+      "targets": [
+        "CVN-YANKEE",
+        "NVN-PATROL-01"
+      ]
+    },
+    {
+      "feedId": "SAT-SIGINT",
+      "type": "SAT_SIGINT",
+      "description": "SA-2 / GCI emitters",
+      "supplemental": true,
+      "threatPictureRole": "FIND_CUE",
+      "cues": [
+        "SAT-SIGINT-SA2-01"
+      ]
+    },
+    {
+      "feedId": "SAT-IMINT",
+      "type": "SAT_IMINT",
+      "description": "Hanoi / Haiphong imagery",
+      "supplemental": true,
+      "threatPictureRole": "FIND_FIX_CUE",
+      "cues": [
+        "SAT-IMINT-HANOI-01"
+      ]
+    },
+    {
+      "feedId": "MTI-RP6",
+      "type": "GROUND_MTI",
+      "description": "Logistics movers",
+      "supplemental": true,
+      "targets": [
+        "HVT-HANOI-RR",
+        "HVT-HAIPHONG"
+      ]
+    },
+    {
+      "feedId": "AWACS-REDCROWN",
+      "type": "AIR_SURVEILLANCE",
+      "description": "Red Crown / College Eye stand-in",
+      "supplemental": true,
+      "sourcePlatformId": "PACAF-F4-01",
+      "targets": [
+        "VPAF-MIG21-01",
+        "SAC-B52-01",
+        "SAC-B52-02"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "simOffsetMinutes": 0,
+      "event": "SCENARIO_START",
+      "narrative": "Night One: B-52 cells inbound to RP-6; Iron Hand and MiGCAP on station"
+    },
+    {
+      "simOffsetMinutes": 0,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "LINK16-RP6",
+      "narrative": "Package tracks live"
+    },
+    {
+      "simOffsetMinutes": 3,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AWACS-REDCROWN",
+      "narrative": "Air surveillance picture"
+    },
+    {
+      "simOffsetMinutes": 5,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AIS-TONKIN",
+      "narrative": "Yankee Station AIS"
+    },
+    {
+      "simOffsetMinutes": 10,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-SIGINT",
+      "cueId": "SAT-SIGINT-SA2-01",
+      "narrative": "SA-2 Fan Song radiating"
+    },
+    {
+      "simOffsetMinutes": 12,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-SAM-RING",
+      "role": "SEAD",
+      "priority": 1,
+      "narrative": "Iron Hand push"
+    },
+    {
+      "simOffsetMinutes": 15,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-IMINT",
+      "cueId": "SAT-IMINT-HANOI-01",
+      "narrative": "Hanoi folder"
+    },
+    {
+      "simOffsetMinutes": 20,
+      "event": "BANDIT_SCRAMBLE",
+      "platformId": "VPAF-MIG21-01",
+      "narrative": "MiG-21 scramble from Phuc Yen"
+    },
+    {
+      "simOffsetMinutes": 25,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-HANOI-RR",
+      "role": "STRIKE",
+      "priority": 1,
+      "narrative": "Cell A bombs Hanoi"
+    },
+    {
+      "simOffsetMinutes": 30,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-HANOI-RR",
+      "phase": "Engage",
+      "narrative": "B-52 release (sim)"
+    },
+    {
+      "simOffsetMinutes": 35,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-HAIPHONG",
+      "role": "STRIKE",
+      "priority": 1,
+      "narrative": "Cell B / Navy on Haiphong"
+    },
+    {
+      "simOffsetMinutes": 45,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-SAM-RING",
+      "phase": "Assess",
+      "narrative": "SAM sites suppressed (sim)"
+    }
+  ],
+  "taskAllocationDefaults": {
+    "maxAssignDistanceNm": 400,
+    "weights": {
+      "distance": 1.0,
+      "capabilityGap": 50.0,
+      "fuelPenalty": 25.0,
+      "busyPenalty": 15.0,
+      "weaponsPenalty": 20.0
+    }
+  },
+  "correlationDefaults": {
+    "positionGateNm": 6.0,
+    "headingGateDeg": 35,
+    "altitudeGateFt": 2500,
+    "surfaceGateNm": 2.5,
+    "signalCueAssociationNm": 4.0,
+    "spawnThreshold": 12.0,
+    "mergeThreshold": 8.0,
+    "link16AwacsMergeBoost": 2.0,
+    "aisMtiSurfaceMergeBoost": 1.5
+  },
+  "demoScale": {
+    "enabled": true,
+    "airTracks": 120,
+    "aisContacts": 20,
+    "mtiContacts": 40,
+    "priorityTargets": 30
+  },
+  "airTaskingOrder": [
+    {
+      "taskKind": "SEAD",
+      "entityId": "HVT-SAM-RING",
+      "role": "SEAD",
+      "priority": 1,
+      "assignedPlatformId": "PACAF-F105-01",
+      "notes": "Iron Hand"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-HANOI-RR",
+      "role": "STRIKE",
+      "priority": 1,
+      "assignedPlatformId": "SAC-B52-01",
+      "notes": "Cell A Hanoi"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-HAIPHONG",
+      "role": "STRIKE",
+      "priority": 1,
+      "assignedPlatformId": "SAC-B52-02",
+      "notes": "Cell B Haiphong"
+    },
+    {
+      "taskKind": "CAP",
+      "entityId": "HVT-PHUCYEN",
+      "role": "CAP",
+      "priority": 2,
+      "assignedPlatformId": "PACAF-F4-01",
+      "notes": "MiGCAP"
+    }
+  ]
+}

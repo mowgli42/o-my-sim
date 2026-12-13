@@ -48,7 +48,15 @@ class SensorSimRuntime:
                         self._on_clock(self.sim_minutes)
             elif topic == TOPIC_SCENARIO_EVENT:
                 ev = parse_scenario_event_xml(xml_body)
-                if ev.event_type == "INJECT_RAW_TRACKS" and ev.feed_id:
+                if ev.event_type == "SCENARIO_LOAD" and (ev.entity_id or ev.narrative):
+                    slug = ev.entity_id or ev.narrative
+                    with self._lock:
+                        self.scenario = load_scenario(slug)
+                        self.positions = init_positions(self.scenario)
+                        self.sim_minutes = 0.0
+                        self.active_feeds = set(self._feed_filter or ())
+                    logger.info("Scenario reloaded: %s", slug)
+                elif ev.event_type == "INJECT_RAW_TRACKS" and ev.feed_id:
                     if self._feed_filter is None or ev.feed_id in self._feed_filter:
                         self.active_feeds.add(ev.feed_id)
                         logger.info("Feed activated: %s", ev.feed_id)

@@ -61,7 +61,7 @@ No dedicated lint script in this repo; rely on `./scripts/run-tests.sh`.
 |-------------|--------|
 | **Publisher** service (`services/*-sensor/`, `scenario-director/`, `platform-status-sim/`, `commlink-status/`) | `./scripts/run-tests.sh`; targeted single-file unittest (same `PYTHONPATH` as Commands); optional `./scripts/run-publishers-stack.sh` smoke |
 | **UCI topic / message** (`gw_messages.py`, `topics.py`, XML payloads) | `./scripts/run-tests.sh`; grep `packages/uci_common/src/uci_common/topics.py`; update `docs/o-my-uci-service-lifecycle-and-interop-spec.md` |
-| **Scenario / fixture** (`fixtures/scenarios/`, golden, OMS YAML) | `python3 scripts/validate-scenario.py`; tests such as `tests/test_scenario_director.py`, `tests/test_mission_plan_ingest.py` |
+| **Scenario / fixture** (`fixtures/scenarios/` + `catalog.json`, mission plans, golden, OMS YAML) | `python3 scripts/validate-scenario.py`; `tests/test_scenario_catalog.py`, `tests/test_scenario_director.py`; load via `OMS_SCENARIO` / `POST /api/scenarios/{id}/load` |
 | **Redis bus** ingest, replay, golden sequences | `./scripts/run-tests.sh` (`REDIS_URL` defaults to `memory://` in `run-tests.sh`); integration: `REDIS_URL=redis://127.0.0.1:6379/0` + single-file unittest for `tests.test_golden_bus_replay` when Redis is up |
 | **Docker / compose** | `docker compose -f docker-compose.publishers.yml up --build` or `./scripts/run-publishers-stack.sh` |
 | **OpenSpec / Gherkin / beads** | Read `openspec/` and `features/`; track implementation with `bd` (`.beads/`), not duplicated prose in this file |
@@ -76,7 +76,7 @@ No dedicated lint script in this repo; rely on `./scripts/run-tests.sh`.
 | UCI topic lifecycle (Tier B) | `docs/o-my-uci-service-lifecycle-and-interop-spec.md` |
 | Message ↔ code map | `docs/OMS-UCI-MESSAGE-INVENTORY.md` |
 | Test coverage by service | `docs/TESTING_MATRIX.md` |
-| Operator narrative & runbooks | `README.md`, `docs/GULF_WAR_MICROSERVICES.md`, `docs/OMS-UCI-SIM-ROADMAP.md` |
+| Operator narrative & runbooks | `README.md`, `docs/GULF_WAR_MICROSERVICES.md`, `docs/OMS-UCI-SIM-ROADMAP.md`, `docs/SCENARIO-ORCHESTRATOR.md` |
 
 Do not copy OpenSpec or Gherkin into `AGENTS.md`; link and align code with them.
 
@@ -88,7 +88,9 @@ Do not copy OpenSpec or Gherkin into `AGENTS.md`; link and align code with them.
 
 **Legacy processing** — sim-side `entity-correlator`, `task-allocator`, `kill-chain-service`, etc. under `services/`; `docker-compose.gulfwar.yml` is **unsupported** here (still references removed `services/battlespace-display/` — repair tracked separately).
 
-**Gulf scenario** — fixtures under `fixtures/scenarios/` (e.g. `gulf_war_1991`); director timeline drives feed activation and injected tracks.
+**Scenario catalog** — `fixtures/scenarios/catalog.json` lists ready campaigns (Doolittle, D-Day/Neptune, Linebacker II, Gulf War) and planned follow-ons; each ready row has aircraft/timeline fixture + `fixtures/mission_plans/*-routes.json`. Director timeline drives feed activation; see `docs/SCENARIO-ORCHESTRATOR.md`.
+
+**Gulf scenario** — default catalog entry `gulf_war_1991`; director timeline drives feed activation and injected tracks.
 
 **Cross-stack** — shared Redis with **o-my** fusion/tasking; operator display in **battlespace-manager**, not here.
 

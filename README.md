@@ -8,7 +8,7 @@ Simulation tools split out from [`o-my`](https://github.com/mowgli42/o-my). **Te
 
 | Capability | What it does | Key paths |
 |------------|--------------|-----------|
-| **Scenario director** | Timeline events, feed activation, narrative | `gulfwar_sim/director.py`, `fixtures/scenarios/` |
+| **Scenario director** | Multi-scenario catalog, timeline, feed activation | `gulfwar_sim/director.py`, `fixtures/scenarios/catalog.json`, [SCENARIO-ORCHESTRATOR.md](docs/SCENARIO-ORCHESTRATOR.md) |
 | **Synthetic sensors** | Link-16, AWACS, AIS, MTI, SAT SIGINT/IMINT | `gulfwar_sim/feeds.py`, `services/*-sensor/` |
 | **Ground truth vs sensed** | Exact platform routes internally; noisy tracks on the bus | `platform_routes.py`, feed simulators |
 | **Entity correlation** | Fuse raw tracks + signals → stable entities | `correlation.py`, `entity-correlator/` |
@@ -176,7 +176,7 @@ bd ready                           # next beads task (Phase 1+)
 
 | Area | Paths |
 |------|-------|
-| Scenario fixtures | `fixtures/scenarios/`, `fixtures/golden/`, `fixtures/oms_uci_sim/` |
+| Scenario fixtures | `fixtures/scenarios/` (+ catalog), `fixtures/mission_plans/`, `fixtures/golden/`, `fixtures/oms_uci_sim/` |
 | Shared UCI package | `packages/uci_common/` |
 | Retribution / UCI sim *(WIP)* | `packages/oms_uci_sim/` |
 | Sensor simulators | `services/*-sensor/`, `services/*-tracker/`, `platform-status-sim/` |

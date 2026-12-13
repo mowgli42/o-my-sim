@@ -90,6 +90,20 @@ The director SHALL tick simulated time and publish `uci.scenario.clock`. Timelin
 - **THEN** `uci.scenario.clock` advances
 - **AND** Link-16 is among active feeds after its inject event
 
+### Requirement: Multi-scenario orchestrator catalog
+
+`fixtures/scenarios/catalog.json` SHALL list selectable campaigns. Ready rows SHALL point at a scenario fixture and an `o-my.mission-plan.routes/v1` mission plan. `scenario-director` SHALL expose `GET /api/scenarios` and `POST /api/scenarios/{id}/load`. Load SHALL reset the clock and publish `uci.scenario.event` with `EventType=SCENARIO_LOAD` so sensor runtimes reload platforms and routes. Default remains `gulf_war_1991` unless `OMS_SCENARIO` / `SCENARIO_ID` is set.
+
+#### Scenario: Operator selects Linebacker
+
+- **GIVEN** the catalog includes `linebacker_1972` as ready
+- **WHEN** the operator loads that id
+- **THEN** status reports the Linebacker scenario
+- **AND** coalition platforms include B-52 and F-105G
+- **AND** a linked mission plan file resolves
+
+Authoring guide: `docs/SCENARIO-ORCHESTRATOR.md`. Gherkin: `features/scenario-orchestrator.feature`.
+
 ### Requirement: One sensor topic per feed kind
 
 Link-16, AWACS, AIS, and MTI SHALL publish `uci.raw.track`. SAT SHALL publish `uci.signal.report`. Sensors SHALL honor director feed enablement (no publish while the feed is off).

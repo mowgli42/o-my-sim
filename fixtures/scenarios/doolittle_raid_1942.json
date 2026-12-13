@@ -1,0 +1,1317 @@
+{
+  "scenarioId": "OMY-DOOLITTLE-1942-01",
+  "name": "Doolittle Raid \u2014 Tokyo (18 Apr 1942)",
+  "period": "1942-04-18",
+  "description": "Task Force 16 launches 16 B-25B Mitchells from USS Hornet ~650 nm east of Tokyo. Planned: low-level strike on Tokyo/Nagoya/Osaka, then China-coast egress. Scale: full 16-aircraft strike package + TF-16 carriers.",
+  "bbox": {
+    "south": 28.0,
+    "north": 40.0,
+    "west": 120.0,
+    "east": 160.0,
+    "centerLat": 35.5,
+    "centerLon": 140.0
+  },
+  "maritimeBbox": {
+    "south": 34.0,
+    "north": 38.0,
+    "west": 150.0,
+    "east": 156.0,
+    "description": "TF-16 launch box"
+  },
+  "coalitionPlatforms": [
+    {
+      "platformId": "TF16-HORNET",
+      "callsign": "HORNET",
+      "type": "CV-8",
+      "role": "CARRIER",
+      "homeBase": "TF-16",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 0
+      },
+      "capabilities": [
+        "LAUNCH_PLATFORM",
+        "C2"
+      ],
+      "initialFuelPercent": 100,
+      "weaponsRemaining": 0,
+      "route": {
+        "pattern": "station",
+        "name": "LAUNCH-POINT",
+        "centerLat": 35.7167,
+        "centerLon": 153.4167,
+        "altitudeFeet": 0
+      }
+    },
+    {
+      "platformId": "TF16-ENTERPRISE",
+      "callsign": "ENTERPRISE",
+      "type": "CV-6",
+      "role": "CARRIER_ESCORT",
+      "homeBase": "TF-16",
+      "initialPosition": {
+        "lat": 35.7,
+        "lon": 153.5,
+        "altitudeFeet": 0
+      },
+      "capabilities": [
+        "CAP_CONTROL",
+        "C2"
+      ],
+      "initialFuelPercent": 100,
+      "weaponsRemaining": 0
+    },
+    {
+      "platformId": "DOOL-B25-01",
+      "callsign": "RAID01",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID01-TOKYO",
+        "altitudeFeet": 1500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 0,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.75,
+            "lon": 139.77,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-02",
+      "callsign": "RAID02",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID02-TOKYO",
+        "altitudeFeet": 1500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 3,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.75,
+            "lon": 139.77,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-03",
+      "callsign": "RAID03",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID03-TOKYO",
+        "altitudeFeet": 1500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 6,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.75,
+            "lon": 139.77,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-04",
+      "callsign": "RAID04",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID04-TOKYO",
+        "altitudeFeet": 1500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 9,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.68,
+            "lon": 139.76,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-05",
+      "callsign": "RAID05",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID05-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 12,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.68,
+            "lon": 139.76,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-06",
+      "callsign": "RAID06",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID06-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 15,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.68,
+            "lon": 139.76,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-07",
+      "callsign": "RAID07",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID07-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 18,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.62,
+            "lon": 139.78,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-08",
+      "callsign": "RAID08",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID08-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 21,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.62,
+            "lon": 139.78,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-09",
+      "callsign": "RAID09",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID09-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 24,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.62,
+            "lon": 139.78,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-10",
+      "callsign": "RAID10",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID10-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 27,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.29,
+            "lon": 139.67,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-11",
+      "callsign": "RAID11",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID11-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 30,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.29,
+            "lon": 139.67,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-12",
+      "callsign": "RAID12",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID12-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 33,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.29,
+            "lon": 139.67,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-13",
+      "callsign": "RAID13",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID13-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 36,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.18,
+            "lon": 136.9,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-14",
+      "callsign": "RAID14",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID14-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 39,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 35.18,
+            "lon": 136.9,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-15",
+      "callsign": "RAID15",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID15-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 42,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 34.69,
+            "lon": 135.5,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    },
+    {
+      "platformId": "DOOL-B25-16",
+      "callsign": "RAID16",
+      "type": "B-25B",
+      "role": "STRIKE",
+      "homeBase": "USS Hornet",
+      "initialPosition": {
+        "lat": 35.7167,
+        "lon": 153.4167,
+        "altitudeFeet": 200
+      },
+      "capabilities": [
+        "STRIKE",
+        "BOMBER"
+      ],
+      "initialFuelPercent": 95,
+      "weaponsRemaining": 4,
+      "route": {
+        "pattern": "transit",
+        "name": "RAID16-TOKYO",
+        "altitudeFeet": 2500,
+        "speedKts": 170,
+        "legMinutes": 45,
+        "loop": false,
+        "startSimMinutes": 45,
+        "waypoints": [
+          {
+            "lat": 35.7167,
+            "lon": 153.4167,
+            "altitudeFeet": 200,
+            "name": "HORNET-LAUNCH"
+          },
+          {
+            "lat": 35.5,
+            "lon": 145.0,
+            "altitudeFeet": 1000,
+            "name": "IP-PACIFIC"
+          },
+          {
+            "lat": 34.69,
+            "lon": 135.2,
+            "altitudeFeet": 1500,
+            "name": "TGT"
+          },
+          {
+            "lat": 32.0,
+            "lon": 130.0,
+            "altitudeFeet": 3000,
+            "name": "EGRESS-KYUSHU"
+          },
+          {
+            "lat": 29.5,
+            "lon": 122.0,
+            "altitudeFeet": 2000,
+            "name": "CHINA-COAST"
+          }
+        ]
+      }
+    }
+  ],
+  "threatPlatforms": [
+    {
+      "platformId": "IJN-PATROL-01",
+      "callsign": "PICKET1",
+      "type": "Patrol Craft",
+      "role": "PICKET",
+      "homeBase": "Home Islands",
+      "initialPosition": {
+        "lat": 35.4,
+        "lon": 152.8,
+        "altitudeFeet": 0
+      },
+      "capabilities": [
+        "SURFACE"
+      ],
+      "initialFuelPercent": 100,
+      "weaponsRemaining": 0
+    }
+  ],
+  "highValueTargets": [
+    {
+      "entityId": "HVT-TOKYO-N",
+      "name": "Northern Tokyo industrial",
+      "type": "INDUSTRIAL",
+      "lat": 35.75,
+      "lon": 139.77,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-TOKYO-C",
+      "name": "Central Tokyo",
+      "type": "INDUSTRIAL",
+      "lat": 35.68,
+      "lon": 139.76,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-TOKYO-S",
+      "name": "Southern Tokyo / Bay",
+      "type": "INDUSTRIAL",
+      "lat": 35.62,
+      "lon": 139.78,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-YOKOSUKA",
+      "name": "Yokosuka Navy Yard",
+      "type": "NAVAL_YARD",
+      "lat": 35.29,
+      "lon": 139.67,
+      "priority": 1
+    },
+    {
+      "entityId": "HVT-NAGOYA",
+      "name": "Nagoya industrial",
+      "type": "INDUSTRIAL",
+      "lat": 35.18,
+      "lon": 136.9,
+      "priority": 2
+    }
+  ],
+  "navalContacts": [
+    {
+      "contactId": "IJN-PATROL-01",
+      "mmsi": "431000001",
+      "affiliation": "OPFOR",
+      "type": "Patrol",
+      "lat": 35.4,
+      "lon": 152.8
+    },
+    {
+      "contactId": "TF16-HORNET",
+      "mmsi": "369970001",
+      "affiliation": "FRIENDLY",
+      "type": "CV",
+      "lat": 35.7167,
+      "lon": 153.4167
+    }
+  ],
+  "satelliteCues": [
+    {
+      "cueId": "RECON-TOKYO-01",
+      "sourceFeed": "SAT_IMINT",
+      "entityHint": "HVT-TOKYO-C",
+      "geo": {
+        "lat": 35.68,
+        "lon": 139.76,
+        "semiMajorNm": 5,
+        "semiMinorNm": 3,
+        "orientationDeg": 0
+      },
+      "confidence": 0.7,
+      "emitterOrTargetType": "INDUSTRIAL",
+      "simOffsetMinutes": 40,
+      "validityMinutes": 60,
+      "narrative": "Pre-raid target folder (stand-in IMINT)"
+    },
+    {
+      "cueId": "RECON-YOKO-01",
+      "sourceFeed": "SAT_IMINT",
+      "entityHint": "HVT-YOKOSUKA",
+      "geo": {
+        "lat": 35.29,
+        "lon": 139.67,
+        "semiMajorNm": 3,
+        "semiMinorNm": 2,
+        "orientationDeg": 20
+      },
+      "confidence": 0.75,
+      "emitterOrTargetType": "NAVAL_YARD",
+      "simOffsetMinutes": 40,
+      "validityMinutes": 60,
+      "narrative": "Yokosuka yard folder"
+    }
+  ],
+  "sensorFeeds": [
+    {
+      "feedId": "ADS-TF16",
+      "type": "ADS_B",
+      "description": "Friendly air / CAP stand-in",
+      "supplemental": true,
+      "threatPictureRole": "FRIENDLY_AIR_SUPPORT"
+    },
+    {
+      "feedId": "LINK16-RAID",
+      "type": "LINK16",
+      "description": "Strike package track picture (era stand-in)",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_AIR_PRIMARY",
+      "targets": [
+        "DOOL-B25-01",
+        "DOOL-B25-02",
+        "DOOL-B25-03",
+        "DOOL-B25-04",
+        "DOOL-B25-05",
+        "DOOL-B25-06",
+        "DOOL-B25-07",
+        "DOOL-B25-08"
+      ]
+    },
+    {
+      "feedId": "AIS-PAC",
+      "type": "AIS",
+      "description": "TF-16 and picket surface picture",
+      "supplemental": true,
+      "threatPictureRole": "THREAT_SURFACE",
+      "targets": [
+        "IJN-PATROL-01",
+        "TF16-HORNET"
+      ]
+    },
+    {
+      "feedId": "SAT-SIGINT",
+      "type": "SAT_SIGINT",
+      "description": "Picket / coastwatch stand-in",
+      "supplemental": true,
+      "threatPictureRole": "FIND_CUE",
+      "cues": []
+    },
+    {
+      "feedId": "SAT-IMINT",
+      "type": "SAT_IMINT",
+      "description": "Target folder imagery stand-in",
+      "supplemental": true,
+      "threatPictureRole": "FIND_FIX_CUE",
+      "cues": [
+        "RECON-TOKYO-01",
+        "RECON-YOKO-01"
+      ]
+    },
+    {
+      "feedId": "MTI-COAST",
+      "type": "GROUND_MTI",
+      "description": "Coastal activity (sparse)",
+      "supplemental": true,
+      "targets": [
+        "HVT-YOKOSUKA"
+      ]
+    },
+    {
+      "feedId": "AWACS-TF16",
+      "type": "AIR_SURVEILLANCE",
+      "description": "Enterprise CAP / early-warning stand-in",
+      "supplemental": true,
+      "sourcePlatformId": "TF16-ENTERPRISE",
+      "targets": [
+        "DOOL-B25-01",
+        "IJN-PATROL-01"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "simOffsetMinutes": 0,
+      "event": "SCENARIO_START",
+      "narrative": "Early launch ordered after picket contact \u2014 B-25s spotted for takeoff"
+    },
+    {
+      "simOffsetMinutes": 0,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AIS-PAC",
+      "narrative": "Surface picture: Hornet launch box + picket"
+    },
+    {
+      "simOffsetMinutes": 1,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "LINK16-RAID",
+      "narrative": "Strike package airborne tracks"
+    },
+    {
+      "simOffsetMinutes": 5,
+      "event": "INJECT_RAW_TRACKS",
+      "feedId": "AWACS-TF16",
+      "narrative": "Enterprise air picture"
+    },
+    {
+      "simOffsetMinutes": 40,
+      "event": "INJECT_SIGNAL_REPORT",
+      "feedId": "SAT-IMINT",
+      "cueId": "RECON-TOKYO-01",
+      "narrative": "Tokyo target folder active"
+    },
+    {
+      "simOffsetMinutes": 90,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-TOKYO-C",
+      "role": "STRIKE",
+      "priority": 1,
+      "narrative": "Lead element commits on central Tokyo"
+    },
+    {
+      "simOffsetMinutes": 100,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-TOKYO-C",
+      "phase": "Engage",
+      "narrative": "Bombs away (sim)"
+    },
+    {
+      "simOffsetMinutes": 110,
+      "event": "TASK_REQUEST",
+      "entityId": "HVT-YOKOSUKA",
+      "role": "STRIKE",
+      "priority": 1,
+      "narrative": "Navy yard package"
+    },
+    {
+      "simOffsetMinutes": 130,
+      "event": "HVT_PHASE",
+      "entityId": "HVT-TOKYO-C",
+      "phase": "Assess",
+      "narrative": "Egress toward China coast"
+    }
+  ],
+  "taskAllocationDefaults": {
+    "maxAssignDistanceNm": 800,
+    "weights": {
+      "distance": 1.0,
+      "capabilityGap": 50.0,
+      "fuelPenalty": 30.0,
+      "busyPenalty": 15.0,
+      "weaponsPenalty": 10.0
+    }
+  },
+  "correlationDefaults": {
+    "positionGateNm": 8.0,
+    "headingGateDeg": 40,
+    "altitudeGateFt": 3000,
+    "surfaceGateNm": 3.0,
+    "signalCueAssociationNm": 5.0,
+    "spawnThreshold": 12.0,
+    "mergeThreshold": 8.0,
+    "link16AwacsMergeBoost": 2.0,
+    "aisMtiSurfaceMergeBoost": 1.5
+  },
+  "demoScale": {
+    "enabled": true,
+    "airTracks": 24,
+    "aisContacts": 8,
+    "mtiContacts": 4,
+    "priorityTargets": 5
+  },
+  "airTaskingOrder": [
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-TOKYO-C",
+      "role": "STRIKE",
+      "priority": 1,
+      "assignedPlatformId": "DOOL-B25-01",
+      "notes": "Crew 1 \u2014 Doolittle lead"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-YOKOSUKA",
+      "role": "STRIKE",
+      "priority": 1,
+      "assignedPlatformId": "DOOL-B25-10",
+      "notes": "Navy yard element"
+    },
+    {
+      "taskKind": "STRIKE",
+      "entityId": "HVT-NAGOYA",
+      "role": "STRIKE",
+      "priority": 2,
+      "assignedPlatformId": "DOOL-B25-13",
+      "notes": "Nagoya element"
+    }
+  ]
+}

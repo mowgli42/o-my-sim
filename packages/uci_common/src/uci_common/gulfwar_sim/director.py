@@ -17,7 +17,7 @@ class DirectorTickResult:
 
 
 class ScenarioDirector:
-    """Replay Gulf War timeline; emit scenario events for sensor sims."""
+    """Replay scenario timeline; emit scenario events for sensor sims."""
 
     def __init__(self, scenario: dict[str, Any]) -> None:
         self._scenario = scenario
@@ -26,6 +26,15 @@ class ScenarioDirector:
         self._narrative = scenario.get("description", "")
         self._active_feeds: set[str] = set()
         self._disabled_feeds: set[str] = set()
+
+    def load_scenario(self, scenario: dict[str, Any]) -> None:
+        """Swap the active scenario fixture and reset clock/feeds."""
+        self._scenario = scenario
+        self.reset()
+
+    @property
+    def scenario(self) -> dict[str, Any]:
+        return self._scenario
 
     @property
     def sim_minutes(self) -> float:
@@ -75,11 +84,12 @@ class ScenarioDirector:
         self._sim_minutes += delta_minutes
         result = DirectorTickResult(sim_minutes=self._sim_minutes, narrative=self._narrative)
 
-        for ev in self._scenario.get("timeline", []):
+        # Fire by timeline index so multiple events at the same offset all run.
+        for i, ev in enumerate(self._scenario.get("timeline", [])):
             t = int(ev.get("simOffsetMinutes", 0))
-            if t in self._fired or self._sim_minutes < t:
+            if i in self._fired or self._sim_minutes < t:
                 continue
-            self._fired.add(t)
+            self._fired.add(i)
             self._narrative = ev.get("narrative", self._narrative)
             etype = ev.get("event", "")
             msg = ScenarioEventMsg(
