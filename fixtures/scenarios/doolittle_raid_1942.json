@@ -2,7 +2,7 @@
   "scenarioId": "OMY-DOOLITTLE-1942-01",
   "name": "Doolittle Raid \u2014 Tokyo (18 Apr 1942)",
   "period": "1942-04-18",
-  "description": "Task Force 16 launches 16 B-25B Mitchells from USS Hornet ~650 nm east of Tokyo. Planned: low-level strike on Tokyo/Nagoya/Osaka, then China-coast egress. Scale: full 16-aircraft strike package + TF-16 carriers.",
+  "description": "Task Force 16 launches 16 B-25B Mitchells from USS Hornet (~35\u00b043\u2032N 153\u00b025\u2032E). Aircraft identities and city-level targets from NMUSAF crew sheets. Routes/tracks are reconstructed for simulation (see historical data pack).",
   "bbox": {
     "south": 28.0,
     "north": 40.0,
@@ -87,37 +87,48 @@
         "legMinutes": 45,
         "loop": false,
         "startSimMinutes": 0,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-TOKYO-N",
             "lat": 35.75,
             "lon": 139.77,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2344",
+      "historical": {
+        "aircraft_id": "B25-01",
+        "pilot": "Lt. Col. James H. Doolittle",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -145,38 +156,49 @@
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 3,
+        "startSimMinutes": 4,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-TOKYO-N",
             "lat": 35.75,
             "lon": 139.77,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2292",
+      "historical": {
+        "aircraft_id": "B25-02",
+        "pilot": "Lt. Travis Hoover",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -204,38 +226,49 @@
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 6,
+        "startSimMinutes": 8,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.75,
-            "lon": 139.77,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-TOKYO-C",
+            "lat": 35.68,
+            "lon": 139.76,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2270",
+      "historical": {
+        "aircraft_id": "B25-03",
+        "pilot": "Lt. Robert M. Gray",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -263,38 +296,49 @@
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 9,
+        "startSimMinutes": 12,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-TOKYO-C",
             "lat": 35.68,
             "lon": 139.76,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2282",
+      "historical": {
+        "aircraft_id": "B25-04",
+        "pilot": "Lt. Everett W. Holstrom",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -318,42 +362,53 @@
       "route": {
         "pattern": "transit",
         "name": "RAID05-TOKYO",
-        "altitudeFeet": 2500,
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 12,
+        "startSimMinutes": 16,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-TOKYO-C",
             "lat": 35.68,
             "lon": 139.76,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2283",
+      "historical": {
+        "aircraft_id": "B25-05",
+        "pilot": "Capt. David M. Jones",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -377,42 +432,53 @@
       "route": {
         "pattern": "transit",
         "name": "RAID06-TOKYO",
-        "altitudeFeet": 2500,
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 15,
+        "startSimMinutes": 20,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.68,
-            "lon": 139.76,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-TOKYO-S",
+            "lat": 35.62,
+            "lon": 139.78,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2298",
+      "historical": {
+        "aircraft_id": "B25-06",
+        "pilot": "Lt. Dean E. Hallmark",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -436,42 +502,53 @@
       "route": {
         "pattern": "transit",
         "name": "RAID07-TOKYO",
-        "altitudeFeet": 2500,
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 18,
+        "startSimMinutes": 24,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-TOKYO-S",
             "lat": 35.62,
             "lon": 139.78,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2261",
+      "historical": {
+        "aircraft_id": "B25-07",
+        "pilot": "Lt. Ted W. Lawson",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -495,42 +572,53 @@
       "route": {
         "pattern": "transit",
         "name": "RAID08-TOKYO",
-        "altitudeFeet": 2500,
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 21,
+        "startSimMinutes": 28,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-TOKYO-S",
             "lat": 35.62,
             "lon": 139.78,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2242",
+      "historical": {
+        "aircraft_id": "B25-08",
+        "pilot": "Capt. Edward J. York",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -554,42 +642,53 @@
       "route": {
         "pattern": "transit",
         "name": "RAID09-TOKYO",
-        "altitudeFeet": 2500,
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 24,
+        "startSimMinutes": 32,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.62,
-            "lon": 139.78,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-TOKYO",
+            "lat": 35.68,
+            "lon": 139.76,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2203",
+      "historical": {
+        "aircraft_id": "B25-09",
+        "pilot": "Lt. Harold F. Watson",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -613,42 +712,53 @@
       "route": {
         "pattern": "transit",
         "name": "RAID10-TOKYO",
-        "altitudeFeet": 2500,
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 27,
+        "startSimMinutes": 36,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.29,
-            "lon": 139.67,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-TOKYO",
+            "lat": 35.68,
+            "lon": 139.76,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2250",
+      "historical": {
+        "aircraft_id": "B25-10",
+        "pilot": "Lt. Richard O. Joyce",
+        "target_city": "Tokyo",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -671,43 +781,54 @@
       "weaponsRemaining": 4,
       "route": {
         "pattern": "transit",
-        "name": "RAID11-TOKYO",
-        "altitudeFeet": 2500,
+        "name": "RAID11-YOKOHAMA",
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 30,
+        "startSimMinutes": 40,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.29,
-            "lon": 139.67,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-YOKOHAMA",
+            "lat": 35.44,
+            "lon": 139.64,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2249",
+      "historical": {
+        "aircraft_id": "B25-11",
+        "pilot": "Capt. C. Ross Greening",
+        "target_city": "Yokohama",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -730,43 +851,54 @@
       "weaponsRemaining": 4,
       "route": {
         "pattern": "transit",
-        "name": "RAID12-TOKYO",
-        "altitudeFeet": 2500,
+        "name": "RAID12-YOKOHAMA",
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 33,
+        "startSimMinutes": 44,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.29,
-            "lon": 139.67,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-YOKOHAMA",
+            "lat": 35.44,
+            "lon": 139.64,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2278",
+      "historical": {
+        "aircraft_id": "B25-12",
+        "pilot": "Lt. William M. Bower",
+        "target_city": "Yokohama",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -789,43 +921,54 @@
       "weaponsRemaining": 4,
       "route": {
         "pattern": "transit",
-        "name": "RAID13-TOKYO",
-        "altitudeFeet": 2500,
+        "name": "RAID13-YOKOSUKA",
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 36,
+        "startSimMinutes": 48,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 35.18,
-            "lon": 136.9,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-YOKOSUKA",
+            "lat": 35.29,
+            "lon": 139.67,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2247",
+      "historical": {
+        "aircraft_id": "B25-13",
+        "pilot": "Lt. Edgar E. McElroy",
+        "target_city": "Yokosuka",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -848,43 +991,54 @@
       "weaponsRemaining": 4,
       "route": {
         "pattern": "transit",
-        "name": "RAID14-TOKYO",
-        "altitudeFeet": 2500,
+        "name": "RAID14-NAGOYA",
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 39,
+        "startSimMinutes": 52,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
+            "name": "TGT-NAGOYA",
             "lat": 35.18,
             "lon": 136.9,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2297",
+      "historical": {
+        "aircraft_id": "B25-14",
+        "pilot": "Maj. John A. Hilger",
+        "target_city": "Nagoya",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -907,43 +1061,54 @@
       "weaponsRemaining": 4,
       "route": {
         "pattern": "transit",
-        "name": "RAID15-TOKYO",
-        "altitudeFeet": 2500,
+        "name": "RAID15-NAGOYA",
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 42,
+        "startSimMinutes": 56,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 34.69,
-            "lon": 135.5,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-NAGOYA",
+            "lat": 35.18,
+            "lon": 136.9,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2267",
+      "historical": {
+        "aircraft_id": "B25-15",
+        "pilot": "Lt. Donald G. Smith",
+        "target_city": "Nagoya",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     },
@@ -966,43 +1131,54 @@
       "weaponsRemaining": 4,
       "route": {
         "pattern": "transit",
-        "name": "RAID16-TOKYO",
-        "altitudeFeet": 2500,
+        "name": "RAID16-NAGOYA",
+        "altitudeFeet": 1500,
         "speedKts": 170,
         "legMinutes": 45,
         "loop": false,
-        "startSimMinutes": 45,
+        "startSimMinutes": 60,
+        "is_reconstructed": true,
         "waypoints": [
           {
+            "name": "HORNET-LAUNCH",
             "lat": 35.7167,
             "lon": 153.4167,
-            "altitudeFeet": 200,
-            "name": "HORNET-LAUNCH"
+            "altitudeFeet": 200
           },
           {
+            "name": "IP-PACIFIC",
             "lat": 35.5,
             "lon": 145.0,
-            "altitudeFeet": 1000,
-            "name": "IP-PACIFIC"
+            "altitudeFeet": 1000
           },
           {
-            "lat": 34.69,
-            "lon": 135.2,
-            "altitudeFeet": 1500,
-            "name": "TGT"
+            "name": "TGT-NAGOYA",
+            "lat": 35.18,
+            "lon": 136.9,
+            "altitudeFeet": 1500
           },
           {
+            "name": "EGRESS-KYUSHU",
             "lat": 32.0,
             "lon": 130.0,
-            "altitudeFeet": 3000,
-            "name": "EGRESS-KYUSHU"
+            "altitudeFeet": 3000
           },
           {
+            "name": "CHINA-COAST",
             "lat": 29.5,
-            "lon": 122.0,
-            "altitudeFeet": 2000,
-            "name": "CHINA-COAST"
+            "lon": 121.5,
+            "altitudeFeet": 2000
           }
+        ]
+      },
+      "serialNumber": "40-2268",
+      "historical": {
+        "aircraft_id": "B25-16",
+        "pilot": "Lt. William G. Farrow",
+        "target_city": "Nagoya",
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
         ]
       }
     }
@@ -1235,14 +1411,14 @@
       "entityId": "HVT-TOKYO-C",
       "role": "STRIKE",
       "priority": 1,
-      "narrative": "Lead element commits on central Tokyo"
+      "narrative": "Lead element commits on Tokyo (city-level)"
     },
     {
       "simOffsetMinutes": 100,
       "event": "HVT_PHASE",
       "entityId": "HVT-TOKYO-C",
       "phase": "Engage",
-      "narrative": "Bombs away (sim)"
+      "narrative": "Target phase (sim)"
     },
     {
       "simOffsetMinutes": 110,
@@ -1250,7 +1426,7 @@
       "entityId": "HVT-YOKOSUKA",
       "role": "STRIKE",
       "priority": 1,
-      "narrative": "Navy yard package"
+      "narrative": "Yokosuka navy yard package"
     },
     {
       "simOffsetMinutes": 130,
@@ -1313,5 +1489,6 @@
       "assignedPlatformId": "DOOL-B25-13",
       "notes": "Nagoya element"
     }
-  ]
+  ],
+  "historicalDataPack": "fixtures/scenarios/doolittle_raid_1942"
 }

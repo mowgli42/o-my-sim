@@ -14,6 +14,7 @@
       "status": "ready",
       "fixture": "doolittle_raid_1942.json",
       "missionPlan": "mission_plans/doolittle_raid_1942-routes.json",
+      "historicalDataPack": "scenarios/doolittle_raid_1942",
       "validationProfile": "core",
       "fleetAddon": false,
       "tags": ["carrier_strike", "bomber", "b25", "historical"]

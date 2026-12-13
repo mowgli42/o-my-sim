@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.1.0",
+  "scenario_id": "doolittle_raid_1942",
+  "operation": "Doolittle Raid",
+  "date": "1942-04-18",
+  "aircraft_type": "North American B-25B Mitchell",
+  "aircraft_count": 16,
+  "aircraft_records": [
+    {
+      "aircraft_id": "B25-01",
+      "platform_id": "DOOL-B25-01",
+      "crew_number": 1,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2344",
+      "aircraft_name": null,
+      "pilot": "Lt. Col. James H. Doolittle",
+      "crew": {
+        "pilot": "Lt. Col. James H. Doolittle"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-N",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-02",
+      "platform_id": "DOOL-B25-02",
+      "crew_number": 2,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2292",
+      "aircraft_name": null,
+      "pilot": "Lt. Travis Hoover",
+      "crew": {
+        "pilot": "Lt. Travis Hoover"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-N",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-03",
+      "platform_id": "DOOL-B25-03",
+      "crew_number": 3,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2270",
+      "aircraft_name": null,
+      "pilot": "Lt. Robert M. Gray",
+      "crew": {
+        "pilot": "Lt. Robert M. Gray"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-C",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-04",
+      "platform_id": "DOOL-B25-04",
+      "crew_number": 4,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2282",
+      "aircraft_name": null,
+      "pilot": "Lt. Everett W. Holstrom",
+      "crew": {
+        "pilot": "Lt. Everett W. Holstrom"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-C",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-05",
+      "platform_id": "DOOL-B25-05",
+      "crew_number": 5,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2283",
+      "aircraft_name": null,
+      "pilot": "Capt. David M. Jones",
+      "crew": {
+        "pilot": "Capt. David M. Jones"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-C",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-06",
+      "platform_id": "DOOL-B25-06",
+      "crew_number": 6,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2298",
+      "aircraft_name": null,
+      "pilot": "Lt. Dean E. Hallmark",
+      "crew": {
+        "pilot": "Lt. Dean E. Hallmark"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-S",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-07",
+      "platform_id": "DOOL-B25-07",
+      "crew_number": 7,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2261",
+      "aircraft_name": null,
+      "pilot": "Lt. Ted W. Lawson",
+      "crew": {
+        "pilot": "Lt. Ted W. Lawson"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-S",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-08",
+      "platform_id": "DOOL-B25-08",
+      "crew_number": 8,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2242",
+      "aircraft_name": null,
+      "pilot": "Capt. Edward J. York",
+      "crew": {
+        "pilot": "Capt. Edward J. York"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo-S",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-09",
+      "platform_id": "DOOL-B25-09",
+      "crew_number": 9,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2203",
+      "aircraft_name": null,
+      "pilot": "Lt. Harold F. Watson",
+      "crew": {
+        "pilot": "Lt. Harold F. Watson"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-10",
+      "platform_id": "DOOL-B25-10",
+      "crew_number": 10,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2250",
+      "aircraft_name": null,
+      "pilot": "Lt. Richard O. Joyce",
+      "crew": {
+        "pilot": "Lt. Richard O. Joyce"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Tokyo",
+      "target_key": "Tokyo",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-11",
+      "platform_id": "DOOL-B25-11",
+      "crew_number": 11,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2249",
+      "aircraft_name": null,
+      "pilot": "Capt. C. Ross Greening",
+      "crew": {
+        "pilot": "Capt. C. Ross Greening"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Yokohama",
+      "target_key": "Yokohama",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-12",
+      "platform_id": "DOOL-B25-12",
+      "crew_number": 12,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2278",
+      "aircraft_name": null,
+      "pilot": "Lt. William M. Bower",
+      "crew": {
+        "pilot": "Lt. William M. Bower"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Yokohama",
+      "target_key": "Yokohama",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-13",
+      "platform_id": "DOOL-B25-13",
+      "crew_number": 13,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2247",
+      "aircraft_name": null,
+      "pilot": "Lt. Edgar E. McElroy",
+      "crew": {
+        "pilot": "Lt. Edgar E. McElroy"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Yokosuka",
+      "target_key": "Yokosuka",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-14",
+      "platform_id": "DOOL-B25-14",
+      "crew_number": 14,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2297",
+      "aircraft_name": null,
+      "pilot": "Maj. John A. Hilger",
+      "crew": {
+        "pilot": "Maj. John A. Hilger"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Nagoya",
+      "target_key": "Nagoya",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-15",
+      "platform_id": "DOOL-B25-15",
+      "crew_number": 15,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2267",
+      "aircraft_name": null,
+      "pilot": "Lt. Donald G. Smith",
+      "crew": {
+        "pilot": "Lt. Donald G. Smith"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Nagoya",
+      "target_key": "Nagoya",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    },
+    {
+      "aircraft_id": "B25-16",
+      "platform_id": "DOOL-B25-16",
+      "crew_number": 16,
+      "historical_identity_status": "documented",
+      "aircraft_type": "B-25B",
+      "serial_number": "40-2268",
+      "aircraft_name": null,
+      "pilot": "Lt. William G. Farrow",
+      "crew": {
+        "pilot": "Lt. William G. Farrow"
+      },
+      "mission_assignment": "historical_participation",
+      "target_city": "Nagoya",
+      "target_key": "Nagoya",
+      "source_ids": [
+        "SRC-NMUSAF-CREWS"
+      ],
+      "confidence": "high",
+      "notes": "Identity and city-level target from NMUSAF Doolittle Raid Crews fact sheet."
+    }
+  ],
+  "carrier_context": {
+    "task_force_designation": "TF-16",
+    "carrier_association": "USS Hornet (CV-8)",
+    "launch_point": {
+      "lat": 35.7167,
+      "lon": 153.4167,
+      "description": "Approximate Hornet launch position ~35\u00b043\u2032N 153\u00b025\u2032E",
+      "source_ids": [
+        "SRC-LAUNCH-POINT",
+        "SRC-NHHC"
+      ],
+      "confidence": "high"
+    },
+    "data_scope": "Carrier launch context; no continuous TF-16 surface track supplied"
+  },
+  "coordinate_reference_system": "WGS84",
+  "limitations": [
+    "City-level targets only; no precise industrial aimpoints.",
+    "Aircraft nicknames omitted unless separately verified."
+  ]
+}

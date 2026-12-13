@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.1.0",
+  "scenario_id": "doolittle_raid_1942",
+  "policy": "Every factual field should be traceable to a source; reconstructed geometry is labeled.",
+  "retrieved_at": "2026-12-13",
+  "sources": [
+    {
+      "source_id": "SRC-NMUSAF",
+      "publisher": "National Museum of the United States Air Force",
+      "title": "Doolittle Raid",
+      "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196211/doolittle-raid/",
+      "source_type": "official_museum_reference",
+      "use": "Confirms sixteen B-25s, target cities, and broad historical context."
+    },
+    {
+      "source_id": "SRC-NMUSAF-CREWS",
+      "publisher": "National Museum of the United States Air Force",
+      "title": "Doolittle Raid Crews",
+      "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196768/doolittle-raid-crews/",
+      "source_type": "official_museum_reference",
+      "use": "Crew number, aircraft serial, pilot, and city-level target."
+    },
+    {
+      "source_id": "SRC-NHHC",
+      "publisher": "Naval History and Heritage Command",
+      "title": "Doolittle Raid / Halsey-Doolittle Raid",
+      "url": "https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/halsey-doolittle-raid.html",
+      "source_type": "official_naval_history_reference",
+      "use": "TF-16 / USS Hornet carrier context."
+    },
+    {
+      "source_id": "SRC-LAUNCH-POINT",
+      "publisher": "Doolittle after-action / Hornet action report (secondary citation)",
+      "title": "Launch position ~35\u00b043\u2032N 153\u00b025\u2032E",
+      "url": "https://www.ibiblio.org/hyperwar/USN/ships/logs/CV/cv8-Tokyo.html",
+      "source_type": "action_report_secondary",
+      "use": "Approximate launch coordinates for reconstructed routes."
+    }
+  ],
+  "field_provenance_rules": [
+    "Store source_id on each factual record.",
+    "Distinguish documented facts from reconstructed geometry (is_reconstructed=true).",
+    "Use confidence values: high, medium, low, unverified.",
+    "Never present reconstructed geometry as an observed historical track."
+  ],
+  "known_gaps": [
+    "Precise industrial aimpoints not included (city-level only).",
+    "Aircraft nicknames not populated from NMUSAF crew sheet.",
+    "Full five-person crew rosters beyond pilot not duplicated here.",
+    "Route/track paths are reconstructed for simulation playback.",
+    "NMUSAF lists Crew 9 serial as 40-2203; some secondary sources list 40-2303."
+  ]
+}
