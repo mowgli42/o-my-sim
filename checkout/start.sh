@@ -12,6 +12,8 @@ source "${LOOP_ROOT}/scripts/checkout/_lib.sh"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=ensure-venv.sh
+source "${ROOT}/checkout/ensure-venv.sh"
 
 PIDS_FILE="${CHECKOUT_ARTIFACTS}/pids.txt"
 LOG="${CHECKOUT_ARTIFACTS}/checkout.log"
@@ -24,12 +26,6 @@ start_setsid() {
   # shellcheck disable=SC2068
   setsid "$@" >>"$LOG" 2>&1 &
   echo $! >>"$PIDS_FILE"
-}
-
-ensure_scenario_director_deps() {
-  python3 -c "import fastapi, uvicorn, redis" 2>/dev/null && return 0
-  python3 -m pip install --user -q -r "${ROOT}/services/scenario-director/requirements.txt"
-  python3 -m pip install --user -q -e "${ROOT}/packages/uci_common"
 }
 
 start_redis_native() {
@@ -48,10 +44,9 @@ start_redis_native() {
 }
 
 start_scenario_director_native() {
-  ensure_scenario_director_deps
   export REDIS_URL="${REDIS_URL:-memory://}"
   start_setsid env REDIS_URL="$REDIS_URL" PYTHONPATH="$PYTHONPATH" \
-    python3 -m uvicorn app.main:app --host 127.0.0.1 --port "$API_PORT" \
+    python -m uvicorn app.main:app --host 127.0.0.1 --port "$API_PORT" \
     --app-dir "${ROOT}/services/scenario-director"
   wait_for_port "$API_PORT" 30
 }
