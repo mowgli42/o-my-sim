@@ -15,7 +15,7 @@ Source of truth: [`fixtures/scenarios/catalog.json`](../fixtures/scenarios/catal
 
 | Id | Operation | Aircraft emphasis |
 |----|-----------|-------------------|
-| `doolittle_raid_1942` | Doolittle Raid (18 Apr 1942) | 16× B-25B + TF-16 carriers |
+| `doolittle_raid_1942` | Doolittle Raid (18 Apr 1942) | 16× B-25B + TF-16 carriers; historical pack under `fixtures/scenarios/doolittle_raid_1942/` |
 | `dday_neptune_1944` | Neptune / D-Day air-airborne | C-47 serials, B-17, P-51/P-47, NGS |
 | `linebacker_1972` | Linebacker II | B-52 cells, F-4, F-105G, F-111, A-6/A-7, KC-135, EB-66 |
 | `gulf_war_1991` | Desert Storm slice (default) | Existing Gulf War publishers fixture |
@@ -53,6 +53,25 @@ Validate:
 ```bash
 python3 scripts/validate-scenario.py
 ```
+
+## Historical data packs (Doolittle example)
+
+`fixtures/scenarios/doolittle_raid_1942/` is the completed historical scaffold:
+
+| File | Role |
+|------|------|
+| `aircraft.json` | 16 B-25B identities (NMUSAF crew serials / pilots / city targets) |
+| `routes.geojson` | Reconstructed **planned** routes (`is_reconstructed: true`) |
+| `tracks.geojson` | Reconstructed **sim tracks** with `sim_offset_minutes` |
+| `events.json` / `provenance.json` | Sequenced events + source registry |
+
+Rebuild pack + sync scenario/mission plan:
+
+```bash
+python3 scripts/build-doolittle-historical.py
+```
+
+Do not describe reconstructed GeoJSON as observed flight-recorder tracks.
 
 ## Authoring a follow-on scenario
 

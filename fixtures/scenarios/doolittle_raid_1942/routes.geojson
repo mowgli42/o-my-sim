@@ -1,0 +1,1007 @@
+{
+  "type": "FeatureCollection",
+  "name": "doolittle_raid_1942_routes",
+  "metadata": {
+    "schema_version": "1.1.0",
+    "scenario_id": "doolittle_raid_1942",
+    "standard": "RFC 7946",
+    "coordinate_reference_system": "OGC:CRS84 / WGS84",
+    "content_status": "reconstructed_planned_routes",
+    "data_policy": "Do not label these geometries as observed historical tracks.",
+    "feature_count": 16
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "route-B25-01",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.77,
+            35.75
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-01",
+        "aircraft_id": "B25-01",
+        "platform_id": "DOOL-B25-01",
+        "serial_number": "40-2344",
+        "pilot": "Lt. Col. James H. Doolittle",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-N",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 0,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-02",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.77,
+            35.75
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-02",
+        "aircraft_id": "B25-02",
+        "platform_id": "DOOL-B25-02",
+        "serial_number": "40-2292",
+        "pilot": "Lt. Travis Hoover",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-N",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 4,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-03",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.76,
+            35.68
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-03",
+        "aircraft_id": "B25-03",
+        "platform_id": "DOOL-B25-03",
+        "serial_number": "40-2270",
+        "pilot": "Lt. Robert M. Gray",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-C",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 8,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-04",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.76,
+            35.68
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-04",
+        "aircraft_id": "B25-04",
+        "platform_id": "DOOL-B25-04",
+        "serial_number": "40-2282",
+        "pilot": "Lt. Everett W. Holstrom",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-C",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 12,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-05",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.76,
+            35.68
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-05",
+        "aircraft_id": "B25-05",
+        "platform_id": "DOOL-B25-05",
+        "serial_number": "40-2283",
+        "pilot": "Capt. David M. Jones",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-C",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 16,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-06",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.78,
+            35.62
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-06",
+        "aircraft_id": "B25-06",
+        "platform_id": "DOOL-B25-06",
+        "serial_number": "40-2298",
+        "pilot": "Lt. Dean E. Hallmark",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-S",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 20,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-07",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.78,
+            35.62
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-07",
+        "aircraft_id": "B25-07",
+        "platform_id": "DOOL-B25-07",
+        "serial_number": "40-2261",
+        "pilot": "Lt. Ted W. Lawson",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-S",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 24,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-08",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.78,
+            35.62
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-08",
+        "aircraft_id": "B25-08",
+        "platform_id": "DOOL-B25-08",
+        "serial_number": "40-2242",
+        "pilot": "Capt. Edward J. York",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO-S",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 28,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-09",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.76,
+            35.68
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-09",
+        "aircraft_id": "B25-09",
+        "platform_id": "DOOL-B25-09",
+        "serial_number": "40-2203",
+        "pilot": "Lt. Harold F. Watson",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 32,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-10",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.76,
+            35.68
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-10",
+        "aircraft_id": "B25-10",
+        "platform_id": "DOOL-B25-10",
+        "serial_number": "40-2250",
+        "pilot": "Lt. Richard O. Joyce",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Tokyo",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-TOKYO",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 36,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-11",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.64,
+            35.44
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-11",
+        "aircraft_id": "B25-11",
+        "platform_id": "DOOL-B25-11",
+        "serial_number": "40-2249",
+        "pilot": "Capt. C. Ross Greening",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Yokohama",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-YOKOHAMA",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 40,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-12",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.64,
+            35.44
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-12",
+        "aircraft_id": "B25-12",
+        "platform_id": "DOOL-B25-12",
+        "serial_number": "40-2278",
+        "pilot": "Lt. William M. Bower",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Yokohama",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-YOKOHAMA",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 44,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-13",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            139.67,
+            35.29
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-13",
+        "aircraft_id": "B25-13",
+        "platform_id": "DOOL-B25-13",
+        "serial_number": "40-2247",
+        "pilot": "Lt. Edgar E. McElroy",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Yokosuka",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-YOKOSUKA",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 48,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-14",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            136.9,
+            35.18
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-14",
+        "aircraft_id": "B25-14",
+        "platform_id": "DOOL-B25-14",
+        "serial_number": "40-2297",
+        "pilot": "Maj. John A. Hilger",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Nagoya",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-NAGOYA",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 52,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-15",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            136.9,
+            35.18
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-15",
+        "aircraft_id": "B25-15",
+        "platform_id": "DOOL-B25-15",
+        "serial_number": "40-2267",
+        "pilot": "Lt. Donald G. Smith",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Nagoya",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-NAGOYA",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 56,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "route-B25-16",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            153.4167,
+            35.7167
+          ],
+          [
+            145.0,
+            35.5
+          ],
+          [
+            136.9,
+            35.18
+          ],
+          [
+            130.0,
+            32.0
+          ],
+          [
+            121.5,
+            29.5
+          ]
+        ]
+      },
+      "properties": {
+        "record_id": "RTE-16",
+        "aircraft_id": "B25-16",
+        "platform_id": "DOOL-B25-16",
+        "serial_number": "40-2268",
+        "pilot": "Lt. William G. Farrow",
+        "route_kind": "planned_reconstructed",
+        "is_reconstructed": true,
+        "is_observed_historical_track": false,
+        "target_city": "Nagoya",
+        "waypoint_names": [
+          "HORNET-LAUNCH",
+          "IP-PACIFIC",
+          "TGT-NAGOYA",
+          "EGRESS-KYUSHU",
+          "CHINA-COAST"
+        ],
+        "altitude_feet_plan": [
+          200,
+          1000,
+          1500,
+          3000,
+          2000
+        ],
+        "leg_minutes": 45,
+        "launch_sim_offset_minutes": 60,
+        "source_ids": [
+          "SRC-NMUSAF-CREWS",
+          "SRC-LAUNCH-POINT"
+        ],
+        "confidence": "medium",
+        "notes": "Reconstructed planned route for simulation: launch \u2192 Pacific IP \u2192 city-level target \u2192 Kyushu egress \u2192 China-coast corridor. Not an observed flight path."
+      }
+    }
+  ]
+}
