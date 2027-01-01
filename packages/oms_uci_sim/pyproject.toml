@@ -12,7 +12,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dcs = ["pydcs>=0.1"]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "httpx>=0.27.0"]
 
 [project.scripts]
 oms-uci-sim = "oms_uci_sim.cli:app"
