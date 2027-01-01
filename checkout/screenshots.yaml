@@ -1,0 +1,3 @@
+# Sim engineer panel (scenario clock + catalog); served on PORT.
+routes:
+  - /
