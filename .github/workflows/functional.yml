@@ -1,0 +1,24 @@
+name: functional
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  functional:
+    name: functional
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages and dev deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e packages/uci_common -e 'packages/oms_uci_sim[dev]' \
+            -r requirements-dev.txt
+      - name: Run Gherkin scenarios
+        env:
+          PYTHONPATH: packages/uci_common/src:packages/oms_uci_sim/src
+        run: |
+          pytest -q --gherkin-terminal-reporter tests/functional/
